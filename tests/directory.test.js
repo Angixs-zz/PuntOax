@@ -1,0 +1,49 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { defaultFilters, directionsUrl, filterPoints, filtersToParams, hasCoordinates, readFilters } from '../src/lib/directory.js'
+import { toAppPoint, toDatabasePoint } from '../src/lib/pointModel.js'
+import { calculateDistance } from '../src/utils/distance.js'
+const points = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url))).map(toAppPoint)
+
+test('Live edits remain authoritative over editorial metadata', () => {
+  const point = toAppPoint({ id: 1, nombre: 'Nuevo nombre', direccion: 'Nueva dirección', horario: '', lat: 17, lng: -96, coordenada_aproximada: false })
+  assert.equal(point.nombre, 'Nuevo nombre'); assert.equal(point.direccion, 'Nueva dirección'); assert.equal(point.horario, ''); assert.equal(point.coordenadaAproximada, false)
+  assert.equal(point.costo, 'gratuito')
+})
+test('Search ignores accents and accepts words in any order', () => {
+  const result = filterPoints(points, { ...defaultFilters, query: 'LEON huajuapan' })
+  assert.equal(result.length, 1); assert.equal(result[0].id, 10)
+})
+test('Combines search, source region, cost and favorites without inventing classifications', () => {
+  const result = filterPoints(points, { ...defaultFilters, region: 'Costa', access: 'gratuito', favoritesOnly: true }, [13, 17])
+  assert.deepEqual(result.map(p => p.id), [13])
+  assert.equal(filterPoints(points, { ...defaultFilters, region: 'Región inexistente' }).length, 0)
+})
+test('Shared filters round-trip without leaking location or local favorites', () => {
+  const f = { ...defaultFilters, query: 'sífilis', region: 'Costa', access: 'gratuito', favoritesOnly: true }
+  const params = filtersToParams(f, 13)
+  assert.deepEqual(readFilters(`?${params}`), f); assert.equal(params.get('punto'), '13')
+  assert.equal([...params.keys()].includes('latitude'), false)
+  assert.equal(readFilters('?sort=distancia&sector=invalid&acceso=invalid').sort, 'nombre')
+})
+test('Distance sort keeps mobile and unknown distances last', () => {
+  const sorted = filterPoints([{ id:1,nombre:'B',distance:20 },{ id:2,nombre:'A',distance:null },{ id:3,nombre:'C',distance:3 }], { ...defaultFilters, sort:'distancia' })
+  assert.deepEqual(sorted.map(p=>p.id), [3,1,2])
+  assert.ok(Math.abs(calculateDistance(0,0,0,1)-111.195)<.1)
+  assert.equal(calculateDistance(17,-96,17,-96),0)
+})
+test('Invalid or absent coordinates do not reach map or distance functions', () => {
+  assert.equal(hasCoordinates(toAppPoint({id:30,lat:null,lng:null})),false)
+  assert.equal(hasCoordinates({lat:999,lng:-96}),false)
+  assert.equal(hasCoordinates({lat:0,lng:0}),true)
+})
+test('Approximate points request directions by address instead of imprecise pin', () => {
+  const url = new URL(directionsUrl({direccion:'Calle Uno 3',lat:17,lng:-96,coordenadaAproximada:true}))
+  assert.equal(url.searchParams.get('destination'),'Calle Uno 3, Oaxaca, México')
+  assert.equal(new URL(directionsUrl({lat:17,lng:-96})).searchParams.get('destination'),'17,-96')
+})
+test('Database conversion normalizes optional fields without persisting UI state', () => {
+  const record = toDatabasePoint({ nombre:' Punto ', lat:'17', lng:'-96', region:'Costa', tipo:'fijo', favorite:true })
+  assert.equal(record.nombre,'Punto'); assert.equal(record.horario,null); assert.equal(record.lat,17); assert.equal('favorite' in record,false)
+})

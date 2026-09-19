@@ -1,34 +1,24 @@
+import Header from '../components/Header.jsx'
+import Footer from '../components/Footer.jsx'
+import { usePoints } from '../context/PointsContext.jsx'
 import {
-  directoryDistribution,
   researchFindings,
   researchSources,
   sectorComparison,
 } from '../data/research.js'
 
 const baseUrl = import.meta.env.BASE_URL
-const maxDirectoryCount = Math.max(...directoryDistribution.map((item) => item.count))
 
 export default function ResearchPage() {
+  const { points, source, loading } = usePoints()
+  const counts = points.reduce((acc, point) => { acc[point.region] = (acc[point.region] || 0) + 1; return acc }, {})
+  const directoryDistribution = Object.entries(counts).map(([region, count]) => ({ region, count })).sort((a, b) => b.count - a.count)
+  const maxDirectoryCount = Math.max(1, ...directoryDistribution.map((item) => item.count))
   return (
     <div className="research-page">
-      <a className="skip-link" href="#contenido-investigacion">Saltar al contenido</a>
-      <header className="research-nav">
-        <a className="welcome-brand" href={baseUrl} aria-label="PuntOax, página de inicio">
-          <span className="welcome-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 21s7-5.7 7-12A7 7 0 0 0 5 9c0 6.3 7 12 7 12Z" />
-              <circle cx="12" cy="9" r="2.5" />
-            </svg>
-          </span>
-          <span><strong>PuntOax</strong><small>Investigación territorial</small></span>
-        </a>
-        <nav aria-label="Navegación de investigación">
-          <a href={baseUrl}>Inicio</a>
-          <a className="is-primary" href={`${baseUrl}mapa`}>Explorar mapa</a>
-        </nav>
-      </header>
+      <Header active="investigacion" />
 
-      <main id="contenido-investigacion">
+      <main id="contenido">
         <section className="research-hero">
           <p className="research-kicker">Análisis geoespacial · Oaxaca</p>
           <h1>Acceso territorial a la detección de ITS</h1>
@@ -50,14 +40,14 @@ export default function ResearchPage() {
           <div className="research-section-heading">
             <p>Fotografía del directorio</p>
             <div>
-              <h2 id="panorama-title">Una red extendida, pero todavía concentrada.</h2>
-              <p>La distribución muestra dónde se encuentran los registros actuales de PuntOax. No representa demanda, capacidad clínica ni tiempos reales de traslado.</p>
+              <h2 id="panorama-title">Una mirada a la distribución del directorio.</h2>
+              <p>La distribución corresponde a los datos cargados en esta sesión; si la base no está disponible, utiliza la copia de referencia. No representa demanda, capacidad clínica ni tiempos reales de traslado.</p>
             </div>
           </div>
           <div className="research-overview-grid">
             <dl className="research-metrics">
-              <div><dt>19</dt><dd>registros actuales</dd></div>
-              <div><dt>9</dt><dd>en zona metropolitana</dd></div>
+              <div><dt>{loading ? "…" : points.length}</dt><dd>{source === "reference" ? "registros de referencia" : "registros del directorio"}</dd></div>
+              <div><dt>{loading ? "…" : counts["Oaxaca y zona metropolitana"] || 0}</dt><dd>en zona metropolitana</dd></div>
               <div><dt>10</dt><dd>PDP reportados en abril de 2025</dd></div>
             </dl>
             <div className="research-distribution" aria-label="Registros actuales por región">
@@ -151,10 +141,7 @@ export default function ResearchPage() {
         </section>
       </main>
 
-      <footer className="welcome-footer">
-        <p>PuntOax · Análisis territorial de acceso</p>
-        <a href={`${baseUrl}mapa`}>Ir al directorio</a>
-      </footer>
+      <Footer />
     </div>
   )
 }

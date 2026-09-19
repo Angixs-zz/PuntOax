@@ -1,47 +1,7 @@
 import PuntoCard from './PuntoCard.jsx'
-
-export default function PuntoList({ points, loading, error, selectedId, nearestId, onSelect }) {
-  if (loading) {
-    return (
-      <div className="empty-state" role="status">
-        <span className="loading-dot" aria-hidden="true" />
-        <h3>Cargando puntos</h3>
-        <p>Estamos consultando la información disponible.</p>
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="empty-state is-error" role="alert">
-        <span aria-hidden="true">!</span>
-        <h3>No se pudieron cargar los puntos</h3>
-        <p>{error}</p>
-      </div>
-    )
-  }
-
-  if (points.length === 0) {
-    return (
-      <div className="empty-state" role="status">
-        <span aria-hidden="true">?</span>
-        <h3>No encontramos puntos</h3>
-        <p>No encontramos puntos que coincidan con tu búsqueda.</p>
-      </div>
-    )
-  }
-
-  return (
-    <div className="point-list">
-      {points.map((point) => (
-        <PuntoCard
-          key={point.id}
-          point={point}
-          selected={point.id === selectedId}
-          nearest={point.id === nearestId}
-          onSelect={onSelect}
-        />
-      ))}
-    </div>
-  )
+import Icon from './Icon.jsx'
+export default function PuntoList({ points, loading, selectedId, nearestId, favorites, comparison, onReset, ...actions }) {
+  if (loading) return <div className="exp-skeletons" role="status"><span className="sr-only">Cargando directorio</span>{[1, 2, 3].map((id) => <div className="exp-skeleton" key={id}><i /><i /><i /></div>)}</div>
+  if (!points.length) return <div className="exp-empty" role="status"><Icon name="search" size={32} /><h3>No encontramos coincidencias</h3><p>Prueba con otro municipio o borra los filtros. Si estás en favoritos, guarda primero un centro con el corazón.</p><button className="exp-button" onClick={onReset}>Ver todos los centros</button></div>
+  return <div className="exp-point-list">{points.map((point) => <PuntoCard key={point.id} point={point} selected={point.id === selectedId} nearest={point.id === nearestId} favorite={favorites.includes(point.id)} comparing={comparison.includes(point.id)} {...actions} />)}</div>
 }

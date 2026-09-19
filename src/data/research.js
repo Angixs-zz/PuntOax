@@ -13,7 +13,7 @@ export const researchFindings = [
     number: '01',
     label: 'Distribución territorial',
     title: 'La oferta documentada mantiene un fuerte centro metropolitano',
-    text: 'Nueve de los 19 registros actuales del directorio están clasificados en Oaxaca y su zona metropolitana. Los PDP regionales amplían la cobertura, pero la presencia de un marcador no permite estimar por sí sola el tiempo real de viaje ni la capacidad de atención.',
+    text: 'En la copia de referencia de agosto de 2026, nueve de los 19 registros están clasificados en Oaxaca y su zona metropolitana. Los PDP regionales amplían la cobertura, pero la presencia de un marcador no permite estimar por sí sola el tiempo real de viaje ni la capacidad de atención.',
   },
   {
     number: '02',

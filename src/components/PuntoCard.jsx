@@ -1,86 +1,29 @@
+import Icon from './Icon.jsx'
 import { formatDistance } from '../utils/distance.js'
+import { hasCoordinates } from '../lib/directory.js'
 
-const directionsUrl = (point) =>
-  `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`
-
-export default function PuntoCard({ point, selected, nearest, onSelect }) {
+export default function PuntoCard({ point, selected, nearest, onSelect, favorite, onFavorite, comparing, onCompare, onDetails }) {
   return (
-    <article className={`point-card${selected ? ' is-selected' : ''}${nearest ? ' is-nearest' : ''}`}>
-      <div className="card-heading">
-        <div>
-          <div className="badges">
-            {nearest && <span className="badge nearest-badge">Más cercano</span>}
-            {point.tipo === 'movil' && <span className="badge mobile-badge">Servicio móvil</span>}
-            {point.sectorLabel && <span className={`badge sector-badge is-${point.sector}`}>{point.sectorLabel}</span>}
-            {point.costo === 'gratuito' && <span className="badge free-badge">Gratuito</span>}
-          </div>
-          <h3>{point.nombre}</h3>
-          {point.institucion && <p className="institution">{point.institucion}</p>}
-        </div>
-        {point.distance != null && <strong className="distance">{formatDistance(point.distance)}</strong>}
+    <article className={`exp-card${selected ? ' is-selected' : ''}`}>
+      <div className="exp-card-top">
+        <span className="exp-region"><Icon name="location" size={13} />{point.region}</span>
+        <button className={`exp-icon-button${favorite ? ' is-active' : ''}`} type="button" onClick={() => onFavorite(point.id)} aria-pressed={favorite} aria-label={`${favorite ? 'Quitar de' : 'Guardar en'} favoritos: ${point.nombre}`}><Icon name="heart" size={19} /></button>
       </div>
-
-      <dl className="point-details">
-        <div>
-          <dt>Municipio</dt>
-          <dd>{point.municipio}</dd>
-        </div>
-        <div>
-          <dt>Dirección</dt>
-          <dd>{point.direccion}</dd>
-        </div>
-        <div>
-          <dt>Horario</dt>
-          <dd>{point.horario || 'Horario no especificado'}</dd>
-        </div>
-        {point.restricciones && (
-          <div className="restriction">
-            <dt>Información importante</dt>
-            <dd>{point.restricciones}</dd>
-          </div>
-        )}
-      </dl>
-
-      {(point.pruebas || point.servicios || point.requisitos || point.cita || point.confidencial || point.telefono || point.telefonoInstitucional || point.fuenteOperativa) && (
-        <details className="point-access-details">
-          <summary>Servicios y condiciones de acceso</summary>
-          <dl>
-            {point.pruebas && <div><dt>Pruebas</dt><dd>{point.pruebas.join(', ')}</dd></div>}
-            {point.servicios && <div><dt>Servicios</dt><dd>{point.servicios.join('. ')}.</dd></div>}
-            {point.costoLabel && <div><dt>Costo</dt><dd>{point.costoLabel}</dd></div>}
-            {point.requisitos && <div><dt>Requisitos</dt><dd>{point.requisitos}</dd></div>}
-            {point.cita && <div><dt>Cita</dt><dd>{point.cita}</dd></div>}
-            {point.confidencial && <div><dt>Privacidad</dt><dd>Atención confidencial</dd></div>}
-          </dl>
-          {(point.telefono || point.telefonoInstitucional || point.whatsapp) && (
-            <div className="point-contact-links">
-              {point.telefono && <a href={point.telefonoUrl}>Llamar: {point.telefono}</a>}
-              {point.telefonoInstitucional && (
-                <a href={point.telefonoInstitucionalUrl}>COESIDA: {point.telefonoInstitucional}</a>
-              )}
-              {point.whatsapp && <a href={point.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp: {point.whatsapp}</a>}
-            </div>
-          )}
-          {point.fuenteOperativa && (
-            <a className="point-source-link" href={point.fuenteOperativa} target="_blank" rel="noreferrer">
-              Consultar fuente oficial <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          {point.fechaVerificacion && <small>Información revisada: {point.fechaVerificacion}. Confirma antes de acudir.</small>}
-        </details>
-      )}
-
-      {point.coordenadaAproximada && (
-        <p className="approximate-note">Ubicación aproximada. Confirma la dirección antes de acudir.</p>
-      )}
-
-      <div className="card-actions">
-        <button type="button" className="secondary-button" onClick={() => onSelect(point.id)}>
-          Ver en mapa
-        </button>
-        <a className="primary-link" href={directionsUrl(point)} target="_blank" rel="noreferrer">
-          Cómo llegar <span aria-hidden="true">↗</span>
-        </a>
+      <h3><button type="button" onClick={() => onDetails(point.id)}>{point.nombre}</button></h3>
+      <p className="exp-institution">{point.institucion || point.municipio}</p>
+      <div className="exp-badges">
+        {nearest && <span className="exp-badge is-green">Más cercano</span>}
+        {point.costo === 'gratuito' && <span className="exp-badge is-green">Gratuito según fuente</span>}
+        {point.sectorLabel && <span className="exp-badge">{point.sectorLabel}</span>}
+        {point.tipo === 'movil' && <span className="exp-badge is-amber">Servicio móvil</span>}
+      </div>
+      <p className="exp-card-detail"><Icon name="location" size={16} /><span>{point.direccion}</span></p>
+      <p className="exp-card-detail"><Icon name="clock" size={16} /><span>{point.horario || 'Horario por confirmar'}</span></p>
+      {point.tipo === 'movil' ? <p className="exp-caution">La dirección corresponde a su base. Confirma dónde estará el servicio.</p> : point.coordenadaAproximada && <p className="exp-caution">Ubicación aproximada · confirma la dirección</p>}
+      {point.distance != null && <p className="exp-distance">{formatDistance(point.distance)} <span>en línea recta desde tu ubicación</span></p>}
+      <div className="exp-card-bottom">
+        <label className="exp-compare-check"><input type="checkbox" checked={comparing} onChange={() => onCompare(point.id)} /><span>Comparar<span className="sr-only"> {point.nombre}</span></span></label>
+        {hasCoordinates(point) ? <button type="button" className="exp-text-button" aria-label={`Ver en mapa: ${point.nombre}`} onClick={() => onSelect(point.id)}>Ver en mapa <Icon name="arrow" size={16} /></button> : <span className="exp-small">Ubicación por confirmar</span>}
       </div>
     </article>
   )

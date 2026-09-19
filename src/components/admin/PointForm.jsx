@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { geocodeAddress, resolveGoogleMapsLink } from '../../lib/mapCoordinates.js'
+import { geocodeAddress, isValidCoordinates, resolveGoogleMapsLink, validateGoogleMapsUrl } from '../../lib/mapCoordinates.js'
 import CoordinatePicker from './CoordinatePicker.jsx'
 
 const regions = [
@@ -27,27 +27,44 @@ const emptyPoint = {
   enlaceReferencia: '',
 }
 
-export default function PointForm({ point, saving, onSave, onCancel }) {
+export default function PointForm({ point, saving, disabled = false, onSave, onCancel }) {
   const [values, setValues] = useState(emptyPoint)
   const [coordinateLoading, setCoordinateLoading] = useState('')
   const [coordinateStatus, setCoordinateStatus] = useState({ text: '', type: '' })
 
   useEffect(() => {
-    setValues(point ? { ...emptyPoint, ...point } : emptyPoint)
+    setValues(point ? { ...emptyPoint, ...point, lat: point.lat ?? '', lng: point.lng ?? '' } : emptyPoint)
     setCoordinateStatus({ text: '', type: '' })
   }, [point])
 
   function updateField(event) {
+    if (disabled) return
     const { name, value, type, checked } = event.target
     setValues((current) => ({ ...current, [name]: type === 'checkbox' ? checked : value }))
   }
 
   function submit(event) {
     event.preventDefault()
+    if (disabled || coordinateLoading) return
+    if (!values.nombre.trim() || !values.municipio.trim() || !values.direccion.trim()) {
+      setCoordinateStatus({ text: 'Completa nombre, municipio y dirección con texto válido.', type: 'error' })
+      return
+    }
+    if (values.lat === '' || values.lng === '' || !isValidCoordinates(Number(values.lat), Number(values.lng))) {
+      setCoordinateStatus({ text: 'Revisa la latitud y longitud antes de guardar.', type: 'error' })
+      return
+    }
+    if (values.enlaceReferencia.trim()) {
+      try { validateGoogleMapsUrl(values.enlaceReferencia.trim()) } catch (error) {
+        setCoordinateStatus({ text: error.message, type: 'error' })
+        return
+      }
+    }
     onSave(values)
   }
 
   function setCoordinates({ lat, lng }, approximate = values.coordenadaAproximada) {
+    if (disabled || !isValidCoordinates(Number(lat), Number(lng))) return
     setValues((current) => ({
       ...current,
       lat: Number(lat).toFixed(7).replace(/0+$/, '').replace(/\.$/, ''),
@@ -66,8 +83,10 @@ export default function PointForm({ point, saving, onSave, onCancel }) {
     setCoordinateStatus({ text: '', type: '' })
     try {
       const coordinates = await resolveGoogleMapsLink(values.enlaceReferencia.trim())
-      setCoordinates(coordinates, false)
-      setCoordinateStatus({ text: 'Coordenadas obtenidas del enlace. Verifica el marcador antes de guardar.', type: 'success' })
+      setCoordinates(coordinates, coordinates.approximate !== false)
+      setCoordinateStatus({ text: coordinates.approximate
+        ? 'El enlace indica el centro de la vista, no un pin específico. La ubicación se conserva como aproximada; ajústala y confírmala antes de guardar.'
+        : 'Coordenadas del pin obtenidas. Verifica el marcador antes de guardar.', type: 'success' })
     } catch (error) {
       setCoordinateStatus({ text: error.message, type: 'error' })
     } finally {
@@ -95,19 +114,20 @@ export default function PointForm({ point, saving, onSave, onCancel }) {
   }
 
   return (
-    <form className="admin-form" onSubmit={submit}>
+    <form className="admin-form" onSubmit={submit} aria-busy={disabled || Boolean(coordinateLoading)}>
       <div className="admin-section-heading">
         <div>
           <span>{point ? `Editando #${point.id}` : 'Nuevo registro'}</span>
           <h2>{point ? point.nombre : 'Agregar punto'}</h2>
         </div>
         {point && (
-          <button type="button" className="admin-text-button" onClick={onCancel}>
+          <button type="button" className="admin-text-button" onClick={onCancel} disabled={disabled || Boolean(coordinateLoading)}>
             Cancelar edición
           </button>
         )}
       </div>
 
+      <fieldset disabled={disabled || Boolean(coordinateLoading)} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       <div className="admin-form-grid">
         <label className="admin-field admin-field-wide">
           <span>Nombre *</span>
@@ -196,8 +216,8 @@ export default function PointForm({ point, saving, onSave, onCancel }) {
             {coordinateStatus.text}
           </p>
         )}
-        <div className="admin-field-wide">
-          <CoordinatePicker lat={values.lat} lng={values.lng} onChange={(coordinates) => setCoordinates(coordinates)} />
+        <div className="admin-field-wide" style={{ pointerEvents: disabled || coordinateLoading ? 'none' : undefined }}>
+          <CoordinatePicker lat={isValidCoordinates(Number(values.lat), Number(values.lng)) ? values.lat : ''} lng={isValidCoordinates(Number(values.lat), Number(values.lng)) ? values.lng : ''} onChange={(coordinates) => { if (!coordinateLoading) setCoordinates(coordinates) }} />
         </div>
         <label className="admin-checkbox admin-field-wide">
           <input
@@ -210,9 +230,10 @@ export default function PointForm({ point, saving, onSave, onCancel }) {
         </label>
       </div>
 
-      <button className="admin-primary-button" type="submit" disabled={saving}>
+      <button className="admin-primary-button" type="submit" disabled={disabled || Boolean(coordinateLoading)}>
         {saving ? 'Guardando...' : point ? 'Guardar cambios' : 'Crear punto'}
       </button>
+      </fieldset>
     </form>
   )
 }

@@ -8,6 +8,7 @@ export default function SearchBar({ value, onChange }) {
       </svg>
       <input
         type="search"
+        maxLength={200}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder="Buscar por nombre, municipio o dirección..."

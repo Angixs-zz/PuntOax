@@ -30,16 +30,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check Supabase configuration
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-        run: test -n "$VITE_SUPABASE_URL" && test -n "$VITE_SUPABASE_PUBLISHABLE_KEY"
+      - name: Test
+        run: npm test
 
       - name: Build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_ASSISTANT_URL: ${{ vars.VITE_ASSISTANT_URL }}
         run: npm run build -- --base "/${GITHUB_REPOSITORY#*/}/"
 
       - name: Add single-page fallback
