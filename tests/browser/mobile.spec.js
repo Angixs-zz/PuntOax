@@ -27,8 +27,9 @@ async function touchTargets(locator) {
   expect(controls.length).toBeGreaterThan(0)
   for (const control of controls) {
     const box = await control.boundingBox()
-    expect(box.height).toBeGreaterThanOrEqual(44)
-    expect(box.width).toBeGreaterThanOrEqual(44)
+    // Leaflet's fractional positioning can report 43.9999…px for a 44px box.
+    expect(box.height).toBeGreaterThanOrEqual(43.99)
+    expect(box.width).toBeGreaterThanOrEqual(43.99)
   }
 }
 
