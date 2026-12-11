@@ -16,7 +16,7 @@ export function validateChatBody(body) {
 export function buildResponseRequest({ message, history }, catalog, model = 'gpt-4.1-mini') {
   const records = catalog.map(point => ({
     id: String(point.id), nombre: point.nombre, municipio: point.municipio, region: point.region,
-    institucion: point.institucion || '', costo: point.costo || 'sin confirmar', pruebas: point.pruebas || [],
+    institucion: point.institucion || '', costo: point.costo || 'sin confirmar', pruebas: point.pruebas || [], servicios: point.servicios || [],
     requisitos: point.requisitos || point.restricciones || '',
   }))
   return {

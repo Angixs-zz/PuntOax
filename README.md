@@ -23,6 +23,8 @@ npm run preview
 
 `npm run dev` incluye `/api/chat` para probar el asistente. `npm run preview` solo sirve los archivos estáticos: para probar el backend de producción utiliza Vercel o un servidor Node compatible.
 
+La copia de referencia incorpora el catálogo ITS recuperado; consulta [la procedencia y las verificaciones](docs/CATALOGO-RECUPERADO.md). Para verla sin conectar una base, inicia el proyecto sin variables de Supabase.
+
 ## Qué incluye
 
 - **Inicio:** búsqueda directa, cifras calculadas desde los datos cargados, accesos por región y preguntas frecuentes.
@@ -30,7 +32,7 @@ npm run preview
 - **Favoritos:** guardados solo en este navegador; acceso en `/mapa?favoritos=1` y borrado desde la guía.
 - **Comparación:** hasta tres centros, tabla de horarios/costos/requisitos y descarga de resumen con fuentes.
 - **Cercanía:** ubicación opcional, distancias en línea recta y posibilidad de borrar la ubicación de la sesión. No calcula tiempos de viaje.
-- **Mapa:** ajuste a resultados, marcadores identificados, vista de todos los puntos, detalles y enlaces a rutas. Los pines aproximados y las bases de servicios móviles se distinguen explícitamente.
+- **Mapa:** ajuste a resultados, marcadores identificados, vista de todos los puntos, detalles y enlaces a rutas. Los pines aproximados y las ubicaciones registradas de servicios móviles se distinguen explícitamente.
 - **Guía `/guia`:** checklist de preparación, explicación de datos y preferencias de privacidad.
 - **Investigación `/investigacion`:** distribución calculada desde el directorio cargado, análisis de referencia y fuentes originales.
 - **Asistente:** guía local útil sin credenciales e integración de IA activada explícitamente por la persona.
@@ -50,7 +52,7 @@ No uses una clave `service_role`, contraseña de base de datos ni secretos en va
 
 Las migraciones y el procedimiento de administradores están en [docs/ADMINISTRACION.md](docs/ADMINISTRACION.md). La migración `001_schema.sql` permite instalar un proyecto nuevo; antes de aplicarla sobre una base existente hay que revisar su esquema y políticas. **Este cambio de código no ejecuta migraciones ni altera datos remotos.**
 
-Los campos centrales editados en la base (nombre, dirección, horario, restricciones y coordenadas) prevalecen sobre la capa editorial. `src/data/pointMetadata.js` agrega servicios y fuentes históricas, que deben revisarse cuando cambie un establecimiento. El asistente IA usa su propia copia de referencia; no se sincroniza automáticamente con los cambios de la base.
+Los campos centrales editados en la base (nombre, dirección, horario, restricciones y coordenadas) prevalecen sobre la capa editorial. `src/data/pointMetadata.js` agrega servicios y fuentes históricas, que deben revisarse cuando cambie un establecimiento. El asistente IA usa la misma copia de referencia del directorio; no se sincroniza automáticamente con los cambios de la base.
 
 ## Activar IA
 
@@ -80,11 +82,11 @@ Pages no ejecuta `/api/chat`. Para usar IA, despliega el backend aparte y config
 ## Datos y privacidad
 
 - El directorio es una selección informativa, no un censo ni una evaluación clínica. La ausencia de datos no implica ausencia de servicio.
-- `puntos.json` es una copia de referencia histórica. No se geocodifican centros al abrir la aplicación.
+- `puntos.json` es una copia de referencia. No se geocodifican centros al abrir la aplicación.
 - La ubicación se solicita por acción explícita y queda en memoria, sin almacenarse en favoritos ni enviarse automáticamente al chat. Los mapas externos reciben las solicitudes necesarias para dibujar sus teselas.
 - Favoritos guarda únicamente IDs en `localStorage` bajo `puntoax:favorites:v1`. Comparaciones y checklist permanecen en memoria.
 - Las conversaciones no se guardan en el navegador; el proveedor de IA tiene sus propias condiciones de tratamiento de datos.
-- Las distancias son geodésicas; las bases de servicios móviles quedan excluidas de la búsqueda del centro fijo más cercano.
+- Las distancias son geodésicas; las ubicaciones registradas de servicios móviles quedan excluidas de la búsqueda del centro fijo más cercano.
 - El mapa usa OpenStreetMap con atribución visible. Los enlaces de rutas abren un servicio externo.
 
 ## Estructura
@@ -102,5 +104,5 @@ api/                Endpoint de IA y validación del servidor
 supabase/           Migraciones y resolución protegida de enlaces
 scripts/            Geocodificación auxiliar (no se ejecuta al abrir la web)
 tests/              Pruebas de comportamiento y validación
-docs/               Configuración de administración y asistente
+docs/               Administración, asistente y catálogo recuperado
 ```

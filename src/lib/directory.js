@@ -19,13 +19,26 @@ export function filtersToParams(filters, pointId) {
   if (pointId != null) params.set('punto', String(pointId))
   return params
 }
+export function horarioLabel(point) {
+  return point.horario ? `${point.horario} · vigencia por confirmar` : 'Horario por confirmar'
+}
+export function pruebasLabel(point) {
+  return point.pruebas?.length ? `${point.pruebas.join(', ')} · registradas en el catálogo, disponibilidad por confirmar` : 'Por confirmar con el centro'
+}
+export function serviciosLabel(point) {
+  return point.servicios?.length ? `${point.servicios.join('. ')} · registrados en el catálogo, pendientes de verificar` : 'Por confirmar'
+}
 export function hasCoordinates(point) {
   return Number.isFinite(point.lat) && Number.isFinite(point.lng) && Math.abs(point.lat) <= 90 && Math.abs(point.lng) <= 180
+}
+export function ubicacionLabel(point) {
+  const base = !hasCoordinates(point) ? 'Por confirmar' : point.tipo === 'movil' ? 'Ubicación registrada de servicio móvil' : 'Pin registrado'
+  return [base, ...(point.tipo === 'movil' ? ['confirma su ubicación operativa'] : []), ...(point.coordenadaAproximada ? ['aproximada o sin verificar'] : [])].join(' · ')
 }
 export function filterPoints(points, filters, favorites = []) {
   const tokens = normalize(filters.query).split(/\s+/).filter(Boolean)
   return points.filter((point) => {
-    const searchable = normalize([point.nombre, point.institucion, point.municipio, point.direccion, point.region, ...(point.pruebas || [])].join(' '))
+    const searchable = normalize([point.nombre, point.institucion, point.municipio, point.direccion, point.region, ...(point.pruebas || []), ...(point.servicios || [])].join(' '))
     return tokens.every((token) => searchable.includes(token))
       && (filters.region === 'Todos' || point.region === filters.region)
       && (filters.sector === 'Todos' || (filters.sector === 'sin_clasificar' ? !point.sector : point.sector === filters.sector))

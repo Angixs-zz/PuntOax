@@ -1,6 +1,6 @@
 # Asistente PuntOax
 
-El chat empieza como **Guía local**, una búsqueda en el catálogo cargado en el navegador. No se presenta como IA ni envía conversaciones al servidor. Encuentra puntos por región, municipio y gratuidad registrada; muestra requisitos, horarios registrados y fuentes. No interpreta resultados ni ofrece diagnóstico o tratamiento.
+El chat empieza como **Guía local**, una búsqueda en el catálogo cargado en el navegador. No se presenta como IA ni envía conversaciones al servidor. Encuentra puntos por región, municipio, gratuidad y servicios registrados; muestra requisitos, horarios registrados y fuentes. No interpreta resultados ni ofrece diagnóstico o tratamiento.
 
 **Activar IA** es una acción explícita. Borra la conversación visible anterior, abre una conversación nueva y explica que las consultas nuevas se envían a OpenAI. No comparte coordenadas, favoritos ni otros datos del navegador. La conversación se mantiene solamente en memoria de la página; cerrar el panel conserva esa memoria, borrar la conversación o salir de la página la elimina. No se escribe en localStorage, cookies o Supabase. No se deben introducir datos personales ni de salud.
 
@@ -21,7 +21,7 @@ Para hosting estático (por ejemplo GitHub Pages), despliega **el backend por se
 
 ## Datos y límites
 
-La IA usa una **copia de referencia** formada en el servidor por `src/data/puntos.json` y `src/data/pointMetadata.js`. No acepta un catálogo enviado por el cliente y no asume que esta copia esté sincronizada con los cambios de Supabase. El aviso aparece en la interfaz y en cada respuesta de IA. Actualizar la copia y volver a desplegar es necesario para cambiar la información del asistente. Fechas de revisión mayores a 90 días aparecen como pendientes de actualización; incluso los datos recientes requieren confirmación antes de acudir.
+La IA usa la misma **copia de referencia** del directorio, formada en el servidor por `src/data/puntos.json` y `src/data/catalogoRecuperado.json` mediante la composición compartida de `src/lib/pointModel.js`. No acepta un catálogo enviado por el cliente y no asume que esta copia esté sincronizada con los cambios de Supabase. El aviso aparece en la interfaz y en cada respuesta de IA. Actualizar la copia y volver a desplegar es necesario para cambiar la información del asistente. Fechas de revisión mayores a 90 días aparecen como pendientes de actualización; incluso los datos recientes requieren confirmación antes de acudir.
 
 OpenAI clasifica la intención y selecciona IDs mediante un esquema JSON estricto. El servidor valida esa selección y construye los textos y enlaces a partir de su catálogo: no muestra texto médico libre, HTML, direcciones web o teléfonos generados por el modelo. Los enlaces de fichas usan `/mapa?punto=ID`. Un ID desconocido o una respuesta incompleta produce un error recuperable. La IA puede equivocarse en la selección de centros o intención; sus resultados necesitan revisión y no equivalen a disponibilidad confirmada.
 
