@@ -52,12 +52,13 @@ export default function AssistantChat() {
 
   useEffect(() => {
     const dialog = dialogRef.current
+    const launcher = launcherRef.current
     if (!open) return
     if (!dialog.open) dialog.showModal()
     inputRef.current?.focus()
     return () => {
       if (dialog.open) dialog.close()
-      const target = openerRef.current?.isConnected ? openerRef.current : launcherRef.current
+      const target = openerRef.current?.isConnected ? openerRef.current : launcher
       target?.focus()
     }
   }, [open])
@@ -83,7 +84,11 @@ export default function AssistantChat() {
   }
 
   function addLocalAnswer(message) {
-    const result = getLocalReply(message, points)
+    const previous = messages.findLast(item => item.role === 'assistant')
+    const result = getLocalReply(message, points, {
+      previousIds: previous?.mode === 'local' ? previous.sources?.map(item => item.id) : [],
+      pendingKind: previous?.mode === 'local' ? previous.pendingKind : undefined,
+    })
     setMessages(current => [...current, { role: 'assistant', ...result }])
   }
 
@@ -104,7 +109,7 @@ export default function AssistantChat() {
       if (generation !== generationRef.current) return
       if (failure.status === 503) {
         setMode('local')
-        setNotice('La IA todavía no está configurada. Continuamos con la guía local; esta respuesta se prepara en tu navegador.')
+        setNotice('La IA no está disponible. Continuamos con la guía local; esta respuesta se prepara en tu navegador.')
         addLocalAnswer(attempt.message)
         attemptRef.current = null
       } else {
@@ -158,9 +163,9 @@ export default function AssistantChat() {
           <p id="assistant-description">Te ayudamos a encontrar puntos y entender sus requisitos. Sin orientación médica.</p>
           {mode === 'local' ? <>
             <p className="assistant-privacy">La guía local funciona en tu navegador. Al activar IA, tus consultas nuevas se envían a OpenAI. Evita datos personales o de salud.</p>
-            <button type="button" className="assistant-ai-toggle" onClick={() => { resetConversation('ai'); setNotice('IA activada. Iniciamos una conversación nueva; no enviamos tus mensajes anteriores. Las respuestas usan una copia de referencia del directorio.'); }}>Activar IA <span aria-hidden="true">✦</span></button>
+            <button type="button" className="assistant-ai-toggle" onClick={() => { resetConversation('ai'); setNotice('IA activada. Iniciamos una conversación nueva; no enviamos tus mensajes anteriores. Cada respuesta indica el origen del catálogo consultado.'); }}>Activar IA <span aria-hidden="true">✦</span></button>
           </> : <>
-            <p className="assistant-privacy">IA con catálogo de referencia, sin información en tiempo real. Tus consultas se envían a OpenAI. Evita datos personales o de salud.</p>
+            <p className="assistant-privacy">La IA consulta el directorio; no comprueba la disponibilidad en el centro. Tus consultas se envían a OpenAI. Evita datos personales o de salud.</p>
             <button type="button" className="assistant-ai-toggle" onClick={useLocalFallback}>Cambiar a guía local</button>
           </>}
         </div>
@@ -199,7 +204,7 @@ export default function AssistantChat() {
               onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); sendMessage() } }} />
             <button type="submit" className="assistant-send" disabled={busy || pointsLoading || !draft.trim()} aria-label="Enviar consulta"><ChatIcon type="send" /></button>
           </form>
-          <div className="assistant-compose-meta"><span>{mode === 'local' ? 'Guía local' : 'IA con catálogo de referencia'}{mode === 'local' && source === 'reference' ? ' · copia de referencia' : ''}</span><button type="button" onClick={() => resetConversation()} disabled={!messages.length && !draft}>Borrar conversación</button></div>
+          <div className="assistant-compose-meta"><span>{mode === 'local' ? 'Guía local' : 'IA con catálogo del servidor'}{mode === 'local' && source === 'reference' ? ' · copia de referencia' : ''}</span><button type="button" onClick={() => resetConversation()} disabled={!messages.length && !draft}>Borrar conversación</button></div>
           <p className="assistant-session-note">No guardamos este chat en tu dispositivo. Al salir de la página, se borra.</p>
         </div>
       </div>

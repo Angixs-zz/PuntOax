@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { geocodeAddress, isValidCoordinates, resolveGoogleMapsLink, validateGoogleMapsUrl } from '../../lib/mapCoordinates.js'
 import CoordinatePicker from './CoordinatePicker.jsx'
+import { reviewFields } from '../../lib/pointModel.js'
+import { safeSourceUrl } from '../../lib/directory.js'
 
 const regions = [
   'Oaxaca y zona metropolitana',
@@ -23,8 +25,13 @@ const emptyPoint = {
   restricciones: '',
   region: 'Oaxaca y zona metropolitana',
   tipo: 'fijo',
-  coordenadaAproximada: false,
+  coordenadaAproximada: true,
   enlaceReferencia: '',
+  estadoRevision: 'pendiente',
+  fuenteRevision: '',
+  fechaRevision: '',
+  camposVerificados: [],
+  pruebas: [], servicios: [], costo: '', fuenteOperativa: '',
 }
 
 export default function PointForm({ point, saving, disabled = false, onSave, onCancel }) {
@@ -59,6 +66,14 @@ export default function PointForm({ point, saving, disabled = false, onSave, onC
         setCoordinateStatus({ text: error.message, type: 'error' })
         return
       }
+    }
+    if (values.fuenteRevision && !safeSourceUrl(values.fuenteRevision)) {
+      setCoordinateStatus({ text: 'La fuente de comprobación debe ser una dirección HTTP o HTTPS.', type: 'error' })
+      return
+    }
+    if (values.estadoRevision === 'confirmado' && !values.camposVerificados.length) {
+      setCoordinateStatus({ text: 'Selecciona los campos comprobados antes de confirmar la revisión.', type: 'error' })
+      return
     }
     onSave(values)
   }
@@ -229,6 +244,44 @@ export default function PointForm({ point, saving, disabled = false, onSave, onC
           <span>La coordenada es aproximada</span>
         </label>
       </div>
+      <fieldset>
+        <legend>Revisión de la ficha</legend>
+        {['pruebas','servicios'].map(field => <label key={field} className="admin-field">
+          {field === 'pruebas' ? 'Pruebas registradas' : 'Servicios registrados'} (uno por línea)
+          <textarea value={(values[field] || []).join('\n')} onChange={event => {
+            const lines = event.target.value.split('\n')
+            setValues(current => ({ ...current, [field]: lines }))
+          }} />
+        </label>)}
+        <label className="admin-field">Costo registrado
+          <select value={values.costo || ''} onChange={event => {
+            const costo = event.target.value
+            setValues(current => ({ ...current, costo, costoLabel: { gratuito: 'Servicio gratuito según fuente', con_costo: 'Con costo según fuente' }[costo] }))
+          }}>
+            <option value="">Sin documentar</option><option value="gratuito">Gratuito</option><option value="con_costo">Con costo</option>
+          </select>
+        </label>
+        {values.procedencia && <p>Procedencia: {values.procedencia}. {safeSourceUrl(values.fuenteOperativa) && <a href={safeSourceUrl(values.fuenteOperativa)} target="_blank" rel="noreferrer">Fuente original</a>}</p>}
+        <label className="admin-field">Estado
+          <select name="estadoRevision" value={values.estadoRevision} onChange={updateField}>
+            {['pendiente','confirmado','desactualizado','retirado'].map(status => <option key={status}>{status}</option>)}
+          </select>
+        </label>
+        <label className="admin-field">Fuente de comprobación (URL)
+          <input type="url" name="fuenteRevision" value={values.fuenteRevision} required={values.estadoRevision === 'confirmado'} onChange={updateField} />
+        </label>
+        <label className="admin-field">Fecha de comprobación
+          <input type="date" name="fechaRevision" value={values.fechaRevision} required={values.estadoRevision === 'confirmado'} max={new Date().toLocaleDateString('en-CA')} onChange={updateField} />
+        </label>
+        <fieldset><legend>Campos comprobados</legend>
+          {reviewFields.map(field => <label key={field} className="admin-checkbox">
+            <input type="checkbox" checked={values.camposVerificados.includes(field)}
+              onChange={event => setValues(current => ({ ...current, camposVerificados: event.target.checked
+                ? [...current.camposVerificados, field] : current.camposVerificados.filter(value => value !== field) }))} />
+            {field}
+          </label>)}
+        </fieldset>
+      </fieldset>
 
       <button className="admin-primary-button" type="submit" disabled={disabled || Boolean(coordinateLoading)}>
         {saving ? 'Guardando...' : point ? 'Guardar cambios' : 'Crear punto'}

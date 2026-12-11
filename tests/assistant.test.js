@@ -3,11 +3,23 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { EventEmitter } from 'node:events'
 import { getReferencePoints } from '../src/lib/pointModel.js'
-import { buildCatalogReply, getLocalReply, isMedicalRequest, requestAssistant, safeSourceUrl, searchCatalog, verificationStatus } from '../src/lib/assistant.js'
+import { ASSISTANT_SUGGESTIONS, buildCatalogReply, getLocalReply, isMedicalRequest, requestAssistant, safeSourceUrl, searchCatalog, verificationStatus } from '../src/lib/assistant.js'
 import { buildResponseRequest, createRateLimiter, readResponseSelection, validateChatBody } from '../api/_lib/chat-core.js'
 import handler from '../api/chat.js'
 
 const catalog = getReferencePoints()
+test('todas las sugerencias orientan; las repreguntas respetan el centro y las ambigüedades', () => {
+  for (const suggestion of ASSISTANT_SUGGESTIONS) {
+    assert.doesNotMatch(getLocalReply(suggestion, catalog).text, /No encontré/)
+  }
+  const context = { previousIds: ['19'] }
+  assert.match(getLocalReply('¿Y su horario?', catalog, context).text, /AHF/)
+  const general = getLocalReply('¿Qué necesito llevar?', catalog)
+  assert.match(general.text, /confirma.*cita.*documento/i)
+  assert.match(getLocalReply('AHF', catalog, { pendingKind: general.pendingKind }).text, /confidenciales|requisitos/i)
+  assert.match(getLocalReply('¿Su horario?', catalog, { previousIds: ['3','19'] }).text, /Cuál de estos centros/)
+  assert.deepEqual(getLocalReply('requisitos en MunicipioInexistente', catalog, context).sources, [])
+})
 const responseWith = value => ({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(value) }] }] })
 
 test('guía local combina gratuidad y región sin incluir puntos sin costo registrado', () => {
@@ -177,6 +189,8 @@ test('endpoint sin clave responde 503; consentimiento y CORS se validan antes de
 
 test('endpoint con proveedor simulado usa solo catálogo servidor y aborta al desconectar', async () => {
   const savedKey = process.env.OPENAI_API_KEY
+  const savedLocal = process.env.ASSISTANT_LOCAL_DEV
+  process.env.ASSISTANT_LOCAL_DEV = '1'
   const savedFetch = globalThis.fetch
   process.env.OPENAI_API_KEY = 'test-key-not-real'
   let requestBody
@@ -212,6 +226,7 @@ test('endpoint con proveedor simulado usa solo catálogo servidor y aborta al de
     assert.equal(disconnected.listenerCount('close'), 0)
   } finally {
     globalThis.fetch = savedFetch
+    if (savedLocal === undefined) delete process.env.ASSISTANT_LOCAL_DEV; else process.env.ASSISTANT_LOCAL_DEV = savedLocal
     if (savedKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = savedKey
   }
 })

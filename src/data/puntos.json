@@ -224,20 +224,6 @@
     "coordenadaAproximada": true
   },
   {
-    "id": 18,
-    "nombre": "Caravanas DIF Estatal",
-    "institucion": "DIF Estatal Oaxaca",
-    "municipio": "Cobertura estatal",
-    "direccion": "Murguía #802, Ruta Independencia, Centro, Oaxaca de Juárez, Oaxaca, CP 68000.",
-    "horario": "",
-    "lat": 17.0604663,
-    "lng": -96.7253575,
-    "restricciones": "Servicio móvil: consulta disponibilidad actual.",
-    "region": "Oaxaca y zona metropolitana",
-    "tipo": "movil",
-    "coordenadaAproximada": true
-  },
-  {
     "id": 19,
     "nombre": "AHF Santa Cruz Xoxocotlán",
     "institucion": "AHF",

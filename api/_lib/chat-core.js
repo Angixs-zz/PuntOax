@@ -17,7 +17,7 @@ export function buildResponseRequest({ message, history }, catalog, model = 'gpt
   const records = catalog.map(point => ({
     id: String(point.id), nombre: point.nombre, municipio: point.municipio, region: point.region,
     institucion: point.institucion || '', costo: point.costo || 'sin confirmar', pruebas: point.pruebas || [], servicios: point.servicios || [],
-    requisitos: point.requisitos || point.restricciones || '',
+    requisitos: point.restricciones || point.requisitos || '',
   }))
   return {
     model, store: false, max_output_tokens: 700,
@@ -31,7 +31,7 @@ export function buildResponseRequest({ message, history }, catalog, model = 'gpt
   }
 }
 
-export function readResponseSelection(response, catalog, message) {
+export function readResponseSelection(response, catalog, message, source = 'reference') {
   if (isMedicalRequest(message)) return buildCatalogReply('medical', [], { mode: 'local' })
   if (response.status && response.status !== 'completed') throw new Error('Respuesta incompleta.')
   const text = (response.output || []).filter(item => item.type === 'message')
@@ -47,7 +47,7 @@ export function readResponseSelection(response, catalog, message) {
   const points = ids.map(id => catalog.find(point => String(point.id) === id))
     .filter(point => (!wantsFree || point.costo === 'gratuito') && (!requestedRegion || point.region === requestedRegion))
   const reply = buildCatalogReply(selection.kind, points, { mode: 'ai' })
-  return { ...reply, notice: `Copia de referencia del directorio; puede diferir de la lista actual. ${reply.notice}` }
+  return { ...reply, notice: `${source === 'live' ? 'Directorio consultado en la base pública.' : 'Copia de referencia del directorio; puede diferir de la lista actual.'} ${reply.notice}` }
 }
 
 export function createRateLimiter({ limit = 12, windowMs = 60_000, maxEntries = 5000 } = {}) {

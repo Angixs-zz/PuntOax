@@ -14,11 +14,11 @@ La consulta pública puede mostrar el directorio de referencia cuando no hay con
    on conflict (user_id) do nothing;
    ```
 
-4. Abre `/admin`, inicia sesión y, si la tabla está vacía, usa **Importar puntos de referencia**. El servidor valida la solicitud, conserva los IDs originales y actualiza la secuencia para las siguientes altas.
-5. Como alternativa para una instalación nueva, aplica las migraciones `002_seed_puntos.sql`, `003_refresh_verified_point_details.sql` y `004_update_sanidad_detection_point.sql` en orden. No necesitas ejecutar la importación de la interfaz si ya cargaste los datos mediante SQL.
+4. **Instalación con el panel:** después de `001`, aplica `005_review.sql` y `006_reconcile_catalog.sql` (omite las semillas históricas `002`–`004`). Abre `/admin`, inicia sesión y, en la tabla vacía, pulsa **Importar puntos de referencia**.
+5. **Instalación con SQL:** en un proyecto nuevo, aplica `001` a `006` en orden. `006` reconoce la semilla histórica intacta, incorpora el catálogo actual y marca como retiradas las dos fichas históricas sin borrarlas. El resultado público de ambos procedimientos son las mismas 34 fichas.
 6. Comprueba el directorio y revisa los datos operativos antes de presentarlos como vigentes. La importación no constituye una nueva verificación de horarios, teléfonos o disponibilidad.
 
-La migración `001` puede volver a ejecutarse sin borrar registros. Si la base ya existe, revisa su estructura y respaldo antes de aplicarla: se conserva el contenido, se actualizan los permisos de los objetos administrados y se agregan protecciones de escritura. La tabla existente debe tener una columna `id` con secuencia identity o serial y los campos del directorio. No se migra automáticamente una estructura distinta.
+**Base en uso:** respalda y revisa el esquema y las políticas; aplica únicamente migraciones pendientes, una vez y en orden. Si ya tienes el esquema `001`, revisa `005` y `006` en pruebas antes de publicar el nuevo panel. No vuelvas a ejecutar `001` después de `005`. La conciliación compara los campos de las 19 filas históricas, excepto sus marcas temporales. En una base personalizada no se insertan centros ausentes ni se sobrescriben datos centrales: solo se completan metadatos faltantes de filas que coinciden exactamente con la copia de referencia. Revisa las diferencias restantes desde el panel.
 
 **La migración histórica `002` hace actualizaciones por ID.** Ejecutarla sobre una base en uso puede reemplazar cambios editoriales. Para una tabla existente, aplica únicamente los cambios de esquema que hayas revisado; usa la interfaz para las modificaciones cotidianas.
 
@@ -35,19 +35,27 @@ Para revocar una cuenta, elimina su UUID de `private.admin_users` desde el edito
 
 ## Importación atómica
 
-El botón llama a `seed_initial_points(points_json)`. La función comprueba permisos, bloquea temporalmente las escrituras de la tabla, verifica que siga vacía, valida campos e identificadores, inserta el lote completo y ajusta la secuencia. Una segunda importación concurrente se rechaza cuando encuentra los datos de la primera. No mezcla registros ni actualiza una tabla poblada.
+El botón llama a `seed_catalog_points(points_json)`. El servidor comprueba permisos, bloquea las escrituras, exige una tabla vacía, valida las filas y conserva IDs, secuencia y metadatos en una sola transacción. Un panel nuevo con un esquema anterior falla explícitamente en lugar de importar una copia incompleta.
 
 Los IDs del respaldo se conservan porque enlazan con los metadatos editoriales del directorio. La importación falla si recibe IDs repetidos, coordenadas fuera de rango o campos obligatorios vacíos. No existe un método alternativo desde la interfaz que omita estos controles.
 
-Si el botón informa que no existe la función, revisa la aplicación de `001_schema.sql` y la disponibilidad de la RPC en Supabase. Si indica que la tabla no está vacía, recarga el listado; no borres registros para forzar otra importación.
+Si no existe la función, comprueba `005_review.sql` y la disponibilidad de la RPC en Supabase. Si la tabla no está vacía, recarga el listado; no borres registros para forzar otra importación.
 
 ## Guardar y editar
 
 Durante una escritura se bloquean la selección de otro registro, la eliminación, la importación, el formulario y el cierre de sesión. Esto evita que la respuesta de un guardado descarte otra edición. Los fallos liberan los controles, conservan el formulario cuando es posible y muestran el resultado. Una carga fallida ofrece reintento y no se presenta como una tabla vacía.
 
-No se implementa bloqueo entre administradores de distintas sesiones: si dos personas editan el mismo registro, la última escritura confirmada prevalece. Coordinen modificaciones simultáneas del mismo punto.
+Las ediciones y eliminaciones comprueban la versión (`updated_at`) leída. Si otra sesión modificó la ficha, recarga el listado, revisa sus cambios y vuelve a editar.
+
+**Revisión:** edita las pruebas, servicios y costo cuando corresponda. Para confirmar, registra una fuente HTTP(S), una fecha no futura y los campos realmente comprobados. La fecha editorial heredada se conserva aparte y no confirma toda la ficha. «Desactualizado» mantiene visible el registro con su estado; «Retirado» lo oculta al público sin borrarlo. El historial registra altas, ediciones y bajas desde `005`, con valores anteriores/posteriores, fecha y UUID del responsable obtenido de la sesión. Las operaciones de mantenimiento sin sesión quedan identificadas como tales. Solo los administradores pueden leer el historial; el cliente no puede escribirlo.
+
+**Diagnóstico del directorio:** el navegador emite `puntoax:directory-load` con `{result, count}` por intento de carga. `live` indica éxito, `reference_only` el modo local intencionado, `fallback_configuration` una configuración inválida y `fallback_error` un fallo de consulta. Los dos últimos generan un aviso en consola. Por defecto, los contadores duran lo que la página y no envían telemetría.
+
+En Vercel, `VITE_DIRECTORY_METRICS=1` en compilación y servidor activa el recuento central: agrupa los eventos `directory_load` por `result` en los logs del alojamiento. Se envía solo una de esas cuatro categorías al mismo origen, sin credenciales ni referente HTTP. El handler no registra la petición, el texto buscado, errores en bruto, coordenadas, identificadores ni datos sanitarios. Los logs de acceso de la infraestructura se configuran aparte. Deja el indicador vacío en alojamiento estático sin endpoint.
 
 ## Coordenadas y enlaces
+
+Si cambias los datos de una ficha confirmada sin actualizar la evidencia de revisión, la base la marca como **desactualizada**. La comprobación anterior permanece en el historial. Tras verificar el cambio, registra la fuente y los campos revisados y vuelve a confirmar.
 
 - Solo se aceptan enlaces HTTPS de los dominios autorizados de Google Maps, sin credenciales ni puertos especiales.
 - Un pin específico o consulta con coordenadas proporciona una ubicación explícita; revísala antes de guardar.
@@ -68,7 +76,7 @@ node --test tests/coordinates.test.js
 
 Cubre dominios permitidos, dominios engañosos, protocolo, credenciales, puertos, rangos, coordenadas cero, diferencias entre pin y cámara, rutas ambiguas, escapes malformados y respuestas de geocodificación. Los proveedores están simulados: no envía consultas externas.
 
-La migración y la Edge Function deben comprobarse en una instancia de pruebas antes del despliegue. Casos mínimos:
+`npm run test:db` crea un clúster PostgreSQL desechable en Linux (requiere `pg_config`, binarios del servidor y un usuario sin privilegios de root). Ejecuta ambas instalaciones y comprueba su equivalencia, conservación de una edición, restricciones de revisión, historial y RLS. Simula el contrato mínimo de Supabase Auth; la autenticación de extremo a extremo y la Edge Function se comprueban en una instancia de pruebas antes del despliegue. Casos mínimos:
 
 1. Visitante: puede leer puntos; no puede escribir ni consultar la lista privada de administradores.
 2. Usuario autenticado sin permiso: puede leer; CRUD, importación y resolución de enlaces cortos se rechazan.

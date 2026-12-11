@@ -8,3 +8,4 @@ if (supabaseUrl && supabasePublishableKey) {
 }
 export const supabase = client
 export const isSupabaseConfigured = Boolean(client)
+export const hasConnectionSettings = Boolean(supabaseUrl || supabasePublishableKey)

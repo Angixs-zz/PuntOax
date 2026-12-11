@@ -1,0 +1,42 @@
+{
+  "1": {
+    "nombre": "Punto Fijo de Detección – Dirección de Sanidad",
+    "municipio": "Oaxaca de Juárez"
+  },
+  "3": {
+    "nombre": "IMEDI",
+    "municipio": "Oaxaca de Juárez"
+  },
+  "4": {
+    "nombre": "COESIDA Oaxaca",
+    "municipio": "San Bartolo Coyotepec"
+  },
+  "5": {
+    "nombre": "Ciudad Universitaria UABJO",
+    "municipio": "Oaxaca de Juárez"
+  },
+  "7": {
+    "nombre": "Tlalixtac de Cabrera",
+    "municipio": "Tlalixtac de Cabrera"
+  },
+  "9": {
+    "nombre": "Miahuatlán de Porfirio Díaz",
+    "municipio": "Miahuatlán de Porfirio Díaz"
+  },
+  "11": {
+    "nombre": "Tlaxiaco",
+    "municipio": "Heroica Ciudad de Tlaxiaco"
+  },
+  "13": {
+    "nombre": "CAPASITS - Pinotepa Nacional",
+    "municipio": "Santiago Pinotepa Nacional"
+  },
+  "14": {
+    "nombre": "CAPASITS - Salina Cruz",
+    "municipio": "Salina Cruz"
+  },
+  "19": {
+    "nombre": "AHF Santa Cruz Xoxocotlán",
+    "municipio": "Santa Cruz Xoxocotlán"
+  }
+}

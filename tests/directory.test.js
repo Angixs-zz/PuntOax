@@ -2,22 +2,22 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { defaultFilters, directionsUrl, filterPoints, filtersToParams, hasCoordinates, horarioLabel, pruebasLabel, readFilters, serviciosLabel, ubicacionLabel } from '../src/lib/directory.js'
-import { getReferencePoints, toAppPoint, toDatabasePoint } from '../src/lib/pointModel.js'
+import { getReferencePoints, isPublicDirectoryPoint, toAppPoint, toDatabasePoint } from '../src/lib/pointModel.js'
 import { calculateDistance } from '../src/utils/distance.js'
 const points = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url))).map(toAppPoint)
 
 test('Live edits remain authoritative over editorial metadata', () => {
   const point = toAppPoint({ id: 1, nombre: 'Nuevo nombre', direccion: 'Nueva dirección', horario: '', lat: 17, lng: -96, coordenada_aproximada: false })
   assert.equal(point.nombre, 'Nuevo nombre'); assert.equal(point.direccion, 'Nueva dirección'); assert.equal(point.horario, ''); assert.equal(point.coordenadaAproximada, false)
-  assert.equal(point.costo, 'gratuito')
+  assert.equal(point.costo, undefined)
 })
 test('Search ignores accents and accepts words in any order', () => {
   const result = filterPoints(points, { ...defaultFilters, query: 'LEON huajuapan' })
   assert.equal(result.length, 1); assert.equal(result[0].id, 10)
 })
 test('Combines search, source region, cost and favorites without inventing classifications', () => {
-  const result = filterPoints(points, { ...defaultFilters, region: 'Costa', access: 'gratuito', favoritesOnly: true }, [13, 17])
-  assert.deepEqual(result.map(p => p.id), [13])
+  const result = filterPoints(getReferencePoints(), { ...defaultFilters, region: 'Oaxaca y zona metropolitana', access: 'gratuito', favoritesOnly: true }, [19, 17])
+  assert.deepEqual(result.map(p => p.id), [19])
   assert.equal(filterPoints(points, { ...defaultFilters, region: 'Región inexistente' }).length, 0)
 })
 test('Shared filters round-trip without leaking location or local favorites', () => {
@@ -38,9 +38,9 @@ test('Invalid or absent coordinates do not reach map or distance functions', () 
   assert.equal(hasCoordinates({lat:999,lng:-96}),false)
   assert.equal(hasCoordinates({lat:0,lng:0}),true)
 })
-test('Approximate points request directions by address instead of imprecise pin', () => {
+test('Directions use the recorded point even when an address is ambiguous', () => {
   const url = new URL(directionsUrl({direccion:'Calle Uno 3',lat:17,lng:-96,coordenadaAproximada:true}))
-  assert.equal(url.searchParams.get('destination'),'Calle Uno 3, Oaxaca, México')
+  assert.equal(url.searchParams.get('destination'),'17,-96')
   assert.equal(new URL(directionsUrl({lat:17,lng:-96})).searchParams.get('destination'),'17,-96')
 })
 test('Database conversion normalizes optional fields without persisting UI state', () => {
@@ -116,4 +116,23 @@ test('Ubicación label keeps movil and approximate caveats without coordinates',
   assert.equal(ubicacionLabel({ tipo: 'fijo', lat: null, lng: null, coordenadaAproximada: true }), 'Por confirmar · aproximada o sin verificar')
   assert.equal(ubicacionLabel({ tipo: 'fijo', lat: 17, lng: -96 }), 'Pin registrado')
   assert.equal(ubicacionLabel({ tipo: 'fijo', lat: 17, lng: -96, coordenadaAproximada: true }), 'Pin registrado · aproximada o sin verificar')
+})
+
+
+test('Editorial data requires the original center identity, not just its numeric ID', () => {
+  const original = toAppPoint({ id: 19, nombre: 'AHF Santa Cruz Xoxocotlán', municipio: 'Santa Cruz Xoxocotlán', direccion: 'Calle Moctezuma', lat: 17, lng: -96 })
+  assert.equal(original.telefono, '951 427 7713')
+  const collision = toAppPoint({ id: 19, nombre: 'Centro distinto', municipio: 'Santa Cruz Xoxocotlán', direccion: 'Otra calle', lat: 17, lng: -96 })
+  for (const field of ['telefono', 'costo', 'pruebas', 'fuenteOperativa']) assert.equal(collision[field], undefined)
+  const wrongTown = toAppPoint({ id: 19, nombre: original.nombre, municipio: 'Otro municipio' })
+  assert.equal(wrongTown.telefono, undefined)
+  const favorite = filterPoints(getReferencePoints(), { ...defaultFilters, favoritesOnly: true }, [19])
+  assert.equal(favorite[0].nombre, 'AHF Santa Cruz Xoxocotlán')
+})
+
+
+test('Retired DIF caravan is absent from reference and hidden in the live public directory', () => {
+  assert.equal(getReferencePoints().some(p => p.id === 18), false)
+  assert.equal(isPublicDirectoryPoint({ id: 18, nombre: 'Caravanas DIF Estatal', institucion: 'DIF Estatal Oaxaca' }), false)
+  assert.equal(isPublicDirectoryPoint({ id: 18, nombre: 'Otro centro', institucion: 'DIF Estatal Oaxaca' }), true)
 })

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import PointForm from '../components/admin/PointForm.jsx'
-import initialPoints from '../data/puntos.json'
-import { getPoints, toDatabasePoint } from '../lib/points.js'
+import { getPoints, getReferencePoints, toDatabasePoint } from '../lib/points.js'
+import AuditHistory from '../components/admin/AuditHistory.jsx'
 import { supabase } from '../lib/supabase.js'
 
 const mapPageUrl = `${import.meta.env.BASE_URL}mapa`
+const initialPoints = getReferencePoints()
 
 function LoginForm() {
   const [email, setEmail] = useState('')
@@ -87,12 +88,12 @@ function ConnectedAdminPage() {
     return () => { active = false; data.subscription.unsubscribe() }
   }, [])
 
+  const userId = session?.user?.id
   useEffect(() => {
-    if (session === undefined) return
     setAdminStatus('checking')
     setEditingPoint(null)
     setLoadedPoints(false)
-    if (!session) { setPoints([]); return }
+    if (!userId) { setPoints([]); return }
     let active = true
     supabase.rpc('is_admin').then(({ data, error }) => {
       if (!active) return
@@ -104,7 +105,7 @@ function ConnectedAdminPage() {
       setAdminStatus('denied')
     })
     return () => { active = false }
-  }, [session?.user?.id])
+  }, [userId])
 
   useEffect(() => { if (adminStatus === 'allowed') loadPoints() }, [adminStatus])
 
@@ -134,9 +135,10 @@ function ConnectedAdminPage() {
     return runMutation('save', async () => {
       const payload = toDatabasePoint(values)
       const query = pointId != null
-        ? supabase.from('puntos').update({ ...payload, updated_at: new Date().toISOString() }).eq('id', pointId)
+        ? supabase.from('puntos').update(payload).eq('id', pointId).eq('updated_at', editingPoint.updatedAt)
         : supabase.from('puntos').insert(payload)
       const { error } = await query.select('id').single()
+      if (error?.code === 'PGRST116') throw new Error('El registro cambió. Recarga el listado antes de guardar.')
       if (error) throw error
       setEditingPoint(null)
       setMessage({ text: pointId != null ? 'Punto actualizado correctamente.' : 'Punto creado correctamente.', type: 'success' })
@@ -147,7 +149,7 @@ function ConnectedAdminPage() {
   function deletePoint(point) {
     if (pendingMutation.current || loadingPoints || !window.confirm(`¿Eliminar permanentemente "${point.nombre}"?`)) return
     return runMutation('delete', async () => {
-      const { error } = await supabase.from('puntos').delete().eq('id', point.id).select('id').single()
+      const { error } = await supabase.from('puntos').delete().eq('id', point.id).eq('updated_at', point.updatedAt).select('id').single()
       if (error) throw error
       setEditingPoint((current) => current?.id === point.id ? null : current)
       setMessage({ text: 'Punto eliminado correctamente.', type: 'success' })
@@ -159,7 +161,7 @@ function ConnectedAdminPage() {
     if (pendingMutation.current || loadingPoints || !window.confirm(`¿Importar los ${initialPoints.length} puntos de referencia? La base debe estar vacía.`)) return
     return runMutation('import', async () => {
       const payload = initialPoints.map((point) => ({ id: point.id, ...toDatabasePoint(point) }))
-      const { data, error } = await supabase.rpc('seed_initial_points', { points_json: payload })
+      const { data, error } = await supabase.rpc('seed_catalog_points', { points_json: payload })
       if (error) throw error
       setMessage({ text: `${data} puntos importados correctamente.`, type: 'success' })
       await loadPoints()
@@ -200,6 +202,7 @@ function ConnectedAdminPage() {
       <main id="contenido" className="admin-workspace" aria-busy={busy}>
         <section className="admin-list-panel">
           <div className="admin-section-heading"><div><span>Base de datos</span><h2>Puntos registrados</h2></div><strong>{loadedPoints ? points.length : '—'}</strong></div>
+          <button type="button" disabled={busy} onClick={() => { setEditingPoint(null); loadPoints() }}>Recargar listado</button>
           {loadingPoints ? <p className="admin-muted" role="status">Cargando registros…</p> : !loadedPoints ? (
             <button className="admin-primary-button" type="button" onClick={loadPoints} disabled={busy}>Reintentar carga</button>
           ) : points.length === 0 ? (
@@ -209,7 +212,7 @@ function ConnectedAdminPage() {
             </div>
           ) : <div className="admin-point-list">{points.map((point) => (
             <article key={point.id} className={editingPoint?.id === point.id ? 'is-active' : ''}>
-              <div><span>#{point.id} · {point.region}</span><h3>{point.nombre}</h3><p>{point.municipio}</p></div>
+              <div><span>#{point.id} · {point.region} · {point.estadoRevision}</span><h3>{point.nombre}</h3><p>{point.municipio}</p></div>
               <div className="admin-row-actions">
                 <button type="button" disabled={busy} onClick={() => setEditingPoint(point)} aria-label={`Editar ${point.nombre}`}>Editar</button>
                 <button type="button" disabled={busy} className="is-danger" onClick={() => deletePoint(point)} aria-label={`Eliminar ${point.nombre}`}>Eliminar</button>
@@ -219,6 +222,7 @@ function ConnectedAdminPage() {
         </section>
         <PointForm key={editingPoint?.id ?? `new-${points.length}`} point={editingPoint} saving={mutation === 'save'} disabled={busy || !loadedPoints} onSave={savePoint} onCancel={() => setEditingPoint(null)} />
       </main>
+      <AuditHistory key={userId} revision={points} />
     </div>
   )
 }

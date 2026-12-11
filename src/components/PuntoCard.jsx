@@ -4,7 +4,7 @@ import { hasCoordinates, horarioLabel } from '../lib/directory.js'
 
 export default function PuntoCard({ point, selected, nearest, onSelect, favorite, onFavorite, comparing, onCompare, onDetails }) {
   return (
-    <article className={`exp-card${selected ? ' is-selected' : ''}`}>
+    <article data-point-id={point.id} className={`exp-card${selected ? ' is-selected' : ''}`}>
       <div className="exp-card-top">
         <span className="exp-region"><Icon name="location" size={13} />{point.region}</span>
         <button className={`exp-icon-button${favorite ? ' is-active' : ''}`} type="button" onClick={() => onFavorite(point.id)} aria-pressed={favorite} aria-label={`${favorite ? 'Quitar de' : 'Guardar en'} favoritos: ${point.nombre}`}><Icon name="heart" size={19} /></button>
