@@ -10,7 +10,7 @@ export function PointsProvider({ children }) {
     const next = await getPublicPoints()
     if (id === request.current) setData({ ...next, loading: false })
   }, [])
-  useEffect(() => { reload(); return () => { request.current++ } }, [reload])
+  useEffect(() => { reload(); return () => { request.current = request.current + 1 } }, [reload])
   return <PointsContext.Provider value={{ ...data, reload }}>{children}</PointsContext.Provider>
 }
 export function usePoints() { return useContext(PointsContext) }

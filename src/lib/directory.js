@@ -1,5 +1,11 @@
 export const normalize = (text = '') => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 export const defaultFilters = { query: '', region: 'Todos', sector: 'Todos', access: 'Todos', sort: 'nombre', favoritesOnly: false }
+export function safeSourceUrl(value) {
+  try {
+    const url = new URL(value)
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : null
+  } catch { return null }
+}
 export function readFilters(search) {
   const params = new URLSearchParams(search)
   return {
@@ -55,7 +61,7 @@ export function filterPoints(points, filters, favorites = []) {
   })
 }
 export function directionsUrl(point) {
-  const destination = point.coordenadaAproximada ? `${point.direccion}, Oaxaca, México` : `${point.lat},${point.lng}`
+  const destination = `${point.lat},${point.lng}`
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`
 }
 export function pointUrl(pointId) {

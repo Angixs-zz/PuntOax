@@ -1,4 +1,5 @@
-import { horarioLabel } from './directory.js'
+import { horarioLabel, safeSourceUrl } from './directory.js'
+export { safeSourceUrl } from './directory.js'
 
 export const MAX_MESSAGE_LENGTH = 600
 export const MAX_HISTORY = 8
@@ -19,15 +20,6 @@ export function isMedicalRequest(message) {
   return /\b(sintomas?|diagnostic\w*|tratamiento|dosis|medicamento\w*|contagie|contagiado|infectado|curarme|curar|tengo vih|tengo sifilis|tengo hepatitis|resultado (positivo|reactivo|negativo)|me duele|me salio|riesgo de contagio|que (debo )?tomar|profilaxis|pep|prep)\b/.test(normalizeAssistantText(message))
 }
 
-export function safeSourceUrl(value) {
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null
-  } catch {
-    return null
-  }
-}
-
 export function verificationStatus(value, now = new Date()) {
   const normalized = normalizeAssistantText(value)
   const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -46,9 +38,9 @@ export function sourceForPoint(point, now = new Date()) {
     name: point.nombre,
     municipality: point.municipio,
     href: `/mapa?punto=${encodeURIComponent(point.id)}`,
-    sourceUrl: safeSourceUrl(point.fuenteOperativa || point.enlaceReferencia || point.enlace_referencia),
-    verification: point.fechaVerificacion || '',
-    verificationStatus: verificationStatus(point.fechaVerificacion, now),
+    sourceUrl: safeSourceUrl(point.fuenteRevision || point.fuenteOperativa || point.enlaceReferencia || point.enlace_referencia),
+    verification: point.fechaRevision || point.fechaVerificacion || '',
+    verificationStatus: point.estadoRevision === 'desactualizado' ? 'stale' : verificationStatus(point.fechaRevision || point.fechaVerificacion, now),
   }
 }
 
@@ -78,12 +70,12 @@ export function buildCatalogReply(kind, selectedPoints = [], { mode = 'local', t
   const sources = points.map(point => sourceForPoint(point, now))
   const shared = { mode, sources: [], text: '', notice: CATALOG_NOTICE }
   if (kind === 'medical') return { ...shared, text: MEDICAL_NOTICE }
-  if (kind === 'distance') return { ...shared, text: 'En el mapa, pulsa “Cerca de mí” para ordenar los puntos por distancia aproximada. El asistente no recibe tu ubicación y no calcula trayectos.', navigation: 'mapa' }
+  if (kind === 'distance') return { ...shared, text: 'En el directorio, pulsa “Usar mi ubicación” para ordenar los puntos por distancia aproximada. El asistente no recibe tu ubicación y no calcula trayectos.', navigation: 'mapa' }
   if (kind === 'navigation') return { ...shared, text: 'Abre el directorio para buscar por municipio, filtrar por región y servicios gratuitos, consultar el mapa o guardar puntos para después.', navigation: 'mapa' }
   if (kind === 'clarify') return { ...shared, text: 'Dime un municipio o una región de Oaxaca y te ayudo a encontrar puntos. También puedes pedir servicios gratuitos o consultar los requisitos de una institución.' }
   if (!points.length) return { ...shared, text: 'No encontré coincidencias en este catálogo. Prueba con el nombre de un municipio o región, o revisa todos los puntos en el mapa. Que no aparezca aquí no significa que no haya servicios.', navigation: 'mapa' }
   const lines = points.map(point => {
-    if (kind === 'requirements') return `${point.nombre}: ${point.requisitos || point.restricciones || 'requisitos no registrados; consúltalos con la institución.'}`
+    if (kind === 'requirements') return `${point.nombre}: ${point.restricciones || point.requisitos || 'requisitos no registrados; consúltalos con la institución.'}`
     if (kind === 'hours') return `${point.nombre}: horario registrado: ${point.horario ? horarioLabel(point) : 'no disponible'}. No confirma que esté abierto ahora.`
     if (kind === 'contact') return [`${point.nombre}: ${point.telefono ? `teléfono registrado: ${point.telefono}.` : 'no tenemos un teléfono registrado.'}`, point.direccion || '', ...(point.tipo === 'movil' ? ['Ubicación registrada para un servicio móvil. Confirma dónde estará.'] : []), ...(point.coordenadaAproximada ? ['Ubicación aproximada o sin verificar · confirma la dirección'] : [])].filter(Boolean).join(' ')
     return `${point.nombre} · ${point.municipio}${point.costo === 'gratuito' ? ' · registrado como gratuito' : ''}.`
@@ -97,11 +89,26 @@ export function getLocalReply(message, points = [], options = {}) {
   if (/\b(cerca|cercano|distancia|llegar|ubicacion)\b/.test(query)) return buildCatalogReply('distance', [], options)
   if (/\b(navegar|favoritos|guardar|mapa|filtros)\b/.test(query)) return buildCatalogReply('navigation', [], options)
   if (/^(hola|buenas|ayuda|gracias)[!?.\s]*$/.test(query)) return buildCatalogReply('clarify', [], options)
-  const kind = /\b(requisit\w*|llevar|document\w*|cita|curp)\b/.test(query) ? 'requirements'
+  let kind = /\b(requisit\w*|llevar|document\w*|cita|curp)\b/.test(query) ? 'requirements'
     : /\b(horario\w*|abiert\w*|ahora|hoy|cuando)\b/.test(query) ? 'hours'
       : /\b(telefono|llamar|contacto|direccion)\b/.test(query) ? 'contact' : 'results'
-  let matches = searchCatalog(message, points)
-  if (!matches.length && kind === 'requirements') matches = points.filter(point => point.requisitos)
+  if (kind === 'results' && ['requirements', 'hours', 'contact'].includes(options.pendingKind)) {
+    const namesPlace = points.some(point => [point.nombre, point.municipio, point.institucion, point.region]
+      .some(value => value && query.length >= 2 && normalizeAssistantText(value).includes(query)))
+    if (namesPlace) kind = options.pendingKind
+  }
+  let target = query
+  if (['requirements', 'hours', 'contact'].includes(kind)) {
+    target = query.replace(/\b(que|cual|cuales|y|los?|las?|el|su|sus|necesito|necesita|se|tener|tiene|es|son|de|del|en|para|ah[ií]|ese|esa|este|esa|centro|me|un|una|a|hay|requisit\w*|llevar|document\w*|cita|curp|horario\w*|abiert\w*|ahora|hoy|cuando|telefono|llamar|contacto|direccion)\b/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+    if (!target) {
+      const previous = points.filter(point => options.previousIds?.includes(String(point.id)))
+      if (previous.length === 1) return buildCatalogReply(kind, previous, options)
+      const clarification = buildCatalogReply('clarify', [], options)
+      const prompt = previous.length ? `¿Cuál de estos centros quieres consultar: ${previous.map(p => p.nombre).join('; ')}?` : '¿Qué centro o municipio quieres consultar?'
+      return { ...clarification, pendingKind: kind, text: `${kind === 'requirements' ? 'Antes de ir, confirma con el centro si pide cita o algún documento. ' : ''}${prompt}` }
+    }
+  }
+  const matches = searchCatalog(target, points)
   return buildCatalogReply(kind, matches, { ...options, total: matches.length })
 }
 

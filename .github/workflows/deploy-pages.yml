@@ -15,7 +15,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    uses: ./.github/workflows/validate.yml
+    permissions:
+      contents: read
   build:
+    needs: validate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

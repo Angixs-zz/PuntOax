@@ -17,7 +17,11 @@ Abre la dirección que indique Vite, normalmente `http://localhost:5173`. El dir
 ```bash
 npm test        # pruebas de directorio, coordenadas y asistente
 npm run build  # versión de producción en dist/
-npm run check  # pruebas y compilación
+npm run check  # ESLint (incluye reglas de hooks), pruebas y compilación
+npm run test:db # PostgreSQL local: migraciones, importación, historial y RLS
+npm run test:quota # Redis local: cuotas concurrentes, alertas y cambio de día
+npx playwright install chromium --only-shell
+npm run test:browser # recorridos en Chromium
 npm run preview
 ```
 
@@ -52,7 +56,7 @@ No uses una clave `service_role`, contraseña de base de datos ni secretos en va
 
 Las migraciones y el procedimiento de administradores están en [docs/ADMINISTRACION.md](docs/ADMINISTRACION.md). La migración `001_schema.sql` permite instalar un proyecto nuevo; antes de aplicarla sobre una base existente hay que revisar su esquema y políticas. **Este cambio de código no ejecuta migraciones ni altera datos remotos.**
 
-Los campos centrales editados en la base (nombre, dirección, horario, restricciones y coordenadas) prevalecen sobre la capa editorial. `src/data/pointMetadata.js` agrega servicios y fuentes históricas, que deben revisarse cuando cambie un establecimiento. El asistente IA usa la misma copia de referencia del directorio; no se sincroniza automáticamente con los cambios de la base.
+Las instalaciones SQL y desde `/admin` conservan el mismo catálogo público, incluidos pruebas, servicios, costo y procedencia. Los datos importados empiezan **pendientes**. El panel registra qué campos se comprobaron, con qué fuente y en qué fecha; el historial es privado. El asistente usa el directorio público de Supabase si su servidor tiene configurada la conexión, y la referencia local si no la tiene.
 
 ## Activar IA
 
@@ -65,7 +69,7 @@ OPENAI_MODEL=gpt-4.1-mini
 
 La interfaz explica cuándo una consulta se enviará a OpenAI. El modelo selecciona centros e intenciones; el servidor construye la respuesta desde el catálogo permitido. No se muestran diagnósticos, tratamientos ni enlaces generados libremente. Sin clave, el servidor informa que la IA no está configurada y el chat vuelve a la guía local.
 
-Consulta [docs/ASISTENTE.md](docs/ASISTENTE.md) para el despliegue, límites, política de datos y verificación. La conexión real con OpenAI requiere una clave válida; las pruebas automatizadas usan un proveedor simulado y no generan consumo.
+En producción también se requieren Redis REST y el presupuesto diario descritos en [docs/ASISTENTE.md](docs/ASISTENTE.md). Sin ellos no se hacen llamadas pagadas. Las pruebas usan un proveedor simulado y no generan consumo.
 
 ## Despliegue
 

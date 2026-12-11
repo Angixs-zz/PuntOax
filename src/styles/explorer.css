@@ -11,3 +11,25 @@
 .exp-tile-notice{position:absolute;top:66px;right:15px;left:55px;z-index:800;display:flex;align-items:center;gap:10px;background:#fff9e8;border:1px solid #e0d2af;color:#755c2d;padding:10px 12px;border-radius:6px;font-size:11px;line-height:1.5}.exp-tile-notice button{background:none;border:0;padding:5px;color:inherit;text-decoration:underline;font-size:11px;white-space:nowrap}
 @media(max-width:560px){.exp-tile-notice{left:12px;right:12px;font-size:10px;top:88px;flex-wrap:wrap;gap:3px}.exp-tile-notice button{font-size:10px}}
 .research-hero h1,.research-section-heading h2,.research-guidance h2,.research-sector-grid h3{color:#193d35}.research-section-heading.is-light h2{color:#faf8f3}.research-scope-note{background:#eaf0e2;border-left-color:#8fa36e}.research-scope-note strong,.research-scope-note p{color:#526448}.research-overview,.research-method{background:#fdfcf8}.research-metrics dt{color:#355a43}
+
+/* El selector controla solo la vista móvil; en escritorio ambas permanecen visibles. */
+@media (min-width: 900px) {
+  .exp-view-switch { display: none; }
+  .view-list .exp-workspace, .view-map .exp-workspace { grid-template-columns: minmax(320px,390px) minmax(0,1fr); }
+  .view-list .map-section, .view-map .exp-results { display: block; }
+  .view-list .exp-results { height: 740px; overflow-y: auto; padding-right: 7px; }
+  .view-list .exp-point-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 899px) {
+  .exp-view-switch { position: sticky; top: 8px; z-index: 5; }
+  .exp-view-switch button { min-height: 44px; padding-inline: 15px; }
+}
+.map-pin.is-mobile, .map-pin.is-nearest { background: #2e5947; }
+.map-pin.is-selected, .map-pin.is-selected.is-mobile, .map-pin.is-selected.is-nearest { background: #badb68; box-shadow: 0 0 0 4px #193d3555; }
+.exp-primary-route { margin: 18px 0; }
+.exp-primary-route .exp-button { justify-content: center; }
+.exp-primary-route .exp-small { margin: 8px 0 0; }
+.exp-intro h1, .exp-card h3, .exp-dialog h2 { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-weight: 650; letter-spacing: -.035em; }
+.map-pin.is-mobile { border-style: dashed; }
+.exp-mobile-dot { background: #2e5947; border: 2px dashed white; }
+.map-popup a { color: #fff; background: #23473c; }

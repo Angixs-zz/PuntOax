@@ -6,7 +6,7 @@ El chat empieza como **Guía local**, una búsqueda en el catálogo cargado en e
 
 ## Configuración
 
-Se necesita un entorno Node.js 20 o posterior con `fetch` y un servidor para `/api/chat`.
+Se necesita Node.js 22.12 o posterior y un servidor para `/api/chat`.
 
 | Variable | Dónde | Uso |
 | --- | --- | --- |
@@ -21,15 +21,16 @@ Para hosting estático (por ejemplo GitHub Pages), despliega **el backend por se
 
 ## Datos y límites
 
-La IA usa la misma **copia de referencia** del directorio, formada en el servidor por `src/data/puntos.json` y `src/data/catalogoRecuperado.json` mediante la composición compartida de `src/lib/pointModel.js`. No acepta un catálogo enviado por el cliente y no asume que esta copia esté sincronizada con los cambios de Supabase. El aviso aparece en la interfaz y en cada respuesta de IA. Actualizar la copia y volver a desplegar es necesario para cambiar la información del asistente. Fechas de revisión mayores a 90 días aparecen como pendientes de actualización; incluso los datos recientes requieren confirmación antes de acudir.
+La IA consulta Supabase desde el servidor usando `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`, sin sesión ni permisos administrativos. Usa el mismo modelo público que el navegador, excluye retirados y respeta una base vacía. Configura la misma base en ambos despliegues. Sin conexión **configurada** usa la copia de referencia; si la base configurada falla, ofrece la guía local en vez de atribuir una respuesta a una base que no pudo leer. Cada respuesta de IA identifica su fuente. La guía local recuerda los centros de la conversación para preguntas de seguimiento y solicita aclaración cuando hay varias opciones.
 
 OpenAI clasifica la intención y selecciona IDs mediante un esquema JSON estricto. El servidor valida esa selección y construye los textos y enlaces a partir de su catálogo: no muestra texto médico libre, HTML, direcciones web o teléfonos generados por el modelo. Los enlaces de fichas usan `/mapa?punto=ID`. Un ID desconocido o una respuesta incompleta produce un error recuperable. La IA puede equivocarse en la selección de centros o intención; sus resultados necesitan revisión y no equivalen a disponibilidad confirmada.
 
 - Máximo 600 caracteres por consulta, 8 mensajes previos y 12 KB por solicitud.
 - Máximo 700 tokens de salida y 4 puntos por respuesta. No hay herramientas de navegación web ni ejecución de código.
 - Tiempo máximo del proveedor: 15 segundos; el cliente cancela a los 20 segundos. Cerrar o desmontar el chat aborta su solicitud; el servidor intenta abortar al desconectarse el cliente. Una solicitud ya procesada por el proveedor podría generar costo aun si se cierra el panel.
-- Rate limit de 12 solicitudes por minuto e IP **por instancia**; memoria máxima de 5,000 entradas. Es una mitigación de mejor esfuerzo: se reinicia al reciclar la función, no se comparte entre instancias y no reemplaza un límite distribuido.
-- CORS permite el mismo host y una lista opcional de orígenes exactos. CORS no autentica clientes ajenos al navegador. El endpoint es público. Para tráfico público elevado, añade rate limit distribuido, protección de abuso y límites de gasto del proveedor.
+- Antes de cada llamada de pago, además del filtro por instancia, el servidor reserva cuota con una operación atómica en Redis REST (Upstash). Configura `UPSTASH_REDIS_REST_URL` (HTTPS) y `UPSTASH_REDIS_REST_TOKEN` **solo en el servidor**; todas las instancias deben compartir la misma base. Se permiten 12 reservas por minuto por origen de red y un máximo común por día UTC. Redis recibe contadores con caducidad y un HMAC diario, no la dirección IP ni el texto del chat. Sin configuración o sin Redis no hay llamada de pago. Solo `npm run dev` permite usar la protección local sin Redis.
+- Configura `ASSISTANT_DAILY_BUDGET_USD` y `ASSISTANT_MAX_CALL_USD` (números positivos); el límite diario de llamadas es la parte entera del presupuesto dividida por el costo máximo estimado por llamada. Por ejemplo, `5` y `0.05` permiten 100 reservas, no una promesa de precio. Dimensiona la estimación según el modelo y su tarifa actual, con margen para hasta 64 KiB de solicitud y 700 tokens de salida. Cada intento consume una reserva incluso si se interrumpe. El límite estricto es de llamadas, **no de la factura del proveedor**.
+- Al cruzar el 80 % o alcanzar el 100 % se emite `assistant_budget_threshold`. Si defines `ASSISTANT_BUDGET_ALERT_URL` (secreta, HTTPS), se envía allí un POST JSON con `event`, `reserved` y `dailyLimit`; un error de entrega queda registrado sin revelar la URL. Configura también los avisos de facturación y límites disponibles en tu proyecto de OpenAI. CORS no autentica clientes; la cuota global también se aplica a llamadas fuera del navegador.
 - No se registran mensajes, claves ni respuestas del proveedor en logs de la aplicación. `Cache-Control: no-store` evita almacenar las respuestas en caché HTTP. `store: false` desactiva el almacenamiento de la respuesta para su recuperación mediante la API; **no promete ausencia total de retención por parte del proveedor**. Revisa la política y controles de datos del proyecto OpenAI antes de producción.
 
 ## Accesibilidad y verificación
