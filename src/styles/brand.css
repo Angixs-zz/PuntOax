@@ -361,6 +361,37 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-guide-card-grid { grid-template-columns: 1fr; }
   .px-guide-hero h1 { font-size: 37px; }
 }
+/* Touch targets also apply to phones rotated to landscape. Preserve the
+   existing icon-only assistant navigation between 701 and 899 px. */
+@media (max-width: 899px) {
+  .px-home-search input { font-size: 16px; height: 44px; }
+  .px-home-search button, .px-navigation > a, .px-nav-assistant,
+  .px-hero-links a, .px-text-link, .px-guide-anchors a,
+  .px-footer-main > div:not(:first-child) > a { min-height: 44px; }
+  .px-home-search button, .px-navigation > a, .px-nav-assistant,
+  .px-footer-main > div:not(:first-child) > a { min-width: 44px; }
+  .px-footer-main > div:not(:first-child) > a { margin-top: 4px; }
+}
+/* Comfortable reading and form controls without changing the desktop layout. */
+@media (max-width: 700px) {
+  .px-menu-toggle { width: 44px; height: 44px; }
+  .px-header-inner { min-height: 68px; }
+  .px-home-search input { font-size: 16px; height: 44px; }
+  .px-home-search button { min-height: 44px; font-size: 13px; }
+  .px-hero-links { flex-wrap: wrap; gap: 8px 16px; }
+  .px-hero-links a, .px-text-link, .px-guide-anchors a { min-height: 44px; }
+  .px-hero-description, .px-step-card p, .px-faq-list summary, .px-faq-list details > p,
+  .px-guide-hero > p:not(.px-eyebrow), .px-guide-card > p, .px-checklist label,
+  .px-guide-data > div > p:not(.px-eyebrow), .px-privacy-grid p, .px-guide-help p,
+  .px-assistant-feature > div > p:not(.px-eyebrow) { font-size: 14px; }
+  .px-proof dd, .px-data-note, .px-region-caption, .px-region-card > div:last-of-type > span,
+  .px-fine-print, .px-guide-badge, .px-check-progress, .px-guide-check > div > p:not(.px-eyebrow),
+  .px-privacy-footnote, .px-footer-brand > p, .px-footer-main h2,
+  .px-footer-main > div:not(:first-child) > a, .px-footer-bottom { font-size: 12px; }
+  .px-hero-links a, .px-hero-links > span, .px-text-link, .px-guide-card > a,
+  .px-guide-anchors a, .px-button, .px-nav-assistant { font-size: 13px; }
+  .px-guide-anchors a { white-space: normal; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

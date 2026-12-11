@@ -25,6 +25,14 @@ npm run test:browser # recorridos en Chromium
 npm run preview
 ```
 
+Las pruebas de navegador incluyen pantallas de 320, 390 y 430 px, separación del
+comparador y el asistente, cambio lista/mapa y una altura reducida de 440 px.
+También se comprueban el buscador horizontal a 16 px, las áreas táctiles de 44 px
+en controles secundarios y la apertura del mapa desde una ficha.
+El chat ajusta su tamaño al área visible y deja desplazables los avisos y mensajes,
+sin esconder el campo de escritura ni el cierre. La emulación no sustituye una
+comprobación final con el teclado de un teléfono real.
+
 `npm run dev` incluye `/api/chat` para probar el asistente. `npm run preview` solo sirve los archivos estáticos: para probar el backend de producción utiliza Vercel o un servidor Node compatible.
 
 La copia de referencia incorpora el catálogo ITS recuperado; consulta [la procedencia y las verificaciones](docs/CATALOGO-RECUPERADO.md). Para verla sin conectar una base, inicia el proyecto sin variables de Supabase.

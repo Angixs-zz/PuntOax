@@ -64,12 +64,34 @@ export default function AssistantChat() {
   }, [open])
 
   useEffect(() => {
-    if (open && scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+    if (open && scrollRef.current) {
+      scrollRef.current.scrollTop = messages.length || busy || error ? scrollRef.current.scrollHeight : 0
+    }
   }, [messages, busy, error, open])
 
   useEffect(() => {
     if (open && !busy) inputRef.current?.focus()
   }, [open, busy])
+
+  useEffect(() => {
+    const viewport = window.visualViewport
+    const dialog = dialogRef.current
+    if (!open || !viewport) return
+    const fitViewport = () => {
+      dialog.style.setProperty('--assistant-viewport-height', `${viewport.height}px`)
+      dialog.style.setProperty('--assistant-viewport-bottom',
+        `${Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)}px`)
+    }
+    fitViewport()
+    viewport.addEventListener('resize', fitViewport)
+    viewport.addEventListener('scroll', fitViewport)
+    return () => {
+      viewport.removeEventListener('resize', fitViewport)
+      viewport.removeEventListener('scroll', fitViewport)
+      dialog.style.removeProperty('--assistant-viewport-height')
+      dialog.style.removeProperty('--assistant-viewport-bottom')
+    }
+  }, [open])
 
   function resetConversation(nextMode = mode) {
     cancelRequest()
@@ -159,6 +181,7 @@ export default function AssistantChat() {
           <div><h2 id="assistant-title">Tu guía PuntOax</h2><p><span aria-hidden="true" />{mode === 'ai' ? 'IA activada · OpenAI' : 'Guía local · sin IA'}</p></div>
           <button type="button" className="assistant-close" onClick={closeChat} aria-label="Cerrar asistente"><ChatIcon type="close" /></button>
         </header>
+        <div ref={scrollRef} className="assistant-conversation">
         <div className="assistant-mode">
           <p id="assistant-description">Te ayudamos a encontrar puntos y entender sus requisitos. Sin orientación médica.</p>
           {mode === 'local' ? <>
@@ -169,7 +192,7 @@ export default function AssistantChat() {
             <button type="button" className="assistant-ai-toggle" onClick={useLocalFallback}>Cambiar a guía local</button>
           </>}
         </div>
-        <div ref={scrollRef} className="assistant-conversation">
+        <div className="assistant-messages">
           {notice && <p className="assistant-notice" role="status">{notice}</p>}
           {!messages.length && <div className="assistant-welcome">
             <span className="assistant-spark" aria-hidden="true">✦</span>
@@ -195,6 +218,7 @@ export default function AssistantChat() {
             {attemptRef.current && <button type="button" onClick={() => askAI(attemptRef.current)} disabled={busy}>Reintentar</button>}
             <button type="button" onClick={useLocalFallback}>Usar guía local</button>
           </div></div>}
+        </div>
         </div>
         <div className="assistant-compose">
           <form onSubmit={event => { event.preventDefault(); sendMessage() }}>
