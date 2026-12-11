@@ -367,6 +367,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-home-search input { font-size: 16px; height: 44px; }
   .px-home-search button, .px-navigation > a, .px-nav-assistant,
   .px-hero-links a, .px-text-link, .px-guide-anchors a { min-height: 44px; }
+  .px-home-search button, .px-navigation > a, .px-nav-assistant { min-width: 44px; }
 }
 /* Comfortable reading and form controls without changing the desktop layout. */
 @media (max-width: 700px) {

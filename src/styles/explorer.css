@@ -59,7 +59,7 @@
   .exp-data-notice button, .exp-tile-notice button, .exp-map-control button,
   .exp-guide-link, .exp-compare-table button, .exp-contact a, .exp-source,
   .map-popup .exp-button, .map-popup a { min-height: 44px; }
-  .exp-compare-table button { font-size: 12px; }
+  .exp-compare-table button { font-size: 12px; min-width: 44px; }
 }
 
 @media (max-width: 560px) {

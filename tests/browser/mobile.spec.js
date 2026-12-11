@@ -26,7 +26,9 @@ async function touchTargets(locator) {
   const controls = await locator.all()
   expect(controls.length).toBeGreaterThan(0)
   for (const control of controls) {
-    expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(44)
+    const box = await control.boundingBox()
+    expect(box.height).toBeGreaterThanOrEqual(44)
+    expect(box.width).toBeGreaterThanOrEqual(44)
   }
 }
 
