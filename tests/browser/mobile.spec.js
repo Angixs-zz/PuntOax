@@ -40,6 +40,7 @@ for (const viewport of [{ width: 320, height: 844 }, { width: 844, height: 390 }
     await touchTargets(page.locator('.px-home-search button, .px-hero-links a'))
     if (viewport.width === 320) await page.getByRole('button', { name: 'Abrir navegación' }).click()
     await touchTargets(page.locator('.px-navigation > a, .px-nav-assistant'))
+    await touchTargets(page.locator('.px-footer-main > div:not(:first-child) > a'))
     await page.goto('/mapa')
     await page.getByRole('searchbox').fill('Tlaxiaco')
     const card = page.locator('article[data-point-id]').first()

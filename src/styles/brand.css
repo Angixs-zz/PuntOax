@@ -366,8 +366,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 @media (max-width: 899px) {
   .px-home-search input { font-size: 16px; height: 44px; }
   .px-home-search button, .px-navigation > a, .px-nav-assistant,
-  .px-hero-links a, .px-text-link, .px-guide-anchors a { min-height: 44px; }
-  .px-home-search button, .px-navigation > a, .px-nav-assistant { min-width: 44px; }
+  .px-hero-links a, .px-text-link, .px-guide-anchors a,
+  .px-footer-main > div:not(:first-child) > a { min-height: 44px; }
+  .px-home-search button, .px-navigation > a, .px-nav-assistant,
+  .px-footer-main > div:not(:first-child) > a { min-width: 44px; }
+  .px-footer-main > div:not(:first-child) > a { margin-top: 4px; }
 }
 /* Comfortable reading and form controls without changing the desktop layout. */
 @media (max-width: 700px) {
@@ -388,7 +391,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-hero-links a, .px-hero-links > span, .px-text-link, .px-guide-card > a,
   .px-guide-anchors a, .px-button, .px-nav-assistant { font-size: 13px; }
   .px-guide-anchors a { white-space: normal; }
-  .px-footer-main > div:not(:first-child) > a { min-height: 44px; margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
