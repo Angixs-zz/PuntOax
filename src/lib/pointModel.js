@@ -1,4 +1,6 @@
 import { pointMetadataById } from '../data/pointMetadata.js'
+import initialPoints from '../data/puntos.json' with { type: 'json' }
+import recoveredMetadata from '../data/catalogoRecuperado.json' with { type: 'json' }
 
 function toBasePoint(point) {
   return {
@@ -33,6 +35,10 @@ export function composeReferencePoints(records, recoveredById) {
     const recovered = recoveredById[point.id]
     return recovered ? { ...toBasePoint(point), ...recovered } : toAppPoint(point)
   })
+}
+
+export function getReferencePoints() {
+  return composeReferencePoints(initialPoints, recoveredMetadata)
 }
 
 export function toDatabasePoint(point) {

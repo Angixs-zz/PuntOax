@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { defaultFilters, directionsUrl, filterPoints, filtersToParams, hasCoordinates, horarioLabel, pruebasLabel, readFilters } from '../src/lib/directory.js'
-import { composeReferencePoints, toAppPoint, toDatabasePoint } from '../src/lib/pointModel.js'
+import { getReferencePoints, toAppPoint, toDatabasePoint } from '../src/lib/pointModel.js'
 import { calculateDistance } from '../src/utils/distance.js'
 const points = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url))).map(toAppPoint)
 
@@ -55,11 +55,17 @@ test('Recovered ITS records retain unique IDs, sources and cautious location fla
   assert.equal(Object.keys(metadata).length, 26)
   for (const id of Object.keys(metadata)) {
     const point = records.find(p => p.id === Number(id))
-    assert.ok(point && hasCoordinates(point) && point.coordenadaAproximada)
+    assert.ok(point && hasCoordinates(point))
     assert.match(metadata[id].fuenteOperativa, /^https?:\/\//)
   }
-  const referencePoints = composeReferencePoints(records, metadata)
+  const referencePoints = getReferencePoints()
   const byId = (id) => referencePoints.find(p => p.id === id)
+  for (const id of Object.keys(metadata)) {
+    const composed = byId(Number(id))
+    assert.ok(composed && hasCoordinates(composed))
+    assert.equal(composed.coordenadaAproximada, records.find(p => p.id === Number(id)).coordenadaAproximada)
+    assert.equal(composed.coordenadaAproximada, true)
+  }
   assert.deepEqual(filterPoints(referencePoints, { ...defaultFilters, query: 'orientación psicológica' }).map(p => p.id), [3])
   assert.deepEqual(filterPoints(referencePoints, { ...defaultFilters, query: 'VDRL' }).map(p => p.id), [35])
   const id1 = byId(1)

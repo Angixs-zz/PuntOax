@@ -2,15 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { EventEmitter } from 'node:events'
-import { composeReferencePoints } from '../src/lib/pointModel.js'
+import { getReferencePoints } from '../src/lib/pointModel.js'
 import { buildCatalogReply, getLocalReply, isMedicalRequest, requestAssistant, safeSourceUrl, searchCatalog, verificationStatus } from '../src/lib/assistant.js'
 import { buildResponseRequest, createRateLimiter, readResponseSelection, validateChatBody } from '../api/_lib/chat-core.js'
 import handler from '../api/chat.js'
 
-const catalog = composeReferencePoints(
-  JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url), 'utf8')),
-  JSON.parse(readFileSync(new URL('../src/data/catalogoRecuperado.json', import.meta.url), 'utf8')),
-)
+const catalog = getReferencePoints()
 const responseWith = value => ({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(value) }] }] })
 
 test('guía local combina gratuidad y región sin incluir puntos sin costo registrado', () => {
@@ -27,6 +24,16 @@ test('la guía local encuentra registros recuperados por sus servicios, como el 
   assert.ok(searchCatalog('VDRL', catalog).some(point => point.id === 35))
   assert.ok(searchCatalog('hepatitis B', catalog).some(point => point.id === 35))
   assert.ok(searchCatalog('hepatitis B', catalog).some(point => point.id === 36))
+})
+
+test('los registros recuperados conservan la marca de ubicación aproximada en el catálogo compuesto', () => {
+  const records = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url), 'utf8'))
+  const metadata = JSON.parse(readFileSync(new URL('../src/data/catalogoRecuperado.json', import.meta.url), 'utf8'))
+  for (const id of Object.keys(metadata)) {
+    const composed = catalog.find(point => point.id === Number(id))
+    assert.equal(composed.coordenadaAproximada, records.find(p => p.id === Number(id)).coordenadaAproximada)
+    assert.equal(composed.coordenadaAproximada, true)
+  }
 })
 
 test('fuentes antiguas o sin fecha no se presentan como vigentes', () => {
