@@ -27,6 +27,8 @@ npm run preview
 
 Las pruebas de navegador incluyen pantallas de 320, 390 y 430 px, separación del
 comparador y el asistente, cambio lista/mapa y una altura reducida de 440 px.
+También se comprueban el buscador horizontal a 16 px, las áreas táctiles de 44 px
+en controles secundarios y la apertura del mapa desde una ficha.
 El chat ajusta su tamaño al área visible y deja desplazables los avisos y mensajes,
 sin esconder el campo de escritura ni el cierre. La emulación no sustituye una
 comprobación final con el teclado de un teléfono real.

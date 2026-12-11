@@ -16,15 +16,19 @@ function MapController({ points, selectedId, focusRequest, userLocation, markerR
   const positions = JSON.stringify(points.map((p) => [p.id, p.lat, p.lng]))
   useEffect(() => {
     if (!map.getContainer().clientWidth || !map.getContainer().clientHeight) return
+    map.invalidateSize({ pan: false })
     const coords = JSON.parse(positions).map(([, lat, lng]) => [lat, lng])
     if (coords.length) map.fitBounds(coords, { padding: [40, 50], maxZoom: 13, animate: false })
   }, [map, positions, viewportRevision])
   useEffect(() => {
     const point = JSON.parse(positions).find(([id]) => id === selectedId)
     if (!point || !map.getContainer().clientWidth || !map.getContainer().clientHeight) return
+    // The map starts hidden on phones. Refresh Leaflet's cached zero size
+    // before its first animation, without waiting for ResizeObserver delivery.
+    map.invalidateSize({ pan: false })
     map.flyTo([point[1], point[2]], 15, { duration: 0.6, animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches })
     const timer = setTimeout(() => markerRefs.current[selectedId]?.openPopup(), 650)
-    return () => clearTimeout(timer)
+    return () => { clearTimeout(timer); map.stop() }
   }, [map, markerRefs, selectedId, positions, focusRequest, viewportRevision])
   useEffect(() => {
     if (!userLocation || selectedId != null || !map.getContainer().clientWidth || !map.getContainer().clientHeight) return

@@ -361,6 +361,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-guide-card-grid { grid-template-columns: 1fr; }
   .px-guide-hero h1 { font-size: 37px; }
 }
+/* Touch targets also apply to phones rotated to landscape. Preserve the
+   existing icon-only assistant navigation between 701 and 899 px. */
+@media (max-width: 899px) {
+  .px-home-search input { font-size: 16px; height: 44px; }
+  .px-home-search button, .px-navigation > a, .px-nav-assistant,
+  .px-hero-links a, .px-text-link, .px-guide-anchors a { min-height: 44px; }
+}
 /* Comfortable reading and form controls without changing the desktop layout. */
 @media (max-width: 700px) {
   .px-menu-toggle { width: 44px; height: 44px; }

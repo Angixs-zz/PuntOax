@@ -61,6 +61,9 @@
 .assistant-session-note { margin: 8px 0 0; color: #6a7863; font-size: .59rem; line-height: 1.4; }
 @media (max-width: 899px) {
   .assistant-launcher { bottom: var(--assistant-mobile-bottom, calc(17px + env(safe-area-inset-bottom))); }
+  .assistant-suggestions button, .assistant-sources a, .assistant-map-link,
+  .assistant-ai-toggle, .assistant-error button, .assistant-compose-meta button { min-height: 44px; }
+  .assistant-close, .assistant-compose .assistant-send { width: 44px; height: 44px; }
 }
 @media (max-width: 600px), (max-width: 899px) and (max-height: 500px) {
   .assistant-launcher { right: 16px; min-height: 50px; padding: 12px 15px; font-size: 13px; }

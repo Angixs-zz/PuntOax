@@ -21,6 +21,54 @@ async function readableInput(locator) {
   ).toBeGreaterThanOrEqual(16)
 }
 
+async function touchTargets(locator) {
+  await expect(locator.first()).toBeVisible()
+  const controls = await locator.all()
+  expect(controls.length).toBeGreaterThan(0)
+  for (const control of controls) {
+    expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(44)
+  }
+}
+
+for (const viewport of [{ width: 320, height: 844 }, { width: 844, height: 390 }]) {
+  test(`controles secundarios cómodos en ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto('/')
+    await readableInput(page.getByRole('searchbox'))
+    await touchTargets(page.locator('.px-home-search button, .px-hero-links a'))
+    if (viewport.width === 320) await page.getByRole('button', { name: 'Abrir navegación' }).click()
+    await touchTargets(page.locator('.px-navigation > a, .px-nav-assistant'))
+    await page.goto('/mapa')
+    await page.getByRole('searchbox').fill('Tlaxiaco')
+    const card = page.locator('article[data-point-id]').first()
+    await touchTargets(card.getByRole('heading').getByRole('button'))
+    await touchTargets(card.locator('.exp-icon-button, .exp-text-button, .exp-compare-check'))
+    await touchTargets(page.locator('.exp-data-notice button'))
+    await card.locator('.exp-compare-check input').check()
+    await page.getByRole('button', { name: 'Comparar centros' }).click()
+    await touchTargets(page.getByRole('button', { name: 'Quitar Tlaxiaco de la comparación' }))
+    await page.keyboard.press('Escape')
+    await card.getByRole('button', { name: 'Ver en mapa: Tlaxiaco' }).click()
+    await expect(page.locator('.map-popup')).toBeVisible()
+    await touchTargets(page.locator('.map-popup button, .map-popup a'))
+    await touchTargets(page.locator('.exp-map-control button'))
+    await page.getByRole('button', { name: '¿Te orientamos?' }).click()
+    await touchTargets(page.locator('.assistant-suggestions button'))
+    const input = page.getByRole('textbox', { name: 'Tu consulta al asistente' })
+    await input.fill('AHF')
+    await page.getByRole('button', { name: 'Enviar consulta' }).click()
+    await expect(page.getByRole('log')).toContainText('AHF')
+    await touchTargets(page.locator('.assistant-sources a'))
+    await input.fill('mapa')
+    await page.getByRole('button', { name: 'Enviar consulta' }).click()
+    await touchTargets(page.locator('.assistant-map-link'))
+    await page.getByRole('button', { name: 'Cerrar asistente' }).click()
+    await page.goto('/mapa?punto=19')
+    await expect(page.getByRole('dialog', { name: 'AHF Santa Cruz Xoxocotlán' })).toBeVisible()
+    await touchTargets(page.locator('.exp-contact a, .exp-source'))
+  })
+}
+
 for (const width of [320, 390, 430]) {
   test(`buscadores y filtros legibles sin desbordamiento a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 })

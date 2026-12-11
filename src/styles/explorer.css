@@ -54,6 +54,12 @@
   .exp-page:has(.exp-compare-bar) .exp-bottom-note { padding-bottom: calc(160px + env(safe-area-inset-bottom)); }
   .exp-search-toolbar .search-field input { font-size: 16px; min-height: 44px; }
   .exp-filter-grid select { font-size: 16px; min-height: 44px; }
+  .exp-icon-button { min-width: 44px; min-height: 44px; }
+  .exp-card h3 button, .exp-text-button, .exp-compare-check, .exp-privacy-line button,
+  .exp-data-notice button, .exp-tile-notice button, .exp-map-control button,
+  .exp-guide-link, .exp-compare-table button, .exp-contact a, .exp-source,
+  .map-popup .exp-button, .map-popup a { min-height: 44px; }
+  .exp-compare-table button { font-size: 12px; }
 }
 
 @media (max-width: 560px) {
