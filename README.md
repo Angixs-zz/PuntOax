@@ -52,7 +52,7 @@ No uses una clave `service_role`, contraseña de base de datos ni secretos en va
 
 Las migraciones y el procedimiento de administradores están en [docs/ADMINISTRACION.md](docs/ADMINISTRACION.md). La migración `001_schema.sql` permite instalar un proyecto nuevo; antes de aplicarla sobre una base existente hay que revisar su esquema y políticas. **Este cambio de código no ejecuta migraciones ni altera datos remotos.**
 
-Los campos centrales editados en la base (nombre, dirección, horario, restricciones y coordenadas) prevalecen sobre la capa editorial. `src/data/pointMetadata.js` agrega servicios y fuentes históricas, que deben revisarse cuando cambie un establecimiento. El asistente IA usa su propia copia de referencia; no se sincroniza automáticamente con los cambios de la base.
+Los campos centrales editados en la base (nombre, dirección, horario, restricciones y coordenadas) prevalecen sobre la capa editorial. `src/data/pointMetadata.js` agrega servicios y fuentes históricas, que deben revisarse cuando cambie un establecimiento. El asistente IA usa la misma copia de referencia del directorio; no se sincroniza automáticamente con los cambios de la base.
 
 ## Activar IA
 
@@ -82,7 +82,7 @@ Pages no ejecuta `/api/chat`. Para usar IA, despliega el backend aparte y config
 ## Datos y privacidad
 
 - El directorio es una selección informativa, no un censo ni una evaluación clínica. La ausencia de datos no implica ausencia de servicio.
-- `puntos.json` es una copia de referencia histórica. No se geocodifican centros al abrir la aplicación.
+- `puntos.json` es una copia de referencia. No se geocodifican centros al abrir la aplicación.
 - La ubicación se solicita por acción explícita y queda en memoria, sin almacenarse en favoritos ni enviarse automáticamente al chat. Los mapas externos reciben las solicitudes necesarias para dibujar sus teselas.
 - Favoritos guarda únicamente IDs en `localStorage` bajo `puntoax:favorites:v1`. Comparaciones y checklist permanecen en memoria.
 - Las conversaciones no se guardan en el navegador; el proveedor de IA tiene sus propias condiciones de tratamiento de datos.
@@ -104,5 +104,5 @@ api/                Endpoint de IA y validación del servidor
 supabase/           Migraciones y resolución protegida de enlaces
 scripts/            Geocodificación auxiliar (no se ejecuta al abrir la web)
 tests/              Pruebas de comportamiento y validación
-docs/               Configuración de administración y asistente
+docs/               Administración, asistente y catálogo recuperado
 ```

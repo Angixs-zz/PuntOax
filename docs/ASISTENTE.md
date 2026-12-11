@@ -1,6 +1,6 @@
 # Asistente PuntOax
 
-El chat empieza como **Guía local**, una búsqueda en el catálogo cargado en el navegador. No se presenta como IA ni envía conversaciones al servidor. Encuentra puntos por región, municipio y gratuidad registrada; muestra requisitos, horarios registrados y fuentes. No interpreta resultados ni ofrece diagnóstico o tratamiento.
+El chat empieza como **Guía local**, una búsqueda en el catálogo cargado en el navegador. No se presenta como IA ni envía conversaciones al servidor. Encuentra puntos por región, municipio, gratuidad y servicios registrados; muestra requisitos, horarios registrados y fuentes. No interpreta resultados ni ofrece diagnóstico o tratamiento.
 
 **Activar IA** es una acción explícita. Borra la conversación visible anterior, abre una conversación nueva y explica que las consultas nuevas se envían a OpenAI. No comparte coordenadas, favoritos ni otros datos del navegador. La conversación se mantiene solamente en memoria de la página; cerrar el panel conserva esa memoria, borrar la conversación o salir de la página la elimina. No se escribe en localStorage, cookies o Supabase. No se deben introducir datos personales ni de salud.
 
