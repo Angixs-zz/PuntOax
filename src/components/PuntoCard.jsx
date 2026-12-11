@@ -1,6 +1,6 @@
 import Icon from './Icon.jsx'
 import { formatDistance } from '../utils/distance.js'
-import { hasCoordinates } from '../lib/directory.js'
+import { hasCoordinates, horarioLabel } from '../lib/directory.js'
 
 export default function PuntoCard({ point, selected, nearest, onSelect, favorite, onFavorite, comparing, onCompare, onDetails }) {
   return (
@@ -18,7 +18,7 @@ export default function PuntoCard({ point, selected, nearest, onSelect, favorite
         {point.tipo === 'movil' && <span className="exp-badge is-amber">Servicio móvil</span>}
       </div>
       <p className="exp-card-detail"><Icon name="location" size={16} /><span>{point.direccion}</span></p>
-      <p className="exp-card-detail"><Icon name="clock" size={16} /><span>{point.horario ? `${point.horario} · sin verificar su vigencia` : 'Horario por confirmar'}</span></p>
+      <p className="exp-card-detail"><Icon name="clock" size={16} /><span>{horarioLabel(point)}</span></p>
       {point.tipo === 'movil' ? <p className="exp-caution">Ubicación registrada para un servicio móvil. Confirma dónde estará.</p> : point.coordenadaAproximada && <p className="exp-caution">Ubicación aproximada o sin verificar · confirma la dirección</p>}
       {point.distance != null && <p className="exp-distance">{formatDistance(point.distance)} <span>en línea recta desde tu ubicación</span></p>}
       <div className="exp-card-bottom">

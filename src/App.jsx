@@ -9,7 +9,7 @@ import { CompareDialog, PointDetail } from './components/PointDialogs.jsx'
 import { usePoints } from './context/PointsContext.jsx'
 import useFavorites from './hooks/useFavorites.js'
 import { calculateDistance } from './utils/distance.js'
-import { defaultFilters, filterPoints, filtersToParams, hasCoordinates, pointUrl, readFilters } from './lib/directory.js'
+import { defaultFilters, filterPoints, filtersToParams, hasCoordinates, horarioLabel, pointUrl, pruebasLabel, readFilters } from './lib/directory.js'
 
 const initialPoint = () => { const value = Number(new URLSearchParams(window.location.search).get('punto')); return value > 0 ? value : null }
 
@@ -78,7 +78,7 @@ export default function App() {
     } catch (error) { if (error.name !== 'AbortError') setMessage(`Puedes copiar este enlace: ${url}`) }
   }
   function downloadComparison() {
-    const lines = ['PuntOax · Comparación de centros', `Consulta: ${new Date().toLocaleDateString('es-MX')}`, source === 'reference' ? 'Datos de copia de referencia.' : 'Datos consultados del directorio.', 'Confirma horarios, costos, requisitos y disponibilidad con cada centro.', '', ...comparisonPoints.flatMap((p) => [p.nombre, `Municipio: ${p.municipio}`, `Dirección${p.tipo === 'movil' ? ' base del servicio móvil' : ''}: ${p.direccion}`, `Horario registrado: ${p.horario || 'Por confirmar'}`, `Costo: ${p.costoLabel || 'No documentado'}`, `Pruebas: ${p.pruebas?.join(', ') || 'Por confirmar'}`, `Acceso: ${p.restricciones || p.requisitos || 'Por confirmar'}`, `Fuente: ${p.fuenteOperativa || p.enlaceReferencia || 'Directorio PuntOax'}`, `Ficha: ${pointUrl(p.id)}`, ''])]
+    const lines = ['PuntOax · Comparación de centros', `Consulta: ${new Date().toLocaleDateString('es-MX')}`, source === 'reference' ? 'Datos de copia de referencia.' : 'Datos consultados del directorio.', 'Confirma horarios, costos, requisitos y disponibilidad con cada centro.', '', ...comparisonPoints.flatMap((p) => [p.nombre, `Municipio: ${p.municipio}`, `Dirección${p.tipo === 'movil' ? ' registrada' : ''}: ${p.direccion}`, `Horario registrado: ${horarioLabel(p)}`, `Costo: ${p.costoLabel || 'No documentado'}`, `Pruebas: ${pruebasLabel(p)}`, `Acceso: ${p.restricciones || p.requisitos || 'Por confirmar'}`, `Fuente: ${p.fuenteOperativa || p.enlaceReferencia || 'Directorio PuntOax'}`, `Ficha: ${pointUrl(p.id)}`, ''])]
     const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }))
     const a = document.createElement('a'); a.href = url; a.download = 'puntoax-comparacion.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
     setMessage('Comparación descargada. Incluye las fuentes y los datos de los centros seleccionados.')

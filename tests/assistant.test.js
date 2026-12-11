@@ -2,22 +2,31 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { EventEmitter } from 'node:events'
-import { pointMetadataById } from '../src/data/pointMetadata.js'
+import { composeReferencePoints } from '../src/lib/pointModel.js'
 import { buildCatalogReply, getLocalReply, isMedicalRequest, requestAssistant, safeSourceUrl, searchCatalog, verificationStatus } from '../src/lib/assistant.js'
 import { buildResponseRequest, createRateLimiter, readResponseSelection, validateChatBody } from '../api/_lib/chat-core.js'
 import handler from '../api/chat.js'
 
-const catalog = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url), 'utf8'))
-  .map(point => ({ ...point, ...(pointMetadataById[point.id] || {}) }))
+const catalog = composeReferencePoints(
+  JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url), 'utf8')),
+  JSON.parse(readFileSync(new URL('../src/data/catalogoRecuperado.json', import.meta.url), 'utf8')),
+)
 const responseWith = value => ({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(value) }] }] })
 
 test('guía local combina gratuidad y región sin incluir puntos sin costo registrado', () => {
-  const matches = searchCatalog('Busco pruebas gratuitas en la Costa', catalog)
+  const matches = searchCatalog('Busco pruebas gratuitas en la Mixteca', catalog)
   assert.ok(matches.length > 0)
-  assert.ok(matches.every(point => point.costo === 'gratuito' && point.region === 'Costa'))
+  assert.ok(matches.every(point => point.costo === 'gratuito' && point.region === 'Mixteca'))
   assert.equal(searchCatalog('Pruebas gratuitas en Huajuapan', catalog).length, 0)
   assert.equal(searchCatalog('puntos en la Mixteca', catalog).length, 2)
   assert.deepEqual(searchCatalog('sin costo', catalog).map(point => point.id).sort(), catalog.filter(point => point.costo === 'gratuito').map(point => point.id).sort())
+})
+
+test('la guía local encuentra registros recuperados por sus servicios, como el directorio', () => {
+  assert.ok(searchCatalog('orientación psicológica', catalog).some(point => point.id === 3))
+  assert.ok(searchCatalog('VDRL', catalog).some(point => point.id === 35))
+  assert.ok(searchCatalog('hepatitis B', catalog).some(point => point.id === 35))
+  assert.ok(searchCatalog('hepatitis B', catalog).some(point => point.id === 36))
 })
 
 test('fuentes antiguas o sin fecha no se presentan como vigentes', () => {
@@ -25,9 +34,13 @@ test('fuentes antiguas o sin fecha no se presentan como vigentes', () => {
   assert.equal(verificationStatus('Agosto de 2026', new Date('2027-02-01')), 'stale')
   assert.equal(verificationStatus('', new Date('2026-09-18')), 'unknown')
   assert.equal(verificationStatus('2027-01-01', new Date('2026-09-18')), 'unknown')
-  const reply = buildCatalogReply('hours', [catalog[0]], { now: new Date('2027-02-01') })
+  const dated = catalog.find(point => point.fechaVerificacion)
+  const reply = buildCatalogReply('hours', [dated], { now: new Date('2027-02-01') })
   assert.match(reply.text, /No confirma que esté abierto ahora/)
+  assert.match(reply.text, /vigencia por confirmar/)
   assert.equal(reply.sources[0].verificationStatus, 'stale')
+  const cejum = buildCatalogReply('hours', [catalog.find(point => point.id === 15)])
+  assert.match(cejum.text, /vigencia por confirmar/)
   assert.match(reply.notice, /Confirma horarios/)
 })
 
@@ -77,8 +90,8 @@ test('salida de IA inválida o incompleta se rechaza; nunca inventa IDs', () => 
   assert.throws(() => readResponseSelection(responseWith({ kind: 'results', point_ids: ['fake'] }), catalog, 'puntos'), /desconocida/)
   assert.throws(() => readResponseSelection(responseWith({ kind: 'prescription', point_ids: [] }), catalog, 'puntos'), /válida/)
   assert.throws(() => readResponseSelection({ status: 'incomplete', output: [] }, catalog, 'puntos'), /incompleta/)
-  const filtered = readResponseSelection(responseWith({ kind: 'results', point_ids: ['2', '13', '14'] }), catalog, 'pruebas gratuitas en la Costa')
-  assert.deepEqual(filtered.sources.map(source => source.id), ['13'])
+  const filtered = readResponseSelection(responseWith({ kind: 'results', point_ids: ['1', '3', '5'] }), catalog, 'pruebas gratuitas')
+  assert.deepEqual(filtered.sources.map(source => source.id), ['3', '5'])
   const medical = readResponseSelection(responseWith({ kind: 'results', point_ids: ['1'] }), catalog, 'Tengo síntomas')
   assert.equal(medical.sources.length, 0)
   assert.match(medical.text, /No interpreto/)

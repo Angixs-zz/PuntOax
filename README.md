@@ -32,7 +32,7 @@ La copia de referencia incorpora el catálogo ITS recuperado; consulta [la proce
 - **Favoritos:** guardados solo en este navegador; acceso en `/mapa?favoritos=1` y borrado desde la guía.
 - **Comparación:** hasta tres centros, tabla de horarios/costos/requisitos y descarga de resumen con fuentes.
 - **Cercanía:** ubicación opcional, distancias en línea recta y posibilidad de borrar la ubicación de la sesión. No calcula tiempos de viaje.
-- **Mapa:** ajuste a resultados, marcadores identificados, vista de todos los puntos, detalles y enlaces a rutas. Los pines aproximados y las bases de servicios móviles se distinguen explícitamente.
+- **Mapa:** ajuste a resultados, marcadores identificados, vista de todos los puntos, detalles y enlaces a rutas. Los pines aproximados y las ubicaciones registradas de servicios móviles se distinguen explícitamente.
 - **Guía `/guia`:** checklist de preparación, explicación de datos y preferencias de privacidad.
 - **Investigación `/investigacion`:** distribución calculada desde el directorio cargado, análisis de referencia y fuentes originales.
 - **Asistente:** guía local útil sin credenciales e integración de IA activada explícitamente por la persona.
@@ -86,7 +86,7 @@ Pages no ejecuta `/api/chat`. Para usar IA, despliega el backend aparte y config
 - La ubicación se solicita por acción explícita y queda en memoria, sin almacenarse en favoritos ni enviarse automáticamente al chat. Los mapas externos reciben las solicitudes necesarias para dibujar sus teselas.
 - Favoritos guarda únicamente IDs en `localStorage` bajo `puntoax:favorites:v1`. Comparaciones y checklist permanecen en memoria.
 - Las conversaciones no se guardan en el navegador; el proveedor de IA tiene sus propias condiciones de tratamiento de datos.
-- Las distancias son geodésicas; las bases de servicios móviles quedan excluidas de la búsqueda del centro fijo más cercano.
+- Las distancias son geodésicas; las ubicaciones registradas de servicios móviles quedan excluidas de la búsqueda del centro fijo más cercano.
 - El mapa usa OpenStreetMap con atribución visible. Los enlaces de rutas abren un servicio externo.
 
 ## Estructura

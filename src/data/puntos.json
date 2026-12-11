@@ -70,20 +70,6 @@
     "coordenadaAproximada": false
   },
   {
-    "id": 6,
-    "nombre": "Santa Cruz Xoxocotlán",
-    "institucion": "",
-    "municipio": "Santa Cruz Xoxocotlán",
-    "direccion": "Las 16 Casas de Salud, Santa Cruz Xoxocotlán, Oaxaca.",
-    "horario": "09:00 - 14:00 Hrs",
-    "lat": 17.026389,
-    "lng": -96.733333,
-    "restricciones": "",
-    "region": "Oaxaca y zona metropolitana",
-    "tipo": "fijo",
-    "coordenadaAproximada": true
-  },
-  {
     "id": 7,
     "nombre": "Punto de Detección COESIDA — Centro Mujer Tú Espacio",
     "institucion": "Centro Mujer, tu espacio de la Secretaría de Administración",
@@ -242,7 +228,7 @@
     "nombre": "Caravanas DIF Estatal",
     "institucion": "DIF Estatal Oaxaca",
     "municipio": "Cobertura estatal",
-    "direccion": "Dirección base: Murguía #802, Ruta Independencia, Centro, Oaxaca de Juárez, Oaxaca, CP 68000.",
+    "direccion": "Murguía #802, Ruta Independencia, Centro, Oaxaca de Juárez, Oaxaca, CP 68000.",
     "horario": "",
     "lat": 17.0604663,
     "lng": -96.7253575,

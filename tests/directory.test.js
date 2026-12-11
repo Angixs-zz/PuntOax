@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { defaultFilters, directionsUrl, filterPoints, filtersToParams, hasCoordinates, readFilters } from '../src/lib/directory.js'
-import { toAppPoint, toDatabasePoint } from '../src/lib/pointModel.js'
+import { defaultFilters, directionsUrl, filterPoints, filtersToParams, hasCoordinates, horarioLabel, pruebasLabel, readFilters } from '../src/lib/directory.js'
+import { composeReferencePoints, toAppPoint, toDatabasePoint } from '../src/lib/pointModel.js'
 import { calculateDistance } from '../src/utils/distance.js'
 const points = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url))).map(toAppPoint)
 
@@ -58,6 +58,26 @@ test('Recovered ITS records retain unique IDs, sources and cautious location fla
     assert.ok(point && hasCoordinates(point) && point.coordenadaAproximada)
     assert.match(metadata[id].fuenteOperativa, /^https?:\/\//)
   }
-  const im = { ...toAppPoint(records.find(p => p.id === 3)), ...metadata[3] }
-  assert.equal(filterPoints([im], { ...defaultFilters, query: 'orientación psicológica' }).length, 1)
+  const referencePoints = composeReferencePoints(records, metadata)
+  const byId = (id) => referencePoints.find(p => p.id === id)
+  assert.deepEqual(filterPoints(referencePoints, { ...defaultFilters, query: 'orientación psicológica' }).map(p => p.id), [3])
+  assert.deepEqual(filterPoints(referencePoints, { ...defaultFilters, query: 'VDRL' }).map(p => p.id), [35])
+  const id1 = byId(1)
+  assert.equal(id1.costo, undefined); assert.equal(id1.sector, undefined)
+  assert.equal(id1.telefono, undefined); assert.equal(id1.telefonoUrl, undefined); assert.equal(id1.confidencial, undefined)
+  assert.equal(id1.direccion, records.find(p => p.id === 1).direccion)
+  assert.deepEqual(id1.pruebas, ['VIH', 'Sífilis', 'Hepatitis C'])
+  assert.deepEqual(byId(35).pruebas, ['VIH', 'VDRL (Sífilis)', 'Hepatitis B', 'Hepatitis C'])
+  assert.deepEqual(filterPoints(referencePoints, { ...defaultFilters, region: 'Costa', access: 'gratuito', favoritesOnly: true }, [13, 17]).map(p => p.id), [])
+  assert.equal(byId(5).costo, 'gratuito')
+  assert.equal(byId(6), undefined)
+  const xoxo = filterPoints(referencePoints, { ...defaultFilters, query: 'Xoxocotlán' })
+  assert.equal(xoxo.length, 17); assert.ok(xoxo.some(p => p.id === 20)); assert.ok(xoxo.some(p => p.id === 19))
+})
+
+test('Horario and pruebas labels carry their confirmation caveats', () => {
+  assert.equal(horarioLabel({ horario: 'L-V 09:00-17:00' }), 'L-V 09:00-17:00 · vigencia por confirmar')
+  assert.equal(horarioLabel({}), 'Horario por confirmar')
+  assert.match(pruebasLabel({ pruebas: ['VIH', 'Sífilis'] }), /disponibilidad por confirmar/)
+  assert.equal(pruebasLabel({ pruebas: [] }), 'Por confirmar con el centro')
 })

@@ -1,3 +1,5 @@
+import { horarioLabel } from './directory.js'
+
 export const MAX_MESSAGE_LENGTH = 600
 export const MAX_HISTORY = 8
 export const CATALOG_NOTICE = 'Datos del directorio. Confirma horarios, requisitos y disponibilidad con la institución antes de acudir.'
@@ -62,7 +64,7 @@ export function searchCatalog(message, points = []) {
   const candidates = points.filter(point => (!wantsFree || point.costo === 'gratuito') && (!requestedRegion || point.region === requestedRegion))
   const scored = candidates.map(point => {
     const name = normalizeAssistantText(`${point.nombre} ${point.municipio} ${point.institucion || ''}`)
-    const searchable = normalizeAssistantText(`${name} ${point.region} ${(point.pruebas || []).join(' ')} ${point.direccion || ''}`)
+    const searchable = normalizeAssistantText(`${name} ${point.region} ${(point.pruebas || []).join(' ')} ${(point.servicios || []).join(' ')} ${point.direccion || ''}`)
     const score = terms.reduce((sum, term) => sum + (name.includes(term) ? 3 : searchable.includes(term) ? 1 : 0), 0)
     return { point, score }
   })
@@ -82,7 +84,7 @@ export function buildCatalogReply(kind, selectedPoints = [], { mode = 'local', t
   if (!points.length) return { ...shared, text: 'No encontré coincidencias en este catálogo. Prueba con el nombre de un municipio o región, o revisa todos los puntos en el mapa. Que no aparezca aquí no significa que no haya servicios.', navigation: 'mapa' }
   const lines = points.map(point => {
     if (kind === 'requirements') return `${point.nombre}: ${point.requisitos || point.restricciones || 'requisitos no registrados; consúltalos con la institución.'}`
-    if (kind === 'hours') return `${point.nombre}: horario registrado: ${point.horario || 'no disponible'}. No confirma que esté abierto ahora.`
+    if (kind === 'hours') return `${point.nombre}: horario registrado: ${point.horario ? horarioLabel(point) : 'no disponible'}. No confirma que esté abierto ahora.`
     if (kind === 'contact') return `${point.nombre}: ${point.telefono ? `teléfono registrado: ${point.telefono}.` : 'no tenemos un teléfono registrado.'} ${point.direccion || ''}`.trim()
     return `${point.nombre} · ${point.municipio}${point.costo === 'gratuito' ? ' · registrado como gratuito' : ''}.`
   })

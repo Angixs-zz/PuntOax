@@ -19,6 +19,12 @@ export function filtersToParams(filters, pointId) {
   if (pointId != null) params.set('punto', String(pointId))
   return params
 }
+export function horarioLabel(point) {
+  return point.horario ? `${point.horario} · vigencia por confirmar` : 'Horario por confirmar'
+}
+export function pruebasLabel(point) {
+  return point.pruebas?.length ? `${point.pruebas.join(', ')} · registradas en el catálogo, disponibilidad por confirmar` : 'Por confirmar con el centro'
+}
 export function hasCoordinates(point) {
   return Number.isFinite(point.lat) && Number.isFinite(point.lng) && Math.abs(point.lat) <= 90 && Math.abs(point.lng) <= 180
 }

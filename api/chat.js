@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs'
-import { pointMetadataById } from '../src/data/pointMetadata.js'
+import { composeReferencePoints } from '../src/lib/pointModel.js'
 import { buildCatalogReply, isMedicalRequest } from '../src/lib/assistant.js'
 import { buildResponseRequest, createRateLimiter, MAX_BODY_BYTES, readResponseSelection, validateChatBody } from './_lib/chat-core.js'
 
-const catalog = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url), 'utf8'))
-  .map(point => ({ ...point, ...(pointMetadataById[point.id] || {}) }))
+const catalog = composeReferencePoints(
+  JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url), 'utf8')),
+  JSON.parse(readFileSync(new URL('../src/data/catalogoRecuperado.json', import.meta.url), 'utf8')),
+)
 const allowRequest = createRateLimiter()
 
 function reply(res, status, payload) {

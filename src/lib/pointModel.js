@@ -1,9 +1,7 @@
 import { pointMetadataById } from '../data/pointMetadata.js'
 
-// Editorial metadata enriches the record; live database fields remain authoritative.
-export function toAppPoint(point) {
+function toBasePoint(point) {
   return {
-    ...(pointMetadataById[point.id] || {}),
     id: point.id,
     nombre: point.nombre || '',
     institucion: point.institucion || '',
@@ -18,6 +16,23 @@ export function toAppPoint(point) {
     coordenadaAproximada: Boolean(point.coordenada_aproximada ?? point.coordenadaAproximada),
     enlaceReferencia: point.enlace_referencia || point.enlaceReferencia || '',
   }
+}
+
+// Editorial metadata enriches the record; live database fields remain authoritative.
+export function toAppPoint(point) {
+  return {
+    ...(pointMetadataById[point.id] || {}),
+    ...toBasePoint(point),
+  }
+}
+
+// Reference copy: recovered records carry assert-only metadata from the recovered
+// catalog and replace (not overlay) the editorial layer; other records keep it.
+export function composeReferencePoints(records, recoveredById) {
+  return records.map((point) => {
+    const recovered = recoveredById[point.id]
+    return recovered ? { ...toBasePoint(point), ...recovered } : toAppPoint(point)
+  })
 }
 
 export function toDatabasePoint(point) {
