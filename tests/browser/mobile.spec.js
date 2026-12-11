@@ -1,0 +1,120 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ isMobile: true, hasTouch: true })
+
+test.beforeEach(async ({ page }) => {
+  await page.route('https://puntoax-test.invalid/**', (route) =>
+    route.fulfill({ status: 403, json: { message: 'Sin acceso' } }),
+  )
+  await page.route('https://*.tile.openstreetmap.org/**', (route) => route.abort())
+})
+
+async function fitsScreen(page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => window.innerWidth),
+  )
+}
+
+async function readableInput(locator) {
+  expect(
+    await locator.evaluate((element) => parseFloat(getComputedStyle(element).fontSize)),
+  ).toBeGreaterThanOrEqual(16)
+}
+
+for (const width of [320, 390, 430]) {
+  test(`buscadores y filtros legibles sin desbordamiento a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    await readableInput(page.getByRole('searchbox'))
+    await fitsScreen(page)
+    await page.goto('/mapa')
+    await page.locator('article[data-point-id]').first().waitFor()
+    await readableInput(page.getByRole('searchbox'))
+    expect((await page.locator('.exp-intro').boundingBox()).height).toBeLessThan(150)
+    await page.getByRole('button', { name: /Filtros/ }).click()
+    for (const select of await page.locator('.exp-filter-grid select').all()) {
+      await readableInput(select)
+      expect((await select.boundingBox()).height).toBeGreaterThanOrEqual(44)
+    }
+    await fitsScreen(page)
+    await page.getByRole('button', { name: /Filtros/ }).click()
+    await page.getByRole('button', { name: 'Mapa', exact: true }).click()
+    await expect(page.getByRole('region', { name: 'Mapa interactivo de centros' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Centros encontrados' })).toBeHidden()
+    await page.getByRole('button', { name: 'Lista', exact: true }).click()
+    await page.locator('article[data-point-id]').first().getByRole('heading').getByRole('button').click()
+    await expect(page.getByRole('dialog', { name: 'AHF Santa Cruz Xoxocotlán' })).toBeVisible()
+    expect(
+      (await page.getByRole('button', { name: 'Cerrar ventana' }).boundingBox()).height,
+    ).toBeGreaterThanOrEqual(44)
+    await page.keyboard.press('Escape')
+  })
+
+  test(`comparador y asistente no se tapan a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/mapa')
+    await page.locator('.exp-compare-check input').first().check()
+    const launcher = page.getByRole('button', { name: '¿Te orientamos?' })
+    const compare = page.getByRole('button', { name: 'Comparar centros' })
+    const dock = await page.locator('.exp-compare-bar').boundingBox()
+    const chat = await launcher.boundingBox()
+    expect(chat.y + chat.height + 8).toBeLessThanOrEqual(dock.y)
+    expect(dock.x).toBeGreaterThanOrEqual(0)
+    expect(dock.x + dock.width).toBeLessThanOrEqual(width)
+    expect((await compare.boundingBox()).height).toBeGreaterThanOrEqual(44)
+    await compare.click()
+    await expect(page.getByRole('dialog', { name: 'Tus centros, lado a lado.' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await launcher.click()
+    await expect(page.getByRole('dialog', { name: 'Tu guía PuntOax' })).toBeVisible()
+  })
+}
+
+test('el chat mantiene la escritura y el cierre accesibles en una pantalla baja', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('button', { name: '¿Te orientamos?' }).click()
+  await expect(page.locator('.assistant-mode')).toBeInViewport({ ratio: 1 })
+  const input = page.getByRole('textbox', { name: 'Tu consulta al asistente' })
+  await input.fill('Puntos en la Costa')
+  // Reduced available height, as with a software keyboard or landscape viewport.
+  await page.setViewportSize({ width: 390, height: 440 })
+  await expect(async () => {
+    for (const control of [
+      input,
+      page.getByRole('button', { name: 'Enviar consulta' }),
+      page.getByRole('button', { name: 'Cerrar asistente' }),
+    ]) {
+      const box = await control.boundingBox()
+      expect(box.y).toBeGreaterThanOrEqual(0)
+      expect(box.y + box.height).toBeLessThanOrEqual(440)
+      expect(box.height).toBeGreaterThanOrEqual(44)
+    }
+    expect((await page.locator('.assistant-conversation').boundingBox()).height).toBeGreaterThan(60)
+  }).toPass()
+  await page.getByRole('button', { name: 'Enviar consulta' }).click()
+  await expect(page.getByRole('log')).toContainText('Puedes consultar estas opciones')
+  await page.getByRole('button', { name: 'Cerrar asistente' }).click()
+  await expect(page.getByRole('button', { name: '¿Te orientamos?' })).toBeFocused()
+})
+
+test('la rotación a horizontal y el regreso a escritorio conservan mapa, lista y chat', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto('/mapa')
+  await page.locator('.exp-compare-check input').first().check()
+  await page.getByRole('button', { name: 'Mapa', exact: true }).click()
+  await page.getByRole('button', { name: '¿Te orientamos?' }).click()
+  const input = page.getByRole('textbox', { name: 'Tu consulta al asistente' })
+  await input.fill('Puntos en la Costa')
+  expect((await input.boundingBox()).y + (await input.boundingBox()).height).toBeLessThanOrEqual(390)
+  await page.getByRole('button', { name: 'Enviar consulta' }).click()
+  await expect(page.getByRole('log')).toContainText('Puedes consultar estas opciones')
+  await page.getByRole('button', { name: 'Cerrar asistente' }).click()
+  await fitsScreen(page)
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await expect(page.getByRole('region', { name: 'Centros encontrados' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Mapa interactivo de centros' })).toBeVisible()
+  await fitsScreen(page)
+})

@@ -33,3 +33,58 @@
 .map-pin.is-mobile { border-style: dashed; }
 .exp-mobile-dot { background: #2e5947; border: 2px dashed white; }
 .map-popup a { color: #fff; background: #23473c; }
+
+/* Keep the two floating actions in separate touch zones on phones/tablets. */
+@media (max-width: 899px) {
+  .exp-compare-bar {
+    left: 16px;
+    right: 16px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: none;
+    max-width: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 44px;
+    gap: 8px;
+    padding: 8px;
+  }
+  .exp-compare-bar > span { font-size: 12px; padding-inline: 4px; }
+  .exp-compare-bar .exp-button { min-height: 44px; font-size: 13px; padding: 8px; white-space: normal; }
+  .exp-compare-bar .exp-icon-button { width: 44px; min-height: 44px; }
+  body:has(.exp-compare-bar) { --assistant-mobile-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .exp-page:has(.exp-compare-bar) .exp-bottom-note { padding-bottom: calc(160px + env(safe-area-inset-bottom)); }
+  .exp-search-toolbar .search-field input { font-size: 16px; min-height: 44px; }
+  .exp-filter-grid select { font-size: 16px; min-height: 44px; }
+}
+
+@media (max-width: 560px) {
+  .exp-main { padding-top: 16px; }
+  .exp-intro { margin-bottom: 16px; }
+  .exp-eyebrow { margin-bottom: 8px; font-size: 12px; }
+  .exp-intro h1 { font-size: 28px; line-height: 1.15; margin-bottom: 8px; }
+  .exp-intro > div > p:last-child { font-size: 14px; line-height: 1.5; max-width: none; }
+  .exp-search-toolbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .exp-search-toolbar .search-field { grid-column: 1 / -1; min-width: 0; }
+  .exp-search-toolbar > .exp-button { min-width: 0; font-size: 13px; padding: 8px 6px; gap: 4px; flex-wrap: wrap; white-space: normal; }
+  .exp-search-toolbar > .exp-button > svg { display: none; }
+  .exp-count { font-size: 12px; }
+  .exp-privacy-line { font-size: 12px; line-height: 1.5; flex-wrap: wrap; margin: 10px 0 12px; }
+  .exp-privacy-line > span { flex: 1; min-width: 0; }
+  .exp-privacy-line button { font-size: 13px; min-height: 44px; }
+  .exp-data-notice { font-size: 12px; padding: 10px; gap: 8px; }
+  .exp-data-notice button { font-size: 12px; min-height: 44px; padding: 6px; margin: 0; }
+  .exp-results-toolbar { margin-block: 14px; flex-wrap: wrap; }
+  .exp-results-toolbar h2 span, .exp-view-switch button { font-size: 13px; }
+  .exp-filter-grid { grid-template-columns: minmax(0, 1fr); }
+  .exp-filter-grid label, .exp-filters-panel p { font-size: 14px; }
+  .exp-icon-button { min-width: 44px; min-height: 44px; }
+  .exp-region, .exp-institution, .exp-badge, .exp-caution, .exp-distance span { font-size: 12px; }
+  .exp-card-detail, .exp-card-bottom .exp-text-button, .exp-compare-check { font-size: 14px; }
+  .exp-card-bottom .exp-text-button, .exp-compare-check, .exp-text-button { min-height: 44px; }
+  .exp-compare-check input { width: 20px; height: 20px; }
+  .exp-card { padding: 16px; }
+  .exp-card h3 { overflow-wrap: anywhere; }
+  .exp-facts div, .exp-dialog-subtitle, .exp-contact a, .exp-source { font-size: 14px; }
+  .exp-detail-note p, .exp-small, .exp-bottom-note, .exp-workspace .map-legend { font-size: 12px; line-height: 1.6; }
+  .exp-tile-notice, .exp-tile-notice button, .exp-map-control button { font-size: 12px; }
+  .exp-tile-notice button, .exp-map-control button { min-height: 44px; }
+}
