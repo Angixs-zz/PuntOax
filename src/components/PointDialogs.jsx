@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Icon from './Icon.jsx'
-import { directionsUrl, hasCoordinates, horarioLabel, pruebasLabel, ubicacionLabel } from '../lib/directory.js'
+import { directionsUrl, hasCoordinates, horarioLabel, pruebasLabel, serviciosLabel, ubicacionLabel } from '../lib/directory.js'
 
 export function Dialog({ open, onClose, title, children, wide = false }) {
   const ref = useRef(null)
@@ -22,7 +22,7 @@ export function PointDetail({ point, onClose, onShare, favorite, onFavorite, sou
       <div><dt>Pruebas registradas en el catálogo</dt><dd>{pruebasLabel(point)}</dd></div>
       <div><dt>Requisitos y acceso</dt><dd>{point.restricciones || point.requisitos || 'No hay requisitos documentados. Confirma antes de acudir.'}</dd></div>
       {point.cita && <div><dt>Cita</dt><dd>{point.cita}</dd></div>}
-      {point.servicios?.length > 0 && <div><dt>Otros servicios</dt><dd>{point.servicios.join('. ')}</dd></div>}
+      {point.servicios?.length > 0 && <div><dt>Otros servicios registrados en el catálogo</dt><dd>{serviciosLabel(point)}</dd></div>}
     </dl>
     {(point.telefono || point.telefonoInstitucional || point.whatsapp) && <div className="exp-contact">{point.telefono && <a href={point.telefonoUrl}><Icon name="phone" size={17} />{point.telefono}</a>}{point.telefonoInstitucional && <a href={point.telefonoInstitucionalUrl}>COESIDA: {point.telefonoInstitucional}</a>}{point.whatsapp && <a href={point.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp <Icon name="external" size={15} /></a>}</div>}
     <div className="exp-detail-note"><Icon name="shield" size={20} /><p>{source === 'reference' ? 'Esta ficha proviene de una copia de referencia. ' : ''}{point.tipo === 'movil' ? 'Servicio móvil: confirma su ubicación operativa; el mapa muestra una ubicación registrada. ' : ''}{point.coordenadaAproximada ? 'La ubicación del mapa es aproximada o no se ha verificado. ' : ''}Confirma horarios, disponibilidad y requisitos antes de acudir.</p></div>

@@ -25,6 +25,9 @@ export function horarioLabel(point) {
 export function pruebasLabel(point) {
   return point.pruebas?.length ? `${point.pruebas.join(', ')} · registradas en el catálogo, disponibilidad por confirmar` : 'Por confirmar con el centro'
 }
+export function serviciosLabel(point) {
+  return point.servicios?.length ? `${point.servicios.join('. ')} · registrados en el catálogo, pendientes de verificar` : 'Por confirmar'
+}
 export function hasCoordinates(point) {
   return Number.isFinite(point.lat) && Number.isFinite(point.lng) && Math.abs(point.lat) <= 90 && Math.abs(point.lng) <= 180
 }

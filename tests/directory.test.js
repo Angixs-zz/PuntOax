@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { defaultFilters, directionsUrl, filterPoints, filtersToParams, hasCoordinates, horarioLabel, pruebasLabel, readFilters, ubicacionLabel } from '../src/lib/directory.js'
+import { defaultFilters, directionsUrl, filterPoints, filtersToParams, hasCoordinates, horarioLabel, pruebasLabel, readFilters, serviciosLabel, ubicacionLabel } from '../src/lib/directory.js'
 import { getReferencePoints, toAppPoint, toDatabasePoint } from '../src/lib/pointModel.js'
 import { calculateDistance } from '../src/utils/distance.js'
 const points = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url))).map(toAppPoint)
@@ -86,6 +86,22 @@ test('Horario and pruebas labels carry their confirmation caveats', () => {
   assert.equal(horarioLabel({}), 'Horario por confirmar')
   assert.match(pruebasLabel({ pruebas: ['VIH', 'Sífilis'] }), /disponibilidad por confirmar/)
   assert.equal(pruebasLabel({ pruebas: [] }), 'Por confirmar con el centro')
+})
+
+test('Servicios label carries the catalog pending-verification caveat', () => {
+  assert.equal(serviciosLabel({ servicios: ['Papanicolaou / VPH y ultrasonido obstétrico'] }), 'Papanicolaou / VPH y ultrasonido obstétrico · registrados en el catálogo, pendientes de verificar')
+  assert.equal(serviciosLabel({ servicios: [] }), 'Por confirmar')
+  assert.equal(serviciosLabel({}), 'Por confirmar')
+  const referencePoints = getReferencePoints()
+  const id35 = referencePoints.find(p => p.id === 35)
+  assert.match(serviciosLabel(id35), /Papanicolaou \/ VPH y ultrasonido obstétrico/)
+  assert.match(serviciosLabel(id35), /registrados en el catálogo, pendientes de verificar/)
+  const id13 = referencePoints.find(p => p.id === 13)
+  assert.match(serviciosLabel(id13), /tratamiento antirretroviral/)
+  assert.match(serviciosLabel(id13), /registrados en el catálogo, pendientes de verificar/)
+  for (const point of referencePoints.filter(p => p.servicios?.length)) {
+    assert.match(serviciosLabel(point), /registrados en el catálogo, pendientes de verificar/)
+  }
 })
 
 test('Ubicación label keeps movil and approximate caveats without coordinates', () => {
