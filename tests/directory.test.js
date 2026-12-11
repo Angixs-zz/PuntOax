@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { defaultFilters, directionsUrl, filterPoints, filtersToParams, hasCoordinates, horarioLabel, pruebasLabel, readFilters } from '../src/lib/directory.js'
+import { defaultFilters, directionsUrl, filterPoints, filtersToParams, hasCoordinates, horarioLabel, pruebasLabel, readFilters, ubicacionLabel } from '../src/lib/directory.js'
 import { getReferencePoints, toAppPoint, toDatabasePoint } from '../src/lib/pointModel.js'
 import { calculateDistance } from '../src/utils/distance.js'
 const points = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url))).map(toAppPoint)
@@ -86,4 +86,18 @@ test('Horario and pruebas labels carry their confirmation caveats', () => {
   assert.equal(horarioLabel({}), 'Horario por confirmar')
   assert.match(pruebasLabel({ pruebas: ['VIH', 'Sífilis'] }), /disponibilidad por confirmar/)
   assert.equal(pruebasLabel({ pruebas: [] }), 'Por confirmar con el centro')
+})
+
+test('Ubicación label keeps movil and approximate caveats without coordinates', () => {
+  const movil = getReferencePoints().find(p => p.id === 2)
+  assert.equal(movil.tipo, 'movil'); assert.equal(movil.coordenadaAproximada, true)
+  assert.match(ubicacionLabel(movil), /^Ubicación registrada de servicio móvil/)
+  assert.match(ubicacionLabel(movil), /confirma su ubicación operativa/)
+  assert.match(ubicacionLabel(movil), /aproximada o sin verificar/)
+  assert.equal(ubicacionLabel({ ...movil, lat: null, lng: null }), 'Por confirmar · confirma su ubicación operativa · aproximada o sin verificar')
+  assert.equal(ubicacionLabel({ tipo: 'movil', lat: null, lng: null }), 'Por confirmar · confirma su ubicación operativa')
+  assert.equal(ubicacionLabel({ tipo: 'fijo', lat: null, lng: null }), 'Por confirmar')
+  assert.equal(ubicacionLabel({ tipo: 'fijo', lat: null, lng: null, coordenadaAproximada: true }), 'Por confirmar · aproximada o sin verificar')
+  assert.equal(ubicacionLabel({ tipo: 'fijo', lat: 17, lng: -96 }), 'Pin registrado')
+  assert.equal(ubicacionLabel({ tipo: 'fijo', lat: 17, lng: -96, coordenadaAproximada: true }), 'Pin registrado · aproximada o sin verificar')
 })

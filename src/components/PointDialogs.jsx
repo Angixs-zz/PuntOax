@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Icon from './Icon.jsx'
-import { directionsUrl, hasCoordinates, horarioLabel, pruebasLabel } from '../lib/directory.js'
+import { directionsUrl, hasCoordinates, horarioLabel, pruebasLabel, ubicacionLabel } from '../lib/directory.js'
 
 export function Dialog({ open, onClose, title, children, wide = false }) {
   const ref = useRef(null)
@@ -33,6 +33,6 @@ export function PointDetail({ point, onClose, onShare, favorite, onFavorite, sou
 }
 
 export function CompareDialog({ open, points, onClose, onRemove, onDownload }) {
-  const fields = [['Municipio', (p) => p.municipio], ['Horario registrado', (p) => horarioLabel(p)], ['Costo', (p) => p.costoLabel || 'No documentado'], ['Pruebas registradas en el catálogo', (p) => pruebasLabel(p)], ['Acceso', (p) => p.restricciones || p.requisitos || 'Por confirmar'], ['Ubicación', (p) => !hasCoordinates(p) ? 'Por confirmar' : `${p.tipo === 'movil' ? 'Ubicación registrada de servicio móvil' : 'Pin registrado'}${p.coordenadaAproximada ? ' · aproximada o sin verificar' : ''}`]]
+  const fields = [['Municipio', (p) => p.municipio], ['Horario registrado', (p) => horarioLabel(p)], ['Costo', (p) => p.costoLabel || 'No documentado'], ['Pruebas registradas en el catálogo', (p) => pruebasLabel(p)], ['Acceso', (p) => p.restricciones || p.requisitos || 'Por confirmar'], ['Ubicación', (p) => ubicacionLabel(p)]]
   return <Dialog open={open} onClose={onClose} title="Decide con información" wide><h2 id="comparison-title">Tus centros, lado a lado.</h2><p className="exp-dialog-subtitle">Compara los datos registrados. Confirma con cada centro antes de ir.</p>{points.length ? <><div className="exp-table-scroll" tabIndex={0} role="region" aria-label="Tabla comparativa desplazable"><table className="exp-compare-table"><caption className="sr-only">Comparación de centros seleccionados</caption><thead><tr><th scope="col">Información</th>{points.map((p) => <th scope="col" key={p.id}>{p.nombre}<button onClick={() => onRemove(p.id)} aria-label={`Quitar ${p.nombre} de la comparación`}>Quitar</button></th>)}</tr></thead><tbody>{fields.map(([label, get]) => <tr key={label}><th scope="row">{label}</th>{points.map((p) => <td key={p.id}>{get(p)}</td>)}</tr>)}</tbody></table></div><button className="exp-button" onClick={onDownload}><Icon name="download" size={17} />Descargar comparación</button></> : <p>Selecciona centros en el directorio para compararlos.</p>}</Dialog>
 }

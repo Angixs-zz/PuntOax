@@ -28,6 +28,10 @@ export function pruebasLabel(point) {
 export function hasCoordinates(point) {
   return Number.isFinite(point.lat) && Number.isFinite(point.lng) && Math.abs(point.lat) <= 90 && Math.abs(point.lng) <= 180
 }
+export function ubicacionLabel(point) {
+  const base = !hasCoordinates(point) ? 'Por confirmar' : point.tipo === 'movil' ? 'Ubicación registrada de servicio móvil' : 'Pin registrado'
+  return [base, ...(point.tipo === 'movil' ? ['confirma su ubicación operativa'] : []), ...(point.coordenadaAproximada ? ['aproximada o sin verificar'] : [])].join(' · ')
+}
 export function filterPoints(points, filters, favorites = []) {
   const tokens = normalize(filters.query).split(/\s+/).filter(Boolean)
   return points.filter((point) => {

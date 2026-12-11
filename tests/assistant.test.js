@@ -51,6 +51,27 @@ test('fuentes antiguas o sin fecha no se presentan como vigentes', () => {
   assert.match(reply.notice, /Confirma horarios/)
 })
 
+test('la respuesta de contacto conserva los avisos de servicio móvil y ubicación aproximada', () => {
+  const movil = catalog.find(point => point.id === 2)
+  assert.equal(movil.tipo, 'movil'); assert.equal(movil.coordenadaAproximada, true)
+  const local = getLocalReply('¿direccion de la Unidad Movil CEBIVE?', catalog)
+  assert.match(local.text, /Ubicación registrada para un servicio móvil\. Confirma dónde estará\./)
+  assert.match(local.text, /Ubicación aproximada o sin verificar · confirma la dirección/)
+  const ai = readResponseSelection(responseWith({ kind: 'contact', point_ids: ['2'] }), catalog, '¿direccion de la Unidad Movil CEBIVE?')
+  assert.match(ai.text, /Ubicación registrada para un servicio móvil\. Confirma dónde estará\./)
+  assert.match(ai.text, /Ubicación aproximada o sin verificar · confirma la dirección/)
+  const fijoSinAviso = { ...catalog.find(point => point.id === 5), tipo: 'fijo', coordenadaAproximada: false }
+  const sinAvisos = buildCatalogReply('contact', [fijoSinAviso])
+  assert.doesNotMatch(sinAvisos.text, /servicio móvil/)
+  assert.doesNotMatch(sinAvisos.text, /Ubicación aproximada/)
+  const soloMovil = buildCatalogReply('contact', [{ ...fijoSinAviso, tipo: 'movil' }])
+  assert.match(soloMovil.text, /Ubicación registrada para un servicio móvil\. Confirma dónde estará\./)
+  assert.doesNotMatch(soloMovil.text, /Ubicación aproximada/)
+  const soloAproximada = buildCatalogReply('contact', [{ ...fijoSinAviso, coordenadaAproximada: true }])
+  assert.match(soloAproximada.text, /Ubicación aproximada o sin verificar · confirma la dirección/)
+  assert.doesNotMatch(soloAproximada.text, /servicio móvil/)
+})
+
 test('la guía local delimita consultas médicas y cercanía', () => {
   for (const query of ['Tengo síntomas de VIH', '¿Qué dosis tomo?', 'Mi resultado positivo', '¿Necesito PEP?']) {
     assert.equal(isMedicalRequest(query), true)

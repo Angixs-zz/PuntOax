@@ -85,7 +85,7 @@ export function buildCatalogReply(kind, selectedPoints = [], { mode = 'local', t
   const lines = points.map(point => {
     if (kind === 'requirements') return `${point.nombre}: ${point.requisitos || point.restricciones || 'requisitos no registrados; consúltalos con la institución.'}`
     if (kind === 'hours') return `${point.nombre}: horario registrado: ${point.horario ? horarioLabel(point) : 'no disponible'}. No confirma que esté abierto ahora.`
-    if (kind === 'contact') return `${point.nombre}: ${point.telefono ? `teléfono registrado: ${point.telefono}.` : 'no tenemos un teléfono registrado.'} ${point.direccion || ''}`.trim()
+    if (kind === 'contact') return [`${point.nombre}: ${point.telefono ? `teléfono registrado: ${point.telefono}.` : 'no tenemos un teléfono registrado.'}`, point.direccion || '', ...(point.tipo === 'movil' ? ['Ubicación registrada para un servicio móvil. Confirma dónde estará.'] : []), ...(point.coordenadaAproximada ? ['Ubicación aproximada o sin verificar · confirma la dirección'] : [])].filter(Boolean).join(' ')
     return `${point.nombre} · ${point.municipio}${point.costo === 'gratuito' ? ' · registrado como gratuito' : ''}.`
   })
   return { ...shared, sources, text: `${total > 4 ? `Encontré ${total} puntos; te muestro cuatro.\n\n` : 'Puedes consultar estas opciones:\n\n'}${lines.join('\n\n')}` }
