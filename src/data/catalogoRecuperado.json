@@ -1,0 +1,519 @@
+{
+  "1": {
+    "servicios": [
+      "Detección de VIH, Sífilis y Hepatitis C"
+    ],
+    "pruebas": [],
+    "fuenteOperativa": "https://www.oaxaca.gob.mx/detalle-portal/coesida/",
+    "fechaVerificacion": "",
+    "sector": null,
+    "sectorLabel": "",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "2": {
+    "servicios": [
+      "Pruebas rápidas de VIH, sífilis y hepatitis C; consejería, orientación preventiva y entrega de materiales informativos y preventivos"
+    ],
+    "pruebas": [],
+    "fuenteOperativa": "https://oaxaca.quadratin.com.mx/centro-de-bienestar-llega-a-la-central-de-abasto-de-oaxaca/",
+    "fechaVerificacion": "",
+    "sector": null,
+    "sectorLabel": "",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "3": {
+    "servicios": [
+      "Detección gratuita de VIH, sífilis y hepatitis C; acompañamiento y orientación psicológica"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://www.oaxaca.gob.mx/comunicacion/abre-coesida-capasits-noveno-punto-de-deteccion-permanente-en-instalaciones-de-imedi-oaxaca/",
+    "fechaVerificacion": "",
+    "sector": null,
+    "sectorLabel": "",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "4": {
+    "servicios": [
+      "Pruebas de detección de VIH e ITS, consulta médica ambulatoria, atención integral a personas con VIH, prevención y capacitación"
+    ],
+    "pruebas": [],
+    "fuenteOperativa": "https://www.oaxaca.gob.mx/detalle-portal/coesida/",
+    "fechaVerificacion": "",
+    "sector": null,
+    "sectorLabel": "",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "20": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "21": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "22": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "23": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "24": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "25": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "26": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "27": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "28": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "29": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "30": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "31": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "32": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "33": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "34": {
+    "servicios": [
+      "Pruebas rápidas y gratuitas de VIH, sífilis y hepatitis C"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://santacruzxoxocotlan.gob.mx/mas-de-900-pruebas-gratuitas-de-vih-fortalecen-la-prevencion-en-xoxocotlan/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": "gratuito",
+    "costoLabel": "Servicio gratuito según fuente",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "7": {
+    "servicios": [
+      "Pruebas rápidas gratuitas de VIH, sífilis y hepatitis C; consejería, información preventiva y entrega de preservativos"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://www.oaxaca.gob.mx/administracion/punto-de-deteccion-de-vih-hepatitis-c-y-sifilis/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "13": {
+    "servicios": [
+      "Pruebas rápidas de VIH, Sífilis y Hepatitis C. Consulta médica, atención psicológica, enfermería y prevención de ITS. Detección de VIH e ITS, atención médica especializada, tratamiento antirretroviral, seguimiento clínico y apoyo psicológico"
+    ],
+    "pruebas": [],
+    "fuenteOperativa": "https://www.facebook.com/CAPASITSPINOTEPANACIONAL/",
+    "fechaVerificacion": "",
+    "sector": null,
+    "sectorLabel": "",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "14": {
+    "servicios": [
+      "Pruebas rápidas de detección del VIH. Área de enfermería, psicología y atención médica. Pruebas rápidas de VIH, sífilis y hepatitis C; atención médica, enfermería, psicología, orientación preventiva y seguimiento a personas con VIH"
+    ],
+    "pruebas": [],
+    "fuenteOperativa": "https://www.oaxaca.gob.mx/comunicacion/capasits-de-salina-cruz-siete-anos-de-trabajo-a-favor-de-las-personas-con-vih/",
+    "fechaVerificacion": "",
+    "sector": null,
+    "sectorLabel": "",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "15": {
+    "servicios": [
+      "Punto de Detección de VIH y Hepatitis C (VHC). Acompañamiento jurídico, psicológico, médico y social"
+    ],
+    "pruebas": [
+      "VIH",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://www.oaxaca.gob.mx/comunicacion/abren-coesida-y-cejum-punto-de-deteccion-de-vih-y-vhc-en-el-istmo-de-tehuantepec/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "17": {
+    "servicios": [
+      "Pruebas rápidas de VIH, sífilis y hepatitis C. Entrega de material preventivo y asesoría en salud sexual"
+    ],
+    "pruebas": [
+      "VIH",
+      "Sífilis",
+      "Hepatitis C"
+    ],
+    "fuenteOperativa": "https://www.oaxaca.gob.mx/comunicacion/inaugura-coesida-nuevo-punto-de-deteccion-en-santa-maria-huatulco/",
+    "fechaVerificacion": "",
+    "sector": "publico",
+    "sectorLabel": "Servicio público",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "35": {
+    "servicios": [
+      "ITS y Diagnóstico: Pruebas de VIH, VDRL (Sífilis), Hepatitis B y C, Papanicolaou / VPH y ultrasonido obstétrico"
+    ],
+    "pruebas": [],
+    "fuenteOperativa": "https://www.salud-digna.org/contactanos",
+    "fechaVerificacion": "",
+    "sector": null,
+    "sectorLabel": "",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  },
+  "36": {
+    "servicios": [
+      "ITS y Diagnóstico: Pruebas de VIH, Sífilis, Hepatitis B y C, Papanicolaou / VPH y ultrasonido obstétrico"
+    ],
+    "pruebas": [],
+    "fuenteOperativa": "https://www.salud-digna.org/contactanos",
+    "fechaVerificacion": "",
+    "sector": null,
+    "sectorLabel": "",
+    "costo": null,
+    "costoLabel": "",
+    "requisitos": "",
+    "cita": "",
+    "telefono": "",
+    "telefonoInstitucional": "",
+    "whatsapp": ""
+  }
+}

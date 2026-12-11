@@ -25,7 +25,7 @@ export function hasCoordinates(point) {
 export function filterPoints(points, filters, favorites = []) {
   const tokens = normalize(filters.query).split(/\s+/).filter(Boolean)
   return points.filter((point) => {
-    const searchable = normalize([point.nombre, point.institucion, point.municipio, point.direccion, point.region, ...(point.pruebas || [])].join(' '))
+    const searchable = normalize([point.nombre, point.institucion, point.municipio, point.direccion, point.region, ...(point.pruebas || []), ...(point.servicios || [])].join(' '))
     return tokens.every((token) => searchable.includes(token))
       && (filters.region === 'Todos' || point.region === filters.region)
       && (filters.sector === 'Todos' || (filters.sector === 'sin_clasificar' ? !point.sector : point.sector === filters.sector))

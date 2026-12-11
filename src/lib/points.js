@@ -1,6 +1,6 @@
 import { supabase } from './supabase.js'
 import initialPoints from '../data/puntos.json'
-import { pointMetadataById } from '../data/pointMetadata.js'
+import recoveredMetadata from '../data/catalogoRecuperado.json'
 import { toAppPoint } from './pointModel.js'
 export { toAppPoint, toDatabasePoint } from './pointModel.js'
 
@@ -12,7 +12,7 @@ export async function getPoints() {
 }
 
 export function getReferencePoints() {
-  return initialPoints.map((point) => toAppPoint({ ...point, ...pointMetadataById[point.id] }))
+  return initialPoints.map((point) => ({ ...toAppPoint(point), ...(recoveredMetadata[point.id] || {}) }))
 }
 
 export async function getPublicPoints() {

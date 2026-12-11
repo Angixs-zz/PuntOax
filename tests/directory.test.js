@@ -47,3 +47,17 @@ test('Database conversion normalizes optional fields without persisting UI state
   const record = toDatabasePoint({ nombre:' Punto ', lat:'17', lng:'-96', region:'Costa', tipo:'fijo', favorite:true })
   assert.equal(record.nombre,'Punto'); assert.equal(record.horario,null); assert.equal(record.lat,17); assert.equal('favorite' in record,false)
 })
+
+test('Recovered ITS records retain unique IDs, sources and cautious location flags', () => {
+  const records = JSON.parse(readFileSync(new URL('../src/data/puntos.json', import.meta.url)))
+  const metadata = JSON.parse(readFileSync(new URL('../src/data/catalogoRecuperado.json', import.meta.url)))
+  assert.equal(new Set(records.map(p => p.id)).size, records.length)
+  assert.equal(Object.keys(metadata).length, 26)
+  for (const id of Object.keys(metadata)) {
+    const point = records.find(p => p.id === Number(id))
+    assert.ok(point && hasCoordinates(point) && point.coordenadaAproximada)
+    assert.match(metadata[id].fuenteOperativa, /^https?:\/\//)
+  }
+  const im = { ...toAppPoint(records.find(p => p.id === 3)), ...metadata[3] }
+  assert.equal(filterPoints([im], { ...defaultFilters, query: 'orientación psicológica' }).length, 1)
+})

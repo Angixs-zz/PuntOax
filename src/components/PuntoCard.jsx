@@ -18,8 +18,8 @@ export default function PuntoCard({ point, selected, nearest, onSelect, favorite
         {point.tipo === 'movil' && <span className="exp-badge is-amber">Servicio móvil</span>}
       </div>
       <p className="exp-card-detail"><Icon name="location" size={16} /><span>{point.direccion}</span></p>
-      <p className="exp-card-detail"><Icon name="clock" size={16} /><span>{point.horario || 'Horario por confirmar'}</span></p>
-      {point.tipo === 'movil' ? <p className="exp-caution">La dirección corresponde a su base. Confirma dónde estará el servicio.</p> : point.coordenadaAproximada && <p className="exp-caution">Ubicación aproximada · confirma la dirección</p>}
+      <p className="exp-card-detail"><Icon name="clock" size={16} /><span>{point.horario ? `${point.horario} · sin verificar su vigencia` : 'Horario por confirmar'}</span></p>
+      {point.tipo === 'movil' ? <p className="exp-caution">Ubicación registrada para un servicio móvil. Confirma dónde estará.</p> : point.coordenadaAproximada && <p className="exp-caution">Ubicación aproximada o sin verificar · confirma la dirección</p>}
       {point.distance != null && <p className="exp-distance">{formatDistance(point.distance)} <span>en línea recta desde tu ubicación</span></p>}
       <div className="exp-card-bottom">
         <label className="exp-compare-check"><input type="checkbox" checked={comparing} onChange={() => onCompare(point.id)} /><span>Comparar<span className="sr-only"> {point.nombre}</span></span></label>

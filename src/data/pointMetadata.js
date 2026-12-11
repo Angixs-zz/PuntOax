@@ -51,7 +51,7 @@ export const pointMetadataById = {
     costoLabel: 'Servicio gratuito',
     direccion: 'Calle Moctezuma #3, esquina con Matamoros, Centro, Santa Cruz Xoxocotlán, Oaxaca.',
     horario: 'Lunes, miércoles y viernes, 09:00 - 16:00 Hrs',
-    pruebas: ['VIH', 'Sífilis', 'Hepatitis C'],
+    pruebas: ['VIH'],
     servicios: ['Condones y lubricantes sin costo', 'Orientación', 'Vinculación a tratamiento si el resultado es reactivo'],
     telefono: '951 427 7713',
     telefonoUrl: 'tel:+529514277713',

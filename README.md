@@ -23,6 +23,8 @@ npm run preview
 
 `npm run dev` incluye `/api/chat` para probar el asistente. `npm run preview` solo sirve los archivos estáticos: para probar el backend de producción utiliza Vercel o un servidor Node compatible.
 
+La copia de referencia incorpora el catálogo ITS recuperado; consulta [la procedencia y las verificaciones](docs/CATALOGO-RECUPERADO.md). Para verla sin conectar una base, inicia el proyecto sin variables de Supabase.
+
 ## Qué incluye
 
 - **Inicio:** búsqueda directa, cifras calculadas desde los datos cargados, accesos por región y preguntas frecuentes.
