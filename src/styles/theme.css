@@ -8,6 +8,32 @@
   --theme-border: #cbd2bd;
   --theme-accent: #d9ed92;
   --theme-on-accent: #193325;
+  --nav-current-bg: #e7eddc;
+  --nav-current-border: #b3c2a3;
+  --scroll-track: #edf1e6;
+  --scroll-thumb: #718368;
+  --scroll-thumb-hover: #4b684c;
+}
+
+/* Keep native scrolling and its hit area, including in nested panels.
+   Firefox uses the standard colours; WebKit/Blink get rounded thumbs. */
+@media screen and (forced-colors: none) {
+  :root, :root * { scrollbar-color: var(--scroll-thumb) var(--scroll-track); scrollbar-width: auto; }
+  @supports selector(::-webkit-scrollbar) {
+    :root, :root * { scrollbar-color: auto; }
+    ::-webkit-scrollbar { width: 14px; height: 14px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--scroll-track); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border: 3px solid var(--scroll-track);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--scroll-thumb-hover); }
+  }
+}
+@media (forced-colors: active) {
+  :root, :root * { scrollbar-color: auto; scrollbar-width: auto; }
+  .px-navigation > a[aria-current='page']::before { border-color: Highlight; }
 }
 .px-header-actions { display: flex; align-items: center; gap: 8px; order: 2; }
 .theme-picker {
@@ -66,6 +92,9 @@
   .px-header-inner { width: calc(100% - 28px); gap: 8px; }
   .px-navigation { gap: 8px; }
 }
+@media (700px < width <= 900px) {
+  .px-navigation > a::before { inset-inline: -3px; }
+}
 @media (max-width: 400px) {
   .px-header-inner { width: calc(100% - 24px); gap: 4px; }
   .px-header-actions, .px-header .px-brand { gap: 4px; }
@@ -86,6 +115,11 @@
     --theme-border: #425a49;
     --theme-accent: #d9ed92;
     --theme-on-accent: #193325;
+    --nav-current-bg: #293f30;
+    --nav-current-border: #52734f;
+    --scroll-track: #14221a;
+    --scroll-thumb: #718b71;
+    --scroll-thumb-hover: #9ab28b;
     --px-paper: var(--theme-bg);
     --px-forest: var(--theme-text);
     --px-forest-deep: #c9e1cb;
@@ -151,8 +185,8 @@
     .admin-section-heading span, .admin-point-list article span, .coordinate-picker-heading span) {
     color: var(--theme-muted);
   }
-  [data-theme="dark"] :is(.px-hero h1 em, .px-guide-hero h1 em, .px-navigation > a[aria-current="page"],
-    .px-navigation > a:hover, .px-text-link, .px-nav-assistant, .px-guide-card > a,
+  [data-theme="dark"] :is(.px-hero h1 em, .px-guide-hero h1 em,
+    .px-text-link, .px-nav-assistant, .px-guide-card > a,
     .px-guide-anchors a, .px-check-progress, .px-privacy-symbol, .px-demo-message > span,
     .px-art-note strong, .px-art-top, .px-art-bottom,
     .exp-card h3 button, .exp-text-button, .exp-source, .exp-small a, .exp-privacy-line button, .exp-guide-link,
@@ -198,7 +232,7 @@
   [data-theme="dark"] .px-region-tone-1 { background: #3a3428; color: #ead9b9; border-color: #62553e; }
   [data-theme="dark"] .px-region-tone-2 { background: #263b36; color: #d1e6dc; border-color: #415f55; }
   [data-theme="dark"] .px-region-tone-3 { background: #3d3029; color: #eed8c7; border-color: #654a3d; }
-  [data-theme="dark"] :is(.px-navigation > a[aria-current="page"], .px-nav-assistant:hover,
+  [data-theme="dark"] :is(.px-nav-assistant:hover,
     .px-guide-anchors a:hover, .exp-button.is-secondary:hover, .exp-button.is-active,
     .exp-view-switch button[aria-pressed="true"], .exp-icon-button[aria-pressed="true"],
     .exp-badge.is-green, .px-checklist .is-checked, .assistant-message.is-user,
