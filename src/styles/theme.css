@@ -62,8 +62,9 @@
 .admin-appearance { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .admin-appearance .admin-back-link { margin: 0; }
 
-@media (min-width: 701px) and (max-width: 760px) {
+@media (700px < width <= 760px) {
   .px-header-inner { width: calc(100% - 28px); gap: 8px; }
+  .px-navigation { gap: 8px; }
 }
 @media (max-width: 400px) {
   .px-header-inner { width: calc(100% - 24px); gap: 4px; }
