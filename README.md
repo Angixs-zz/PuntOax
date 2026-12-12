@@ -39,7 +39,9 @@ La copia de referencia incorpora el catálogo ITS recuperado; consulta [la proce
 
 ## Qué incluye
 
-- **Apariencia:** claro, oscuro o automático desde la cabecera, también en móvil.
+- **Apariencia:** en la cabecera, también en móvil, pulsa el sol (Claro), la luna
+  (Oscuro) o el monitor (Automático). Con el teclado, usa Tab para llegar al
+  selector y las flechas para cambiar de modo.
   Automático sigue al sistema; la elección se guarda solo en este navegador con
   la clave `puntoax:appearance:v1` y se comparte entre sus pestañas.
 

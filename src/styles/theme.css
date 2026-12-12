@@ -10,24 +10,40 @@
   --theme-on-accent: #193325;
 }
 .px-header-actions { display: flex; align-items: center; gap: 8px; order: 2; }
-.theme-picker { position: relative; display: inline-flex; flex-shrink: 0; color: var(--theme-text); }
-.theme-picker > svg { position: absolute; left: 12px; top: 12px; pointer-events: none; }
-.theme-picker select {
-  appearance: none;
-  min-width: 44px;
-  height: 44px;
-  padding: 8px 12px 8px 40px;
+.theme-picker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--theme-border);
-  border-radius: 8px;
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  font: inherit;
-  font-size: 14px;
+  border-radius: 999px;
+  background: var(--theme-raised);
+}
+.theme-option { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+.theme-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
   cursor: pointer;
 }
-.theme-picker select:hover { background: var(--theme-raised); }
-.theme-picker select:focus-visible { outline: 3px solid #8aa150; outline-offset: 3px; }
-.theme-picker option { color: var(--theme-text); background: var(--theme-surface); }
+.theme-option span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--theme-muted);
+  pointer-events: none;
+}
+.theme-option input:hover + span { background: var(--theme-surface); color: var(--theme-text); }
+.theme-option input:checked + span { background: var(--theme-text); color: var(--theme-bg); }
+.theme-option input:focus-visible + span { outline: 2px solid var(--theme-text); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .theme-option input:checked + span { border: 2px solid Highlight; }
+}
 .theme-notice {
   position: fixed;
   top: 80px;
@@ -46,10 +62,16 @@
 .admin-appearance { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .admin-appearance .admin-back-link { margin: 0; }
 
-@media (max-width: 899px) {
-  .theme-picker { width: 44px; height: 44px; }
-  .theme-picker select { width: 44px; padding: 0; font-size: 16px; color: transparent; }
-  .theme-picker option { color: var(--theme-text); }
+@media (700px < width <= 760px) {
+  .px-header-inner { width: calc(100% - 28px); gap: 8px; }
+  .px-navigation { gap: 8px; }
+}
+@media (max-width: 400px) {
+  .px-header-inner { width: calc(100% - 24px); gap: 4px; }
+  .px-header-actions, .px-header .px-brand { gap: 4px; }
+}
+@media (max-width: 350px) {
+  .px-header .px-brand-mark { display: none; }
 }
 
 /* No inversion of the whole page: text, surfaces, notices and actions keep
@@ -110,12 +132,12 @@
     border-color: var(--theme-border);
   }
   [data-theme="dark"] :is(.px-navigation > a, .px-hero-description, .px-hero-links > span,
-    .px-proof-label, .px-proof dd, .px-proof > p, .px-data-note, .px-eyebrow,
+    .px-proof-label, .px-proof dd, .px-proof > p, .px-data-note,
     .px-heading-description, .px-step-card p, .px-region-caption, .px-fine-print,
-    .px-faq-section > div > p:not(.px-eyebrow), .px-faq-list details > p,
-    .px-assistant-feature > div > p:not(.px-eyebrow), .px-guide-hero > p:not(.px-eyebrow),
-    .px-guide-badge, .px-guide-card > p, .px-guide-check > div > p:not(.px-eyebrow),
-    .px-guide-data > div > p:not(.px-eyebrow), .px-privacy-grid p,
+    .px-faq-section > div > p, .px-faq-list details > p,
+    .px-assistant-feature > div > p, .px-guide-hero > p,
+    .px-guide-badge, .px-guide-card > p, .px-guide-check > div > p,
+    .px-guide-data > div > p, .px-privacy-grid p,
     .px-privacy-footnote, .px-guide-help p, .exp-eyebrow, .exp-intro > div > p:last-child,
     .exp-privacy-line, .exp-region, .exp-institution, .exp-card-detail, .exp-distance span,
     .exp-filters-panel p, .exp-results-toolbar h2 span, .exp-bottom-note, .exp-dialog-subtitle,
@@ -132,12 +154,12 @@
   [data-theme="dark"] :is(.px-hero h1 em, .px-guide-hero h1 em, .px-navigation > a[aria-current="page"],
     .px-navigation > a:hover, .px-text-link, .px-nav-assistant, .px-guide-card > a,
     .px-guide-anchors a, .px-check-progress, .px-privacy-symbol, .px-demo-message > span,
-    .px-art-note strong, .px-art-top, .px-art-bottom, .px-art-note small,
+    .px-art-note strong, .px-art-top, .px-art-bottom,
     .exp-card h3 button, .exp-text-button, .exp-source, .exp-small a, .exp-privacy-line button, .exp-guide-link,
     .exp-distance, .exp-bottom-note a, .exp-compare-table button, .assistant-map-link,
     .assistant-sources a, .assistant-compose-meta button, .research-hero h1,
     .research-section-heading h2, .research-guidance h2, .research-sector-grid h3,
-    .research-kicker, .research-section-heading > p, .research-metrics dt,
+    .research-metrics dt,
     .research-scope-note strong, .research-source-list a > span, .research-hero-actions a,
     .research-bar-row strong, .research-disclaimer strong, .admin-login-card h1,
     .admin-section-heading h2, .admin-back-link, .admin-row-actions button, .admin-text-button,

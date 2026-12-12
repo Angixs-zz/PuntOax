@@ -2138,19 +2138,9 @@ select {
   text-align: center;
 }
 
-.research-kicker,
-.research-section-heading > p,
-.research-guidance > div > p {
-  color: var(--wine);
-  font-size: 0.68rem;
-  font-weight: 850;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .research-hero h1 {
   max-width: 920px;
-  margin: 18px auto 0;
+  margin: 0 auto;
   color: #3b292e;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(3rem, 7vw, 6.5rem);
@@ -2232,13 +2222,7 @@ select {
 }
 
 .research-section-heading {
-  display: grid;
-  grid-template-columns: minmax(170px, 0.38fr) minmax(0, 1fr);
-  gap: 36px;
-}
-
-.research-section-heading > p {
-  margin: 8px 0 0;
+  display: block;
 }
 
 .research-section-heading h2,
@@ -2335,10 +2319,6 @@ select {
   background: #382329;
 }
 
-.research-section-heading.is-light > p {
-  color: #d2a6b2;
-}
-
 .research-section-heading.is-light h2 {
   color: white;
 }
@@ -2367,17 +2347,8 @@ select {
   font-size: 0.72rem;
 }
 
-.research-findings-grid article > p {
-  margin: 38px 0 0;
-  color: #d4aab5;
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
 .research-findings-grid h3 {
-  margin: 9px 0 18px;
+  margin: 24px 0 18px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.3rem;
   font-weight: 500;
@@ -2439,10 +2410,6 @@ select {
   padding: 90px max(24px, calc((100vw - 1180px) / 2));
   color: white;
   background: var(--wine);
-}
-
-.research-guidance > div > p {
-  color: #e6bdc7;
 }
 
 .research-guidance h2 {
