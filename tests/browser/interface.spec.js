@@ -86,10 +86,35 @@ for (const colorScheme of ['light', 'dark']) {
 
 test('alto contraste conserva los controles de desplazamiento nativos', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' })
-  await page.goto('/guia')
-  expect(await page.locator('html').evaluate(el => getComputedStyle(el).scrollbarColor)).toBe('auto')
+  await page.setContent('<!doctype html><div style="overflow: scroll; border: 1px solid Highlight"></div>')
+  function scrollbarStyles(el) {
+    const { scrollbarColor, scrollbarWidth } = getComputedStyle(el)
+    const bar = getComputedStyle(el, '::-webkit-scrollbar')
+    const thumb = getComputedStyle(el, '::-webkit-scrollbar-thumb')
+    return {
+      scrollbarColor, scrollbarWidth, width: bar.width, height: bar.height,
+      thumb: thumb.backgroundColor, border: thumb.borderWidth, radius: thumb.borderRadius,
+      track: getComputedStyle(el, '::-webkit-scrollbar-track').backgroundColor,
+      corner: getComputedStyle(el, '::-webkit-scrollbar-corner').backgroundColor,
+    }
+  }
+  const control = page.locator('div')
+  const native = await control.evaluate(scrollbarStyles)
+  const highlight = await control.evaluate(el => getComputedStyle(el).borderColor)
+  await page.goto('/mapa')
+  const results = page.locator('.exp-results')
+  await results.locator('article[data-point-id]').first().waitFor()
+  expect(await page.locator('html').evaluate(scrollbarStyles)).toEqual(native)
+  expect(await results.evaluate(scrollbarStyles)).toEqual(native)
   const current = page.locator('.px-navigation [aria-current="page"]')
-  expect(await current.evaluate(el => getComputedStyle(el, '::before').borderTopStyle)).toBe('solid')
+  expect(await current.evaluate(el => {
+    const { borderStyle, borderColor } = getComputedStyle(el, '::before')
+    return { borderStyle, borderColor }
+  })).toEqual({ borderStyle: 'solid', borderColor: highlight })
   await page.mouse.wheel(0, 650)
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  await page.getByRole('button', { name: '¿Te orientamos?' }).click()
+  const conversation = page.locator('.assistant-conversation')
+  await expect(conversation).toBeVisible()
+  expect(await conversation.evaluate(scrollbarStyles)).toEqual(native)
 })
