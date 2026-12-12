@@ -29,6 +29,8 @@ Las pruebas de navegador incluyen pantallas de 320, 390 y 430 px, separación de
 comparador y el asistente, cambio lista/mapa y una altura reducida de 440 px.
 También se comprueban el buscador horizontal a 16 px, las áreas táctiles de 44 px
 en controles secundarios y la apertura del mapa desde una ficha.
+En modo claro y oscuro se verifica que la página quepa sin desplazamiento
+horizontal a 320, 701 y 1280 px y que el foco del teclado sea visible en el enlace activo.
 El chat ajusta su tamaño al área visible y deja desplazables los avisos y mensajes,
 sin esconder el campo de escritura ni el cierre. La emulación no sustituye una
 comprobación final con el teclado de un teléfono real.
@@ -44,6 +46,10 @@ La copia de referencia incorpora el catálogo ITS recuperado; consulta [la proce
   selector y las flechas para cambiar de modo.
   Automático sigue al sistema; la elección se guarda solo en este navegador con
   la clave `puntoax:appearance:v1` y se comparte entre sus pestañas.
+  La navegación destaca la página actual con un borde redondeado. Las barras de
+  desplazamiento de la página y los paneles siguen el tema elegido. Si el sistema
+  fuerza los colores, se usan las barras nativas y el color de resaltado del
+  sistema para el borde de la página activa.
 
 - **Inicio:** búsqueda directa, cifras calculadas desde los datos cargados, accesos por región y preguntas frecuentes.
 - **Directorio `/mapa`:** búsqueda por palabras sin acentos, filtros de región/sector/acceso, vistas de lista y mapa, fichas completas y enlaces compartibles.
