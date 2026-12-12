@@ -1,21 +1,27 @@
-import { useSyncExternalStore } from 'react'
+import { useId, useSyncExternalStore } from 'react'
 import Icon from './Icon.jsx'
 
+const modes = [
+  { value: 'light', label: 'Claro', icon: 'sun' },
+  { value: 'dark', label: 'Oscuro', icon: 'moon' },
+  { value: 'system', label: 'Automático', icon: 'monitor' },
+]
+
 export default function ThemeSwitcher() {
+  const groupName = useId()
   const appearance = window.PuntOaxAppearance
   const { preference, notice } = useSyncExternalStore(appearance.subscribe, appearance.getSnapshot)
-  const names = { system: 'Automático', light: 'Claro', dark: 'Oscuro' }
   return (
     <>
-      <label className="theme-picker" title={`Apariencia: ${names[preference]}`}>
-        <span className="sr-only">Apariencia</span>
-        <Icon name={{ system: 'monitor', light: 'sun', dark: 'moon' }[preference]} size={20} />
-        <select value={preference} onChange={(event) => appearance.setPreference(event.target.value)}>
-          <option value="system">Automático</option>
-          <option value="light">Claro</option>
-          <option value="dark">Oscuro</option>
-        </select>
-      </label>
+      <div className="theme-picker" role="radiogroup" aria-label="Apariencia">
+        {modes.map(({ value, label, icon }) => (
+          <label className="theme-option" key={value} title={label}>
+            <input type="radio" name={groupName} value={value} aria-label={label}
+              checked={preference === value} onChange={() => appearance.setPreference(value)} />
+            <span><Icon name={icon} size={18} /></span>
+          </label>
+        ))}
+      </div>
       {notice && (
         <span className="theme-notice" role="status">
           {notice}

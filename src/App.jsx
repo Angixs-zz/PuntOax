@@ -193,7 +193,6 @@ export default function App() {
       <main id="contenido" className="exp-main">
         <div className="exp-intro">
           <div>
-            <p className="exp-eyebrow">DIRECTORIO · OAXACA</p>
             <h1>
               Tu siguiente paso,
               <br className="exp-mobile-break" /> más cerca.

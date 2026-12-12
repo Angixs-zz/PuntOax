@@ -33,6 +33,7 @@
 .map-pin.is-mobile { border-style: dashed; }
 .exp-mobile-dot { background: #2e5947; border: 2px dashed white; }
 .map-popup a { color: #fff; background: #23473c; }
+.exp-dialog-heading { justify-content: flex-end; margin-bottom: 8px; }
 
 /* Keep the two floating actions in separate touch zones on phones/tablets. */
 @media (max-width: 899px) {

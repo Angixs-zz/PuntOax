@@ -20,7 +20,6 @@ export default function ResearchPage() {
 
       <main id="contenido">
         <section className="research-hero">
-          <p className="research-kicker">Análisis geoespacial · Oaxaca</p>
           <h1>Acceso territorial a la detección de ITS</h1>
           <p className="research-lead">
             Una lectura de cómo la ubicación, el tiempo, los requisitos y el costo influyen en el acceso a pruebas
@@ -38,7 +37,6 @@ export default function ResearchPage() {
 
         <section className="research-overview" aria-labelledby="panorama-title">
           <div className="research-section-heading">
-            <p>Fotografía del directorio</p>
             <div>
               <h2 id="panorama-title">Una mirada a la distribución del directorio.</h2>
               <p>La distribución corresponde a los datos cargados en esta sesión; si la base no está disponible, utiliza la copia de referencia. No representa demanda, capacidad clínica ni tiempos reales de traslado.</p>
@@ -64,7 +62,6 @@ export default function ResearchPage() {
 
         <section className="research-findings" aria-labelledby="hallazgos-title">
           <div className="research-section-heading is-light">
-            <p>Lectura estructural</p>
             <div>
               <h2 id="hallazgos-title">Seis dimensiones que un marcador no alcanza a mostrar.</h2>
               <p>La accesibilidad efectiva combina territorio, recursos, tiempo, confianza institucional y opciones diagnósticas.</p>
@@ -74,7 +71,6 @@ export default function ResearchPage() {
             {researchFindings.map((finding) => (
               <article key={finding.number}>
                 <span>{finding.number}</span>
-                <p>{finding.label}</p>
                 <h3>{finding.title}</h3>
                 <div>{finding.text}</div>
               </article>
@@ -84,7 +80,6 @@ export default function ResearchPage() {
 
         <section className="research-sectors" aria-labelledby="sectores-title">
           <div className="research-section-heading">
-            <p>Ecosistema de atención</p>
             <div>
               <h2 id="sectores-title">Tres sectores, distintos papeles y barreras.</h2>
               <p>La clasificación ayuda a comparar condiciones de acceso; no califica la calidad clínica de un establecimiento.</p>
@@ -103,7 +98,6 @@ export default function ResearchPage() {
 
         <section className="research-guidance" aria-labelledby="guia-title">
           <div>
-            <p>Antes de acudir</p>
             <h2 id="guia-title">Convierte la información en una decisión práctica.</h2>
           </div>
           <ol>
@@ -115,7 +109,6 @@ export default function ResearchPage() {
 
         <section className="research-method" id="fuentes" aria-labelledby="fuentes-title">
           <div className="research-section-heading">
-            <p>Metodología y evidencia</p>
             <div>
               <h2 id="fuentes-title">Fuentes consultadas</h2>
               <p>Se priorizan páginas institucionales y proveedores directos. Precios, horarios y requisitos son variables y deben confirmarse.</p>

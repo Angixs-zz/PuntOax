@@ -10,7 +10,7 @@ import {
   ubicacionLabel,
 } from '../lib/directory.js'
 
-export function Dialog({ open, onClose, title, children, wide = false }) {
+export function Dialog({ open, onClose, children, wide = false }) {
   const ref = useRef(null)
   useEffect(() => {
     const dialog = ref.current
@@ -38,7 +38,6 @@ export function Dialog({ open, onClose, title, children, wide = false }) {
       }}
     >
       <div className="exp-dialog-heading">
-        <span className="exp-eyebrow">{title}</span>
         <button className="exp-icon-button" onClick={onClose} aria-label="Cerrar ventana">
           <Icon name="close" />
         </button>
@@ -50,7 +49,7 @@ export function Dialog({ open, onClose, title, children, wide = false }) {
 
 export function PointDetail({ point, onClose, onShare, favorite, onFavorite, source }) {
   return (
-    <Dialog open={Boolean(point)} onClose={onClose} title="Ficha del centro">
+    <Dialog open={Boolean(point)} onClose={onClose}>
       {point && (
         <>
           <h2 id="point-title">{point.nombre}</h2>
@@ -213,7 +212,7 @@ export function CompareDialog({ open, points, onClose, onRemove, onDownload }) {
     ['Ubicación', (p) => ubicacionLabel(p)],
   ]
   return (
-    <Dialog open={open} onClose={onClose} title="Decide con información" wide>
+    <Dialog open={open} onClose={onClose} wide>
       <h2 id="comparison-title">Tus centros, lado a lado.</h2>
       <p className="exp-dialog-subtitle">
         Compara los datos registrados. Confirma con cada centro antes de ir.

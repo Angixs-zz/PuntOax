@@ -51,7 +51,7 @@ function MapArtwork() {
         <text x="59" y="263" fontFamily="system-ui, sans-serif" fontSize="10" letterSpacing="3" fill="#839071">O A X A C A</text>
       </g>
     </svg>
-    <div className="px-art-note"><span className="px-art-note-icon"><Icon name="heart" size={21} /></span><div><small>El siguiente paso es tuyo</small><strong>Encuentra un lugar para ti.</strong></div><span className="px-art-arrow"><Icon name="arrow" size={19} /></span></div>
+    <div className="px-art-note"><span className="px-art-note-icon"><Icon name="heart" size={21} /></span><div><strong>Encuentra un lugar para ti.</strong></div><span className="px-art-arrow"><Icon name="arrow" size={19} /></span></div>
     <div className="px-art-bottom"><span><Icon name="shield" size={15} /> Tu ubicación, tú decides.</span><span>Mapa ilustrativo</span></div>
     <div className="px-art-sticker"><Icon name="sparkles" size={22} /><span>Más cerca.<br /><strong>Más claro.</strong></span></div>
   </div>
@@ -71,7 +71,6 @@ export default function WelcomePage() {
     <main id="contenido">
       <section className="px-hero px-container" aria-labelledby="px-hero-title">
         <div className="px-hero-copy">
-          <p className="px-eyebrow"><span className="px-status-dot" /> INFORMACIÓN QUE TE ACERCA</p>
           <h1 id="px-hero-title">Tu bienestar<br />empieza con<br /><em>un punto.</em><span className="px-title-star" aria-hidden="true">✳</span></h1>
           <p className="px-hero-description">Encuentra puntos de detección de ITS en Oaxaca. Explora tus opciones, conoce los detalles y da tu siguiente paso con más información.</p>
           <form action={`${baseUrl}mapa`} method="get" className="px-home-search" role="search">
@@ -93,12 +92,12 @@ export default function WelcomePage() {
       {notice && <p className="px-data-note px-container"><Icon name="info" size={15} /> {notice}</p>}
 
       <section className="px-section px-container" id="como-funciona" aria-labelledby="px-steps-title">
-        <div className="px-section-heading"><div><p className="px-eyebrow">UN PASO A LA VEZ</p><h2 id="px-steps-title">Encontrar información<br />puede ser más sencillo.</h2></div><a className="px-text-link" href={`${baseUrl}guia`}>Conoce la guía <Icon name="arrow" size={18} /></a></div>
+        <div className="px-section-heading"><div><h2 id="px-steps-title">Encontrar información<br />puede ser más sencillo.</h2></div><a className="px-text-link" href={`${baseUrl}guia`}>Conoce la guía <Icon name="arrow" size={18} /></a></div>
         <div className="px-step-grid">{steps.map((step, index) => <article className="px-step-card" key={step.title}><div className="px-step-top"><span className="px-icon-tile"><Icon name={step.icon} size={25} /></span><span className="px-step-number">0{index + 1}</span></div><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
       </section>
 
       <section className="px-region-section" aria-labelledby="px-regions-title"><div className="px-container px-section">
-        <div className="px-section-heading"><div><p className="px-eyebrow">OAXACA, PUNTO POR PUNTO</p><h2 id="px-regions-title">Comienza por tu región.</h2></div><p className="px-heading-description">Distintos lugares, una misma idea:<br />hacer la información más accesible.</p></div>
+        <div className="px-section-heading"><div><h2 id="px-regions-title">Comienza por tu región.</h2></div><p className="px-heading-description">Distintos lugares, una misma idea:<br />hacer la información más accesible.</p></div>
         <div className="px-region-grid">{regions.map(([region, count], index) => <a className={`px-region-card px-region-tone-${index % 4}`} href={`${baseUrl}mapa?region=${encodeURIComponent(region)}`} key={region}><div className="px-region-card-top"><span>0{index + 1}</span><Icon name="arrow" size={21} /></div><div><h3>{region}</h3><span>{count} {count === 1 ? 'punto registrado' : 'puntos registrados'}</span></div><svg viewBox="0 0 200 90" fill="none" aria-hidden="true"><path d="M-5 74 41 18l30 31L119 7l80 73M-5 89l46-52 30 31 48-44 80 71M-5 104l46-48 30 31 48-42 80 65" stroke="currentColor" strokeWidth="1.5" /></svg></a>)}</div>
         {!loading && !regions.length && <p>No hay regiones disponibles en este momento. <a href={`${baseUrl}mapa`}>Reintentar en el directorio</a>.</p>}
         <p className="px-region-caption">Zonas según los registros disponibles. El directorio no representa la totalidad de servicios del estado.</p>
@@ -106,12 +105,12 @@ export default function WelcomePage() {
 
       <section className="px-section px-container px-assistant-feature" aria-labelledby="px-assistant-title">
         <div className="px-assistant-illustration" aria-hidden="true"><div className="px-assistant-orbit"><span><Icon name="sparkles" size={38} /></span></div><div className="px-demo-message">Busco un punto en mi municipio<span>Te ayudo a explorar el directorio <Icon name="arrow" size={15} /></span></div><span className="px-assistant-tag"><span className="px-status-dot" /> ASISTENTE PUNTOAX</span></div>
-        <div><p className="px-eyebrow">UNA MANO PARA ENCONTRAR TU CAMINO</p><h2 id="px-assistant-title">Empieza con<br />una conversación.</h2><p>¿No sabes por dónde buscar? Nuestro asistente te ayuda a encontrar opciones en el directorio y entender cómo usar PuntOax.</p><button className="px-button px-button-dark" type="button" onClick={() => window.dispatchEvent(new Event('puntoax:open-assistant'))}><Icon name="sparkles" size={18} /> Conversar con el asistente <Icon name="arrow" size={18} /></button><span className="px-fine-print">Orientación sobre el directorio. No ofrece diagnóstico médico.</span></div>
+        <div><h2 id="px-assistant-title">Empieza con<br />una conversación.</h2><p>¿No sabes por dónde buscar? Nuestro asistente te ayuda a encontrar opciones en el directorio y entender cómo usar PuntOax.</p><button className="px-button px-button-dark" type="button" onClick={() => window.dispatchEvent(new Event('puntoax:open-assistant'))}><Icon name="sparkles" size={18} /> Conversar con el asistente <Icon name="arrow" size={18} /></button><span className="px-fine-print">Orientación sobre el directorio. No ofrece diagnóstico médico.</span></div>
       </section>
 
-      <section className="px-section px-container px-faq-section" aria-labelledby="px-faq-title"><div><p className="px-eyebrow">TODO UN POCO MÁS CLARO</p><h2 id="px-faq-title">Antes de<br />empezar.</h2><p>Respuestas para explorar<br />con más confianza.</p><a className="px-text-link" href={`${baseUrl}guia`}>Ver la guía completa <Icon name="arrow" size={17} /></a></div><div className="px-faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
+      <section className="px-section px-container px-faq-section" aria-labelledby="px-faq-title"><div><h2 id="px-faq-title">Antes de<br />empezar.</h2><p>Respuestas para explorar<br />con más confianza.</p><a className="px-text-link" href={`${baseUrl}guia`}>Ver la guía completa <Icon name="arrow" size={17} /></a></div><div className="px-faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
 
-      <section className="px-container px-final-wrap"><div className="px-final-cta"><div><p className="px-eyebrow">LA INFORMACIÓN ESTÁ AQUÍ</p><h2>Tu próximo paso,<br /><em>a tu manera.</em></h2></div><a className="px-button px-button-lime" href={`${baseUrl}mapa`}>Encuentra tu punto <Icon name="arrow" size={20} /></a><span className="px-cta-star" aria-hidden="true">✳</span></div></section>
+      <section className="px-container px-final-wrap"><div className="px-final-cta"><div><h2>Tu próximo paso,<br /><em>a tu manera.</em></h2></div><a className="px-button px-button-lime" href={`${baseUrl}mapa`}>Encuentra tu punto <Icon name="arrow" size={20} /></a><span className="px-cta-star" aria-hidden="true">✳</span></div></section>
     </main>
     <Footer />
   </div>

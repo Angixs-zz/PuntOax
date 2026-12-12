@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test'
 
 const key = 'puntoax:appearance:v1'
-const appearance = (page) => page.getByRole('combobox', { name: 'Apariencia' })
+const appearance = (page) => page.getByRole('radiogroup', { name: 'Apariencia' })
+const mode = (page, name) => appearance(page).getByRole('radio', { name, exact: true })
 const theme = (page, value) => expect(page.locator('html')).toHaveAttribute('data-theme', value)
 
 async function contrast(locator) {
@@ -38,34 +39,35 @@ test('cambia de apariencia y conserva la elección al recargar y navegar', async
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/')
   await theme(page, 'light')
-  await appearance(page).selectOption('dark')
+  await mode(page, 'Oscuro').check()
   await theme(page, 'dark')
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#101b17')
   expect(await page.evaluate((key) => localStorage.getItem(key), key)).toBe('dark')
   await page.reload()
-  await expect(appearance(page)).toHaveValue('dark')
+  await expect(mode(page, 'Oscuro')).toBeChecked()
   await theme(page, 'dark')
   await page.goto('/guia')
   await theme(page, 'dark')
-  await appearance(page).selectOption('light')
+  await mode(page, 'Claro').check()
   await theme(page, 'light')
   await page.reload()
-  await expect(appearance(page)).toHaveValue('light')
+  await expect(mode(page, 'Claro')).toBeChecked()
   await theme(page, 'light')
 })
 
 test('automático sigue al sistema y una elección explícita tiene prioridad', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/')
-  await expect(appearance(page)).toHaveValue('system')
+  await expect(mode(page, 'Automático')).toBeChecked()
   await theme(page, 'dark')
   await page.emulateMedia({ colorScheme: 'light' })
   await theme(page, 'light')
-  await appearance(page).selectOption('dark')
+  await mode(page, 'Oscuro').check()
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.emulateMedia({ colorScheme: 'light' })
   await theme(page, 'dark')
-  await appearance(page).selectOption('system')
+  await mode(page, 'Oscuro').press('ArrowRight')
+  await expect(mode(page, 'Automático')).toBeChecked()
   await theme(page, 'light')
 })
 
@@ -83,7 +85,7 @@ test('tolera una preferencia inválida y almacenamiento bloqueado', async ({ pag
   await page.addInitScript((key) => localStorage.setItem(key, 'no-es-un-tema'), key)
   await page.goto('/')
   await theme(page, 'light')
-  await expect(appearance(page)).toHaveValue('system')
+  await expect(mode(page, 'Automático')).toBeChecked()
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {
       get() {
@@ -92,13 +94,13 @@ test('tolera una preferencia inválida y almacenamiento bloqueado', async ({ pag
     })
   })
   await page.reload()
-  await appearance(page).selectOption('dark')
+  await mode(page, 'Oscuro').check()
   await theme(page, 'dark')
   await expect(
     page.getByRole('status').filter({ hasText: 'no permite guardar tu preferencia' }),
   ).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
-  await appearance(page).selectOption('light')
+  await mode(page, 'Claro').check()
   await theme(page, 'light')
 })
 
@@ -139,8 +141,8 @@ test('sincroniza la elección entre pestañas', async ({ page, context }) => {
   )
   await other.emulateMedia({ colorScheme: 'light' })
   await other.goto('/guia')
-  await appearance(page).selectOption('dark')
-  await expect(appearance(other)).toHaveValue('dark')
+  await mode(page, 'Oscuro').check()
+  await expect(mode(other, 'Oscuro')).toBeChecked()
   await theme(other, 'dark')
   await other.evaluate((key) => localStorage.removeItem(key), key)
   await theme(page, 'light')
@@ -151,15 +153,15 @@ for (const width of [320, 390, 701, 768, 844, 899, 1280]) {
     await page.setViewportSize({ width, height: 844 })
     await page.goto('/')
     await expect(appearance(page)).toBeVisible()
-    const box = await appearance(page).boundingBox()
-    expect(box.width).toBeGreaterThanOrEqual(44)
-    expect(box.height).toBeGreaterThanOrEqual(44)
-    expect(box.x).toBeGreaterThanOrEqual(0)
-    expect(box.x + box.width).toBeLessThanOrEqual(width)
-    await appearance(page).focus()
-    await expect(appearance(page)).toBeFocused()
-    for (const selection of ['dark', 'light', 'system']) {
-      await appearance(page).selectOption(selection)
+    for (const selection of ['Oscuro', 'Claro', 'Automático']) {
+      const option = mode(page, selection)
+      const box = await option.boundingBox()
+      expect(box.width).toBeGreaterThanOrEqual(44)
+      expect(box.height).toBeGreaterThanOrEqual(44)
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(width)
+      await option.check()
+      await expect(option).toBeFocused()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     }
   })
@@ -168,7 +170,7 @@ for (const width of [320, 390, 701, 768, 844, 899, 1280]) {
 test('fichas, comparación, chat y mapa conservan sus acciones en oscuro', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/mapa')
-  await appearance(page).selectOption('dark')
+  await mode(page, 'Oscuro').check()
   await page.getByRole('searchbox').fill('Tlaxiaco')
   const card = page.locator('article[data-point-id]').first()
   await card.getByRole('heading').getByRole('button').click()
@@ -189,7 +191,7 @@ test('fichas, comparación, chat y mapa conservan sus acciones en oscuro', async
 
 test('la impresión conserva los colores claros aunque la pantalla esté en oscuro', async ({ page }) => {
   await page.goto('/')
-  await appearance(page).selectOption('dark')
+  await mode(page, 'Oscuro').check()
   await page.emulateMedia({ media: 'print' })
   await expect(appearance(page)).toBeHidden()
   expect(await page.locator('html').evaluate((el) => getComputedStyle(el).colorScheme)).toBe('light')

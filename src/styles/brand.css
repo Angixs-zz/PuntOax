@@ -41,7 +41,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .px-nav-assistant { display: flex; align-items: center; gap: 8px; padding: 11px 15px; border: 1px solid #cbd2bd; border-radius: 7px; background: transparent; color: var(--px-forest); font-size: 11px; font-weight: 650; white-space: nowrap; transition: background .2s; }
 .px-nav-assistant:hover { background: #edf1e4; }
 .px-menu-toggle { display: none; border: 1px solid var(--px-line); background: transparent; border-radius: 7px; width: 42px; height: 42px; align-items: center; justify-content: center; color: var(--px-forest); }
-.px-eyebrow { display: flex; align-items: center; gap: 9px; font-size: 9px; font-weight: 700; letter-spacing: 1.8px; line-height: 1.5 !important; margin: 0 0 22px; }
 .px-status-dot { display: inline-block; width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #78964d; box-shadow: 0 0 0 4px #e8eddc; }
 .px-hero { display: grid; grid-template-columns: 1.07fr 1fr; align-items: center; gap: 56px; padding-block: 61px 66px; }
 .px-hero-copy { padding-block: 5px; }
@@ -69,7 +68,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .px-art-map { display: block; width: 100%; height: auto; border-radius: 8px; }
 .px-art-note { position: absolute; bottom: 84px; left: 34px; right: 34px; display: flex; align-items: center; gap: 11px; border: 1px solid #efefe5; background: #fffef8; box-shadow: 0 8px 20px #233c3310; padding: 15px; border-radius: 10px; transform: rotate(-3deg); }
 .px-art-note-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: #eff2e7; color: #577247; }
-.px-art-note small { display: block; color: #7a8271; font-size: 9px; margin-bottom: 4px; }
 .px-art-note strong { display: block; font-size: 12px; font-weight: 650; }
 .px-art-arrow { margin-left: auto; }
 .px-art-bottom { padding: 15px 4px 1px; font-weight: 400; gap: 10px; }
@@ -89,7 +87,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .px-data-note > svg { flex-shrink: 0; }
 .px-section { padding-block: 76px; }
 .px-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 35px; margin-bottom: 33px; }
-.px-section-heading .px-eyebrow { margin-bottom: 14px; }
 .px-page h2 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(31px, 3.5vw, 44px); line-height: 1.12; letter-spacing: -1.6px; font-weight: 400; margin-bottom: 0; }
 .px-text-link { display: inline-flex; gap: 10px; align-items: center; color: var(--px-forest); font-size: 11px; font-weight: 650; text-decoration: none; white-space: nowrap; padding-block: 5px; }
 .px-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -116,7 +113,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .px-region-caption { color: #78816f; font-size: 9px; margin: 18px 0 0; }
 .px-assistant-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
 .px-assistant-feature h2 { margin-bottom: 20px; }
-.px-assistant-feature > div > p:not(.px-eyebrow) { max-width: 395px; font-size: 12px; color: var(--px-muted); margin-bottom: 24px; }
+.px-assistant-feature > div > p { max-width: 395px; font-size: 12px; color: var(--px-muted); margin-bottom: 24px; }
 .px-assistant-illustration { position: relative; background: #ecefe3; border: 1px solid #e3e6da; border-radius: 15px; min-height: 320px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .px-assistant-orbit { width: 210px; height: 210px; border: 1px dashed #c1cbb2; border-radius: 50%; display: grid; place-items: center; margin-top: -37px; }
 .px-assistant-orbit::before { content: ''; position: absolute; width: 300px; height: 300px; border: 1px solid #dce1d2; border-radius: 50%; }
@@ -134,7 +131,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .px-fine-print { display: block; font-size: 9px; color: #7b8272; margin-top: 12px; line-height: 1.6; }
 .px-faq-section { border-top: 1px solid var(--px-line); display: grid; grid-template-columns: .75fr 1.25fr; gap: 90px; }
 .px-faq-section h2 { margin-bottom: 19px; }
-.px-faq-section > div > p:not(.px-eyebrow) { font-size: 12px; color: var(--px-muted); margin-bottom: 22px; }
+.px-faq-section > div > p { font-size: 12px; color: var(--px-muted); margin-bottom: 22px; }
 .px-faq-list { border-top: 1px solid var(--px-line); }
 .px-faq-list details { border-bottom: 1px solid var(--px-line); }
 .px-faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 75px; padding: 20px 0; font-size: 12px; font-weight: 600; line-height: 1.6; list-style: none; cursor: pointer; }
@@ -145,7 +142,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .px-final-wrap { padding-bottom: 78px; }
 .px-final-cta { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 44px 55px; border-radius: 13px; background: var(--px-forest); color: #faf8f3; }
 .px-final-cta > div { position: relative; z-index: 1; }
-.px-final-cta .px-eyebrow { color: #ccd8b7; font-size: 8px; margin-bottom: 20px; }
 .px-final-cta h2 { font-size: 43px; }
 .px-final-cta h2 em { font-weight: 400; color: var(--px-lime); }
 .px-final-cta > a { position: relative; z-index: 1; }
@@ -162,7 +158,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .px-guide-hero { padding-block: 76px 50px; border-bottom: 1px solid var(--px-line); }
 .px-guide-hero h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(40px, 4.8vw, 66px); font-weight: 400; line-height: 1.13; letter-spacing: -2px; margin-bottom: 24px; }
 .px-guide-hero h1 em { font-weight: 400; color: #607845; }
-.px-guide-hero > p:not(.px-eyebrow) { max-width: 520px; font-size: 13px; color: var(--px-muted); }
+.px-guide-hero > p { max-width: 520px; font-size: 13px; color: var(--px-muted); }
 .px-guide-anchors { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .px-guide-anchors a { display: flex; align-items: center; gap: 14px; border: 1px solid var(--px-line); border-radius: 6px; color: var(--px-forest); padding: 10px 14px; font-size: 10px; text-decoration: none; }
 .px-guide-anchors a:hover { background: #edf1e3; }
@@ -175,7 +171,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .px-guide-check-wrap { scroll-margin-top: 30px; }
 .px-guide-check { display: grid; grid-template-columns: 1fr 1.1fr; gap: 55px; padding: 40px; background: #eaf0df; border: 1px solid #dce5ca; border-radius: 12px; }
 .px-guide-check h2 { font-size: 35px; margin-bottom: 19px; }
-.px-guide-check > div > p:not(.px-eyebrow) { color: #6c795e; font-size: 11px; margin-bottom: 19px; }
+.px-guide-check > div > p { color: #6c795e; font-size: 11px; margin-bottom: 19px; }
 .px-check-progress { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid #c7d6b4; border-radius: 5px; font-size: 10px; }
 .px-checklist { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
 .px-checklist label { display: flex; align-items: center; gap: 12px; padding: 15px; border-radius: 8px; border: 1px solid #d7e0cb; background: #f8faef; font-size: 11px; line-height: 1.7; cursor: pointer; }
@@ -183,7 +179,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .px-checklist .is-checked { border-color: #92a875; background: #f7ffe3; }
 .px-guide-data { display: grid; grid-template-columns: .8fr 1.2fr; gap: 85px; }
 .px-guide-data h2 { margin-bottom: 21px; }
-.px-guide-data > div > p:not(.px-eyebrow) { max-width: 310px; color: var(--px-muted); font-size: 12px; }
+.px-guide-data > div > p { max-width: 310px; color: var(--px-muted); font-size: 12px; }
 .px-guide-privacy-section { background: #efeee5; }
 .px-privacy-symbol { display: grid; place-items: center; width: 66px; height: 66px; border: 1px solid #cdd6bd; border-radius: 20px; color: #526b3d; }
 .px-privacy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px; }
@@ -237,7 +233,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-art-note { left: 23px; right: 23px; bottom: 65px; padding: 11px; gap: 8px; }
   .px-art-note strong { font-size: 10px; }
   .px-art-note-icon { width: 32px; height: 32px; }
-  .px-art-note small { font-size: 8px; }
   .px-art-arrow { display: none; }
   .px-art-sticker { font-size: 9px; padding: 9px 12px; right: -15px; }
   .px-art-top { font-size: 6px; }
@@ -271,7 +266,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-hero h1 { font-size: clamp(59px, 10vw, 77px); line-height: 1.015; letter-spacing: -3.5px; margin-bottom: 24px; }
   .px-title-star { right: -52px; bottom: 5px; font-size: 46px; }
   .px-hero-description { max-width: 430px; font-size: 12px; margin-bottom: 25px; }
-  .px-hero .px-eyebrow { font-size: 8px; }
   .px-home-search { max-width: 100%; }
   .px-home-search button span { display: initial; }
   .px-hero-links { justify-content: space-between; }
@@ -280,7 +274,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-art-sticker { top: 50px; right: -17px; font-size: 10px; }
   .px-art-note { padding: 15px; left: 28px; right: 28px; bottom: 65px; }
   .px-art-note strong { font-size: 12px; }
-  .px-art-note small { font-size: 9px; }
   .px-art-note-icon { width: 37px; height: 37px; }
   .px-art-arrow { display: block; }
   .px-art-top { font-size: 7px; }
@@ -308,10 +301,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-region-card > div:last-of-type > span { font-size: 8px; }
   .px-assistant-feature { grid-template-columns: 1fr; gap: 32px; }
   .px-assistant-illustration { min-height: 295px; }
-  .px-assistant-feature > div > p:not(.px-eyebrow) { max-width: initial; }
+  .px-assistant-feature > div > p { max-width: initial; }
   .px-faq-section { grid-template-columns: 1fr; gap: 28px; }
   .px-faq-section h2 br { display: none; }
-  .px-faq-section > div > p:not(.px-eyebrow) { margin-bottom: 12px; }
+  .px-faq-section > div > p { margin-bottom: 12px; }
   .px-faq-section > div > p > br { display: none; }
   .px-faq-list summary { min-height: 76px; font-size: 12px; }
   .px-faq-list details > p { font-size: 12px; }
@@ -330,7 +323,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-footer-bottom > span + span { margin-top: 7px; }
   .px-guide-hero { padding-block: 42px 35px; }
   .px-guide-hero h1 { font-size: 43px; letter-spacing: -1.7px; }
-  .px-guide-hero > p:not(.px-eyebrow) { font-size: 12px; }
+  .px-guide-hero > p { font-size: 12px; }
   .px-guide-anchors { gap: 8px; }
   .px-guide-anchors a { font-size: 9px; padding: 9px 12px; }
   .px-guide-badge { margin-top: 19px; }
@@ -342,7 +335,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-guide-check { grid-template-columns: 1fr; padding: 25px; gap: 25px; }
   .px-guide-check h2 { font-size: 32px; }
   .px-guide-data { grid-template-columns: 1fr; gap: 30px; }
-  .px-guide-data > div > p:not(.px-eyebrow) { max-width: initial; }
+  .px-guide-data > div > p { max-width: initial; }
   .px-guide-privacy-section .px-section-heading { display: flex; align-items: center; gap: 18px; }
   .px-privacy-symbol { width: 48px; height: 48px; flex-shrink: 0; border-radius: 13px; }
   .px-privacy-symbol svg { width: 26px; height: 26px; }
@@ -381,11 +374,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .px-hero-links { flex-wrap: wrap; gap: 8px 16px; }
   .px-hero-links a, .px-text-link, .px-guide-anchors a { min-height: 44px; }
   .px-hero-description, .px-step-card p, .px-faq-list summary, .px-faq-list details > p,
-  .px-guide-hero > p:not(.px-eyebrow), .px-guide-card > p, .px-checklist label,
-  .px-guide-data > div > p:not(.px-eyebrow), .px-privacy-grid p, .px-guide-help p,
-  .px-assistant-feature > div > p:not(.px-eyebrow) { font-size: 14px; }
+  .px-guide-hero > p, .px-guide-card > p, .px-checklist label,
+  .px-guide-data > div > p, .px-privacy-grid p, .px-guide-help p,
+  .px-assistant-feature > div > p { font-size: 14px; }
   .px-proof dd, .px-data-note, .px-region-caption, .px-region-card > div:last-of-type > span,
-  .px-fine-print, .px-guide-badge, .px-check-progress, .px-guide-check > div > p:not(.px-eyebrow),
+  .px-fine-print, .px-guide-badge, .px-check-progress, .px-guide-check > div > p,
   .px-privacy-footnote, .px-footer-brand > p, .px-footer-main h2,
   .px-footer-main > div:not(:first-child) > a, .px-footer-bottom { font-size: 12px; }
   .px-hero-links a, .px-hero-links > span, .px-text-link, .px-guide-card > a,
