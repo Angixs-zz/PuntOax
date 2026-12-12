@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon.jsx'
+import ThemeSwitcher from './ThemeSwitcher.jsx'
 
 const baseUrl = import.meta.env.BASE_URL
 const links = [
@@ -35,7 +36,10 @@ export default function Header({ active }) {
   return <header className="px-header">
     <div className="px-header-inner">
       <Brand />
-      <button id="px-menu-toggle" className="px-menu-toggle" type="button" aria-label={menuOpen ? 'Cerrar navegación' : 'Abrir navegación'} aria-expanded={menuOpen} aria-controls="px-primary-nav" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
+      <div className="px-header-actions">
+        <ThemeSwitcher />
+        <button id="px-menu-toggle" className="px-menu-toggle" type="button" aria-label={menuOpen ? 'Cerrar navegación' : 'Abrir navegación'} aria-expanded={menuOpen} aria-controls="px-primary-nav" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
+      </div>
       <nav id="px-primary-nav" className={`px-navigation${menuOpen ? ' is-open' : ''}`} aria-label="Navegación principal">
         {links.map((link) => <a key={link.key} href={`${baseUrl}${link.href}`} aria-current={current === link.key ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{link.label}</a>)}
         {current !== 'admin' && <button className="px-nav-assistant" type="button" onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event('puntoax:open-assistant')) }}><Icon name="sparkles" size={17} /> Asistente PuntOax</button>}

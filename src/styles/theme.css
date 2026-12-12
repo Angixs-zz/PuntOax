@@ -1,0 +1,232 @@
+/* Shared appearance control; it stays outside the collapsed mobile menu. */
+:root {
+  --theme-bg: #faf8f3;
+  --theme-surface: #fffefa;
+  --theme-raised: #edf1e6;
+  --theme-text: #193d35;
+  --theme-muted: #526457;
+  --theme-border: #cbd2bd;
+  --theme-accent: #d9ed92;
+  --theme-on-accent: #193325;
+}
+.px-header-actions { display: flex; align-items: center; gap: 8px; order: 2; }
+.theme-picker { position: relative; display: inline-flex; flex-shrink: 0; color: var(--theme-text); }
+.theme-picker > svg { position: absolute; left: 12px; top: 12px; pointer-events: none; }
+.theme-picker select {
+  appearance: none;
+  min-width: 44px;
+  height: 44px;
+  padding: 8px 12px 8px 40px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.theme-picker select:hover { background: var(--theme-raised); }
+.theme-picker select:focus-visible { outline: 3px solid #8aa150; outline-offset: 3px; }
+.theme-picker option { color: var(--theme-text); background: var(--theme-surface); }
+.theme-notice {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  left: 16px;
+  z-index: 1700;
+  max-width: 320px;
+  margin-left: auto;
+  padding: 12px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-size: 12px;
+}
+.admin-appearance { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.admin-appearance .admin-back-link { margin: 0; }
+
+@media (max-width: 899px) {
+  .theme-picker { width: 44px; height: 44px; }
+  .theme-picker select { width: 44px; padding: 0; font-size: 16px; color: transparent; }
+  .theme-picker option { color: var(--theme-text); }
+}
+
+/* No inversion of the whole page: text, surfaces, notices and actions keep
+   separate colours. The existing light design remains the default. */
+@media screen {
+  :root[data-theme="dark"] {
+    --theme-bg: #101b17;
+    --theme-surface: #19271f;
+    --theme-raised: #24382d;
+    --theme-text: #edf4ec;
+    --theme-muted: #b2c1b1;
+    --theme-border: #425a49;
+    --theme-accent: #d9ed92;
+    --theme-on-accent: #193325;
+    --px-paper: var(--theme-bg);
+    --px-forest: var(--theme-text);
+    --px-forest-deep: #c9e1cb;
+    --px-muted: var(--theme-muted);
+    --px-line: var(--theme-border);
+    --wine: #c9e1cb;
+    --wine-dark: #d9ed92;
+    --wine-light: var(--theme-raised);
+    --ink: var(--theme-text);
+    --muted: var(--theme-muted);
+    --line: var(--theme-border);
+    color: var(--theme-text);
+    background: var(--theme-bg);
+  }
+  [data-theme="dark"] body,
+  [data-theme="dark"] :is(.px-page, .exp-page, .research-page, .admin-page, .admin-login-page, .admin-status-page) {
+    color: var(--theme-text);
+    background: var(--theme-bg);
+  }
+  [data-theme="dark"] :is(.px-header, .px-navigation, .px-step-card, .px-guide-card,
+    .px-home-search, .px-art-note, .px-demo-message, .px-faq-list summary > span,
+    .exp-card, .exp-filters-panel, .exp-view-switch, .exp-compare-bar, .exp-empty,
+    .exp-dialog, .exp-skeleton, .assistant-dialog, .assistant-compose,
+    .assistant-message, .assistant-compose form, .research-overview, .research-method,
+    .research-sector-grid article, .research-metrics div, .research-source-list a,
+    .admin-login-card, .admin-list-panel, .admin-form,
+    .admin-point-list article, .admin-field input, .admin-field textarea, .admin-field select,
+    .coordinate-picker, .leaflet-popup-content-wrapper, .leaflet-popup-tip,
+    .leaflet-control-zoom a, .exp-map-control button) {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+  }
+  [data-theme="dark"] :is(.px-region-section, .px-assistant-illustration, .px-guide-check,
+    .px-checklist label, .px-guide-privacy-section, .px-hero-art, .px-art-note-icon,
+    .px-assistant-orbit, .exp-filter-grid select, .exp-button.is-secondary, .exp-icon-button,
+    .exp-count, .exp-badge, .exp-contact a, .exp-compare-table thead, .exp-feedback:not(:empty),
+    .assistant-mode, .assistant-suggestions button, .assistant-sources li,
+    .assistant-ai-toggle, .research-scope-note, .research-guidance, .research-disclaimer,
+    .admin-section-heading > strong, .admin-coordinate-tools button, .admin-import-state,
+    .coordinate-picker-heading) {
+    background: var(--theme-raised);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+  }
+  [data-theme="dark"] :is(.px-navigation > a, .px-hero-description, .px-hero-links > span,
+    .px-proof-label, .px-proof dd, .px-proof > p, .px-data-note, .px-eyebrow,
+    .px-heading-description, .px-step-card p, .px-region-caption, .px-fine-print,
+    .px-faq-section > div > p:not(.px-eyebrow), .px-faq-list details > p,
+    .px-assistant-feature > div > p:not(.px-eyebrow), .px-guide-hero > p:not(.px-eyebrow),
+    .px-guide-badge, .px-guide-card > p, .px-guide-check > div > p:not(.px-eyebrow),
+    .px-guide-data > div > p:not(.px-eyebrow), .px-privacy-grid p,
+    .px-privacy-footnote, .px-guide-help p, .exp-eyebrow, .exp-intro > div > p:last-child,
+    .exp-privacy-line, .exp-region, .exp-institution, .exp-card-detail, .exp-distance span,
+    .exp-filters-panel p, .exp-results-toolbar h2 span, .exp-bottom-note, .exp-dialog-subtitle,
+    .exp-facts dt, .exp-small, .exp-compare-check, .exp-view-switch button,
+    .assistant-mode p, .assistant-mode p.assistant-privacy, .assistant-welcome > p,
+    .assistant-message-author, .assistant-sources small, .assistant-data-note, .assistant-typing,
+    .assistant-compose-meta, .assistant-session-note, .research-lead,
+    .research-section-heading > div > p, .research-metrics dd, .research-sector-grid p,
+    .research-scope-note p, .research-disclaimer p, .research-method p,
+    .admin-login-card > p, .admin-muted, .admin-field small, .admin-point-list article p,
+    .admin-section-heading span, .admin-point-list article span, .coordinate-picker-heading span) {
+    color: var(--theme-muted);
+  }
+  [data-theme="dark"] :is(.px-hero h1 em, .px-guide-hero h1 em, .px-navigation > a[aria-current="page"],
+    .px-navigation > a:hover, .px-text-link, .px-nav-assistant, .px-guide-card > a,
+    .px-guide-anchors a, .px-check-progress, .px-privacy-symbol, .px-demo-message > span,
+    .px-art-note strong, .px-art-top, .px-art-bottom, .px-art-note small,
+    .exp-card h3 button, .exp-text-button, .exp-source, .exp-small a, .exp-privacy-line button, .exp-guide-link,
+    .exp-distance, .exp-bottom-note a, .exp-compare-table button, .assistant-map-link,
+    .assistant-sources a, .assistant-compose-meta button, .research-hero h1,
+    .research-section-heading h2, .research-guidance h2, .research-sector-grid h3,
+    .research-kicker, .research-section-heading > p, .research-metrics dt,
+    .research-scope-note strong, .research-source-list a > span, .research-hero-actions a,
+    .research-bar-row strong, .research-disclaimer strong, .admin-login-card h1,
+    .admin-section-heading h2, .admin-back-link, .admin-row-actions button, .admin-text-button,
+    .coordinate-picker-heading strong) { color: #c9e1cb; }
+  [data-theme="dark"] :is(.px-nav-assistant, .px-guide-anchors a, .px-check-progress, .px-privacy-symbol,
+    .px-step-card, .px-proof, .px-proof dl, .px-proof dl > div + div, .px-faq-list,
+    .px-faq-list details, .px-faq-section, .px-guide-hero, .px-privacy-grid > article + article,
+    .px-privacy-footnote, .px-assistant-illustration, .px-assistant-orbit::before,
+    .px-assistant-orbit::after, .exp-card-bottom, .exp-compare-table th, .exp-compare-table td,
+    .assistant-mode, .assistant-compose, .research-source-list a, .research-source-list a + a,
+    .research-sector-grid article, .research-metrics div, .admin-point-list article,
+    .admin-field input, .admin-field select, .admin-field textarea) { border-color: var(--theme-border); }
+
+  [data-theme="dark"] :is(.px-brand-mark, .px-home-search button, .px-button-dark, .px-button-lime, .skip-link,
+    .px-assistant-orbit > span, .exp-button:not(.is-secondary), .assistant-launcher,
+    .assistant-send, .admin-primary-button, .research-hero-actions a:first-child) {
+    color: var(--theme-on-accent);
+    background: var(--theme-accent);
+    border-color: var(--theme-accent);
+  }
+  [data-theme="dark"] :is(.px-home-search button:hover, .px-button-dark:hover,
+    .exp-button:not(.is-secondary):hover, .assistant-launcher:hover,
+    .admin-primary-button:hover:not(:disabled)) { background: #e5f3b6; color: var(--theme-on-accent); }
+  [data-theme="dark"] .assistant-launcher-dot { background: #34583f; }
+  [data-theme="dark"] :is(.px-final-cta, .px-footer, .assistant-header, .research-findings, .admin-header) {
+    background: #132b21;
+    color: #edf4ec;
+    border-color: var(--theme-border);
+  }
+  [data-theme="dark"] .px-footer :is(a, p, span, h2) { color: #c1d2c1; }
+  [data-theme="dark"] .px-footer .px-brand-inverse { color: #edf4ec; }
+  [data-theme="dark"] .px-footer .px-brand-mark { color: var(--theme-on-accent); background: var(--theme-accent); }
+  [data-theme="dark"] .px-cta-star { color: #355341; }
+  [data-theme="dark"] .px-art-sticker { color: #193325; }
+  [data-theme="dark"] .px-region-card { background: #293d2b; color: #e1edc9; border-color: #485c3f; }
+  [data-theme="dark"] .px-region-tone-1 { background: #3a3428; color: #ead9b9; border-color: #62553e; }
+  [data-theme="dark"] .px-region-tone-2 { background: #263b36; color: #d1e6dc; border-color: #415f55; }
+  [data-theme="dark"] .px-region-tone-3 { background: #3d3029; color: #eed8c7; border-color: #654a3d; }
+  [data-theme="dark"] :is(.px-navigation > a[aria-current="page"], .px-nav-assistant:hover,
+    .px-guide-anchors a:hover, .exp-button.is-secondary:hover, .exp-button.is-active,
+    .exp-view-switch button[aria-pressed="true"], .exp-icon-button[aria-pressed="true"],
+    .exp-badge.is-green, .px-checklist .is-checked, .assistant-message.is-user,
+    .assistant-notice, .admin-point-list article.is-active) {
+    background: #2b462f; color: #e1efc7; border-color: #6c8852;
+  }
+  [data-theme="dark"] :is(.exp-data-notice, .exp-detail-note, .exp-tile-notice, .exp-badge.is-amber) {
+    background: #392f1e; color: #eed5a2; border-color: #6a5836;
+  }
+  [data-theme="dark"] :is(.exp-data-notice button, .exp-detail-note p, .exp-tile-notice button, .exp-caution) { color: #eed5a2; }
+  [data-theme="dark"] :is(.assistant-error, .admin-alert.is-error, .coordinate-status.is-error) {
+    background: #3b2522; color: #ffd0c5; border-color: #85574f;
+  }
+  [data-theme="dark"] .assistant-error :is(button, p) { color: #ffd0c5; }
+  [data-theme="dark"] .assistant-error button { background: #4b302a; border-color: #85574f; }
+  [data-theme="dark"] :is(.admin-alert.is-success, .coordinate-status.is-success) { background: #29452f; color: #d6edce; }
+  [data-theme="dark"] .admin-row-actions button.is-danger { color: #ffd0c5; }
+  [data-theme="dark"] :is(.px-home-search input, .search-field input, .assistant-compose textarea) { color: var(--theme-text); background: transparent; }
+  [data-theme="dark"] :is(input, textarea)::placeholder { color: #a4b59f; opacity: 1; }
+  [data-theme="dark"] .search-field { background: var(--theme-surface); border-color: var(--theme-border); }
+  [data-theme="dark"] :is(.exp-skeleton i, .research-bar-row i) { background: #2d4235; }
+  [data-theme="dark"] .research-bar-row b { background: #b8d58c; }
+  [data-theme="dark"] :is(.research-bar-row, .research-sector-grid span) { color: var(--theme-muted); }
+  [data-theme="dark"] .research-metrics { background: var(--theme-border); }
+  [data-theme="dark"] .research-findings-grid article { background: #132b21; }
+  [data-theme="dark"] .research-source-list a { color: var(--theme-text); }
+  [data-theme="dark"] .research-source-list small { color: var(--theme-muted); }
+  [data-theme="dark"] :is(.exp-dialog, .assistant-dialog)::backdrop { background: #030c08b8; }
+
+  /* Dim only the raster tiles, never the markers, popups or attribution. */
+  [data-theme="dark"] .leaflet-tile-pane { filter: brightness(.7) saturate(.7); }
+  [data-theme="dark"] :is(.map-container, .coordinate-map) { background: #1b2b23; }
+  [data-theme="dark"] :is(.map-popup h3, .map-popup p, .map-popup b) { color: var(--theme-text); }
+  [data-theme="dark"] :is(.map-popup small, .map-popup .popup-label) { color: var(--theme-muted); }
+  [data-theme="dark"] .map-popup .popup-label { background: var(--theme-raised); }
+  [data-theme="dark"] .map-popup a { background: var(--theme-accent); color: var(--theme-on-accent); }
+  [data-theme="dark"] :is(.exp-workspace .map-legend, .leaflet-control-attribution) { background: #19271ff2; color: var(--theme-text); }
+  [data-theme="dark"] .leaflet-control-attribution a { color: #d9ed92; }
+  [data-theme="dark"] .leaflet-popup-close-button { color: var(--theme-text); }
+  [data-theme="dark"] .px-art-map {
+    --art-background: #22372b;
+    --art-land: #2c4330;
+    --art-contour: #476048;
+    --art-road: #4e6351;
+    --art-ink: #c9e1b4;
+    --art-muted: #a4bd8b;
+  }
+}
+
+@media print {
+  :root { color-scheme: light !important; }
+  .theme-picker, .theme-notice { display: none; }
+}

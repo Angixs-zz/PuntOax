@@ -39,6 +39,10 @@ La copia de referencia incorpora el catálogo ITS recuperado; consulta [la proce
 
 ## Qué incluye
 
+- **Apariencia:** claro, oscuro o automático desde la cabecera, también en móvil.
+  Automático sigue al sistema; la elección se guarda solo en este navegador con
+  la clave `puntoax:appearance:v1` y se comparte entre sus pestañas.
+
 - **Inicio:** búsqueda directa, cifras calculadas desde los datos cargados, accesos por región y preguntas frecuentes.
 - **Directorio `/mapa`:** búsqueda por palabras sin acentos, filtros de región/sector/acceso, vistas de lista y mapa, fichas completas y enlaces compartibles.
 - **Favoritos:** guardados solo en este navegador; acceso en `/mapa?favoritos=1` y borrado desde la guía.

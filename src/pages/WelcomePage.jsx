@@ -26,10 +26,10 @@ function MapArtwork() {
         <clipPath id="px-art-clip"><rect width="560" height="510" rx="24" /></clipPath>
       </defs>
       <g clipPath="url(#px-art-clip)">
-        <rect width="560" height="510" fill="#e9eddf" />
+        <rect width="560" height="510" fill="var(--art-background, #e9eddf)" />
         <rect width="560" height="510" fill="url(#px-grid)" />
-        <path d="M-35 189c115-160 152 2 259-35S345-44 521 27s100 315-13 393-294-67-450 37-103-162-93-268Z" fill="#dce3d0" />
-        <g fill="none" stroke="#cbd5bc" strokeWidth="1.4">
+        <path d="M-35 189c115-160 152 2 259-35S345-44 521 27s100 315-13 393-294-67-450 37-103-162-93-268Z" fill="var(--art-land, #dce3d0)" />
+        <g fill="none" stroke="var(--art-contour, #cbd5bc)" strokeWidth="1.4">
           <path d="M-34 169C81 20 149 122 227 130S327-17 485 24s168 338 31 419-263-52-434 31" />
           <path d="M-13 180C90 47 151 146 237 150S326 8 479 46s143 300 23 377-244-49-409 34" />
           <path d="M8 195C98 72 152 169 244 170S326 32 469 67s121 265 20 337-233-41-391 37" />
@@ -37,16 +37,16 @@ function MapArtwork() {
           <path d="M51 217C117 129 159 216 259 209S335 84 449 112s79 200 10 254-202-24-344 35" />
           <path d="M72 231C126 155 164 238 267 230S340 111 439 135s60 167 6 211-189-15-317 34" />
         </g>
-        <path d="M-20 396 125 328l112 43 58-151 108 21 52-121L594 55" fill="none" stroke="#faf8f3" strokeWidth="21" strokeLinejoin="round" />
-        <path d="m93-28 66 185 119 49 45 203 195 40" fill="none" stroke="#faf8f3" strokeWidth="14" strokeLinejoin="round" />
+        <path d="M-20 396 125 328l112 43 58-151 108 21 52-121L594 55" fill="none" stroke="var(--art-road, #faf8f3)" strokeWidth="21" strokeLinejoin="round" />
+        <path d="m93-28 66 185 119 49 45 203 195 40" fill="none" stroke="var(--art-road, #faf8f3)" strokeWidth="14" strokeLinejoin="round" />
         <path d="M-20 396 125 328l112 43 58-151 108 21 52-121L594 55" fill="none" stroke="#d4d7c9" strokeWidth="1.2" strokeDasharray="3 5" />
-        <path d="m125 328 112 43 58-151 108 21 52-121" fill="none" stroke="#163e37" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="m125 328 112 43 58-151 108 21 52-121" fill="none" stroke="var(--art-ink, #163e37)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
         <path d="m125 328 112 43 58-151 108 21 52-121" fill="none" stroke="#d9ed92" strokeWidth="2" strokeDasharray="1 8" strokeLinecap="round" />
         <circle cx="295" cy="220" r="43" fill="#163e37" opacity=".06" /><circle cx="295" cy="220" r="29" fill="#163e37" opacity=".1" />
         <g fill="#fff" stroke="#163e37" strokeWidth="3"><circle cx="125" cy="328" r="8" /><circle cx="403" cy="241" r="8" /><circle cx="455" cy="120" r="8" /></g>
         <g transform="translate(270 164)"><path d="M25 0A25 25 0 0 0 0 25c0 20 25 42 25 42s25-22 25-42A25 25 0 0 0 25 0Z" fill="#163e37" /><circle cx="25" cy="25" r="9" fill="#d9ed92" /></g>
-        <g transform="translate(79 112)" stroke="#8a9d76" strokeWidth="2" fill="none"><path d="M0 18h31M6 12l9-14 9 14M15-2v26" /></g>
-        <g transform="translate(374 379)" stroke="#8a9d76" strokeWidth="2" fill="none"><path d="M0 18h31M6 12l9-14 9 14M15-2v26" /></g>
+        <g transform="translate(79 112)" stroke="var(--art-muted, #8a9d76)" strokeWidth="2" fill="none"><path d="M0 18h31M6 12l9-14 9 14M15-2v26" /></g>
+        <g transform="translate(374 379)" stroke="var(--art-muted, #8a9d76)" strokeWidth="2" fill="none"><path d="M0 18h31M6 12l9-14 9 14M15-2v26" /></g>
         <g transform="translate(47 416)" fill="#8a9d76"><circle cx="0" cy="0" r="3" /><circle cx="12" cy="8" r="3" /><circle cx="1" cy="15" r="3" /></g>
         <text x="59" y="263" fontFamily="system-ui, sans-serif" fontSize="10" letterSpacing="3" fill="#839071">O A X A C A</text>
       </g>

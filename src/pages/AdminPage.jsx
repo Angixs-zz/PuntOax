@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import PointForm from '../components/admin/PointForm.jsx'
 import { getPoints, getReferencePoints, toDatabasePoint } from '../lib/points.js'
 import AuditHistory from '../components/admin/AuditHistory.jsx'
+import ThemeSwitcher from '../components/ThemeSwitcher.jsx'
 import { supabase } from '../lib/supabase.js'
 
 const mapPageUrl = `${import.meta.env.BASE_URL}mapa`
@@ -32,7 +33,7 @@ function LoginForm() {
   return (
     <main id="contenido" className="admin-login-page">
       <section className="admin-login-card">
-        <a href={mapPageUrl} className="admin-back-link">← Volver al mapa</a>
+        <div className="admin-appearance"><a href={mapPageUrl} className="admin-back-link">← Volver al mapa</a><ThemeSwitcher /></div>
         <p className="eyebrow admin-eyebrow">Acceso restringido</p>
         <h1>Administración de puntos</h1>
         <p>Inicia sesión con tu cuenta administradora.</p>
@@ -50,7 +51,7 @@ function LoginForm() {
 export default function AdminPage() {
   if (!supabase) return (
     <main id="contenido" className="admin-status-page"><section className="admin-login-card">
-      <a href={mapPageUrl} className="admin-back-link">← Volver al mapa</a>
+      <div className="admin-appearance"><a href={mapPageUrl} className="admin-back-link">← Volver al mapa</a><ThemeSwitcher /></div>
       <h1>Administración sin conexión</h1>
       <p>La conexión con la base de datos aún no está configurada. El directorio de referencia sigue disponible.</p>
     </section></main>
@@ -177,7 +178,7 @@ function ConnectedAdminPage() {
 
   if (session === undefined) return (
     <main id="contenido" className="admin-status-page"><section className="admin-login-card">
-      <a href={mapPageUrl}>← Volver al mapa</a>
+      <div className="admin-appearance"><a href={mapPageUrl}>← Volver al mapa</a><ThemeSwitcher /></div>
       <p role="status">{sessionError || 'Comprobando sesión…'}</p>
       {sessionError && <button type="button" onClick={() => window.location.reload()}>Reintentar</button>}
     </section></main>
@@ -186,7 +187,7 @@ function ConnectedAdminPage() {
   if (adminStatus === 'checking') return <main id="contenido" className="admin-status-page"><p role="status">Verificando permisos de administrador…</p></main>
   if (adminStatus === 'denied') return (
     <main id="contenido" className="admin-status-page"><section className="admin-login-card">
-      <a href={mapPageUrl}>← Volver al mapa</a>
+      <div className="admin-appearance"><a href={mapPageUrl}>← Volver al mapa</a><ThemeSwitcher /></div>
       <h1>Acceso no autorizado</h1>
       <p>Esta cuenta no tiene permisos de administración verificados.</p>
       {message.text && <p className="admin-alert is-error" role="alert">{message.text}</p>}
@@ -196,7 +197,7 @@ function ConnectedAdminPage() {
   return (
     <div className="admin-page">
       <header className="admin-header"><div><p>Panel privado</p><h1>Puntos de Detección Oaxaca</h1></div>
-        <nav aria-label="Acciones de administración"><a href={mapPageUrl}>Ver mapa público</a><button type="button" onClick={signOut} disabled={busy}>Cerrar sesión</button></nav>
+        <nav aria-label="Acciones de administración"><ThemeSwitcher /><a href={mapPageUrl}>Ver mapa público</a><button type="button" onClick={signOut} disabled={busy}>Cerrar sesión</button></nav>
       </header>
       {message.text && <p className={`admin-alert ${message.type === 'error' ? 'is-error' : 'is-success'}`} role={message.type === 'error' ? 'alert' : 'status'}>{message.text}</p>}
       <main id="contenido" className="admin-workspace" aria-busy={busy}>
