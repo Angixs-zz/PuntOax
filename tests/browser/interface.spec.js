@@ -34,7 +34,11 @@ for (const colorScheme of ['light', 'dark']) {
         await page.keyboard.press('Tab')
         await expect(current).toBeFocused()
         expect(await current.evaluate(el => getComputedStyle(el, '::before').outlineStyle)).toBe('solid')
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+        const { scrollWidth, clientWidth } = await page.evaluate(() => {
+          const root = document.documentElement
+          return { scrollWidth: root.scrollWidth, clientWidth: root.clientWidth }
+        })
+        expect(scrollWidth).toBeLessThanOrEqual(clientWidth)
         for (const radio of await page.getByRole('radiogroup', { name: 'Apariencia' }).getByRole('radio').all()) {
           const box = await radio.boundingBox()
           expect(box.width).toBeGreaterThanOrEqual(44)
@@ -54,32 +58,29 @@ for (const colorScheme of ['light', 'dark']) {
     await page.goto('/mapa')
     const results = page.locator('.exp-results')
     await results.locator('article[data-point-id]').first().waitFor()
-    const colors = await results.evaluate(el => {
-      const root = getComputedStyle(document.documentElement)
-      const thumb = document.createElement('span')
-      thumb.style.color = 'var(--scroll-thumb)'
-      document.body.append(thumb)
-      const expected = getComputedStyle(thumb).color
-      thumb.remove()
-      return {
-        expected,
-        actual: CSS.supports('selector(::-webkit-scrollbar)')
-          ? getComputedStyle(el, '::-webkit-scrollbar-thumb').backgroundColor
-          : getComputedStyle(el).scrollbarColor.split(')')[0] + ')',
-        width: getComputedStyle(el).scrollbarWidth,
-        track: root.getPropertyValue('--scroll-track').trim(),
-      }
-    })
-    expect(colors.actual).toBe(colors.expected)
-    expect(colors.width).toBe('auto')
-    expect(colors.track).toBe(colorScheme === 'dark' ? '#14221a' : '#edf1e6')
+    const palette = colorScheme === 'dark'
+      ? 'rgb(113, 139, 113) rgb(20, 34, 26)'
+      : 'rgb(113, 131, 104) rgb(237, 241, 230)'
+    async function checkScrollbar(locator) {
+      await page.mouse.move(-1, -1)
+      const style = await locator.evaluate(el => {
+        const { scrollbarColor, scrollbarWidth } = getComputedStyle(el)
+        const colors = scrollbarColor === 'auto' && CSS.supports('selector(::-webkit-scrollbar)')
+          ? ['thumb', 'track'].map(part => getComputedStyle(el, `::-webkit-scrollbar-${part}`).backgroundColor).join(' ')
+          : scrollbarColor
+        return { colors, scrollbarWidth }
+      })
+      expect(style).toEqual({ colors: palette, scrollbarWidth: 'auto' })
+    }
+    await checkScrollbar(page.locator('html'))
+    await checkScrollbar(results)
     await results.hover()
     await page.mouse.wheel(0, 500)
     await expect.poll(() => results.evaluate(el => el.scrollTop)).toBeGreaterThan(0)
     await page.getByRole('button', { name: '¿Te orientamos?' }).click()
     const conversation = page.locator('.assistant-conversation')
     await expect(conversation).toBeVisible()
-    expect(await conversation.evaluate(el => getComputedStyle(el).scrollbarWidth)).toBe('auto')
+    await checkScrollbar(conversation)
   })
 }
 

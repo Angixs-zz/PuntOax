@@ -101,6 +101,8 @@
 }
 @media (max-width: 350px) {
   .px-header .px-brand-mark { display: none; }
+  .px-header .px-brand { flex-shrink: 1; }
+  .px-header .px-brand strong { font-size: 20px; }
 }
 
 /* No inversion of the whole page: text, surfaces, notices and actions keep
