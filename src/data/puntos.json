@@ -190,7 +190,7 @@
     "horario": "Lunes a Viernes 09:00–17:00 Hrs",
     "lat": 16.4541137,
     "lng": -95.0273169,
-    "restricciones": "",
+    "restricciones": "Solo mujeres y adolescentes",
     "region": "Istmo",
     "tipo": "fijo",
     "coordenadaAproximada": true
@@ -474,5 +474,20 @@
     "tipo": "fijo",
     "coordenadaAproximada": true,
     "restricciones": ""
+  },
+  {
+    "id": 37,
+    "region": "Oaxaca y zona metropolitana",
+    "institucion": "ViveLibre",
+    "nombre": "Transverso",
+    "municipio": "Oaxaca de Juárez",
+    "direccion": "Vega 121, Centro, 68000 Oaxaca de Juárez, Oaxaca.",
+    "horario": "",
+    "lat": 17.0534509,
+    "lng": -96.725925421,
+    "tipo": "fijo",
+    "coordenadaAproximada": false,
+    "restricciones": "",
+    "enlaceReferencia": "https://maps.app.goo.gl/CZ571a7hnGb9bNrY6"
   }
 ]

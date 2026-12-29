@@ -14,13 +14,27 @@ La consulta pública puede mostrar el directorio de referencia cuando no hay con
    on conflict (user_id) do nothing;
    ```
 
-4. **Instalación con el panel:** después de `001`, aplica `005_review.sql` y `006_reconcile_catalog.sql` (omite las semillas históricas `002`–`004`). Abre `/admin`, inicia sesión y, en la tabla vacía, pulsa **Importar puntos de referencia**.
-5. **Instalación con SQL:** en un proyecto nuevo, aplica `001` a `006` en orden. `006` reconoce la semilla histórica intacta, incorpora el catálogo actual y marca como retiradas las dos fichas históricas sin borrarlas. El resultado público de ambos procedimientos son las mismas 34 fichas.
+4. **Instalación con el panel:** después de `001`, aplica `005_review.sql`, `006_reconcile_catalog.sql` y `007_transverso_y_restriccion.sql` (omite las semillas históricas `002`–`004`). Abre `/admin`, inicia sesión y, en la tabla vacía, pulsa **Importar puntos de referencia**.
+5. **Instalación con SQL:** en un proyecto nuevo, aplica `001` a `007` en orden. `006` reconoce la semilla histórica intacta, incorpora el catálogo actual y marca como retiradas las dos fichas históricas sin borrarlas. El resultado público de ambos procedimientos son las mismas 35 fichas.
 6. Comprueba el directorio y revisa los datos operativos antes de presentarlos como vigentes. La importación no constituye una nueva verificación de horarios, teléfonos o disponibilidad.
 
 **Base en uso:** respalda y revisa el esquema y las políticas; aplica únicamente migraciones pendientes, una vez y en orden. Si ya tienes el esquema `001`, revisa `005` y `006` en pruebas antes de publicar el nuevo panel. No vuelvas a ejecutar `001` después de `005`. La conciliación compara los campos de las 19 filas históricas, excepto sus marcas temporales. En una base personalizada no se insertan centros ausentes ni se sobrescriben datos centrales: solo se completan metadatos faltantes de filas que coinciden exactamente con la copia de referencia. Revisa las diferencias restantes desde el panel.
 
 **La migración histórica `002` hace actualizaciones por ID.** Ejecutarla sobre una base en uso puede reemplazar cambios editoriales. Para una tabla existente, aplica únicamente los cambios de esquema que hayas revisado; usa la interfaz para las modificaciones cotidianas.
+
+### Actualizar la base publicada en agosto de 2026
+
+**Aplicada el 29 de diciembre de 2026.** Se conserva como registro; el script rechaza la base ya actualizada.
+
+Esa base es anterior a `001`: sus nombres y horarios no coinciden con la semilla histórica y el ID 20 pertenece a Transverso, así que `006` por sí sola no la concilia. Genera la actualización completa con:
+
+```sh
+node scripts/actualizacion-produccion.mjs > /tmp/actualizacion.sql
+```
+
+El script no se conecta a ninguna base. El SQL aplica todo en una sola transacción: se detiene si los 20 registros difieren de la copia revisada y se revierte si el resultado no son 35 fichas públicas, con la 6 y la 18 retiradas. Transverso pasa del ID 20 al 37. Descarga un respaldo antes de ejecutarlo; es de un solo uso.
+
+El workflow `comprobar-base.yml` consulta la base cada dos días y falla si no responde. GitHub puede desactivar las tareas programadas de un repositorio público sin actividad; si ocurre, reactívala en Actions.
 
 ## Permisos y protección de datos
 
