@@ -118,3 +118,14 @@ test('alto contraste conserva los controles de desplazamiento nativos', async ({
   await expect(conversation).toBeVisible()
   expect(await conversation.evaluate(scrollbarStyles)).toEqual(native)
 })
+
+test('la cabecera cabe en los anchos intermedios', async ({ page }) => {
+  await page.goto('/guia')
+  await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeAttached()
+  await page.addStyleTag({ content: ':root { font-family: "DejaVu Sans", sans-serif; }' })
+  for (const width of [351, 360, 371, 375, 401, 441, 701, 761, 820, 901, 1001]) {
+    await page.setViewportSize({ width, height: 844 })
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(overflow, `${width}px`).toBeLessThanOrEqual(0)
+  }
+})

@@ -45,8 +45,8 @@ jobs:
           VITE_ASSISTANT_URL: ${{ vars.VITE_ASSISTANT_URL }}
         run: npm run build -- --base "/${GITHUB_REPOSITORY#*/}/"
 
-      - name: Add single-page fallback
-        run: cp dist/index.html dist/404.html
+      - name: Generate route pages, 404 and sitemap
+        run: node scripts/paginas-estaticas.mjs
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

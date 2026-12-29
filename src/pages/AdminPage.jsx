@@ -203,7 +203,7 @@ function ConnectedAdminPage() {
       <main id="contenido" className="admin-workspace" aria-busy={busy}>
         <section className="admin-list-panel">
           <div className="admin-section-heading"><div><span>Base de datos</span><h2>Puntos registrados</h2></div><strong>{loadedPoints ? points.length : '—'}</strong></div>
-          <button type="button" disabled={busy} onClick={() => { setEditingPoint(null); loadPoints() }}>Recargar listado</button>
+          <button className="admin-text-button admin-reload" type="button" disabled={busy} onClick={() => { setEditingPoint(null); loadPoints() }}>Recargar listado</button>
           {loadingPoints ? <p className="admin-muted" role="status">Cargando registros…</p> : !loadedPoints ? (
             <button className="admin-primary-button" type="button" onClick={loadPoints} disabled={busy}>Reintentar carga</button>
           ) : points.length === 0 ? (
