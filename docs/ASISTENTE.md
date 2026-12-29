@@ -33,6 +33,18 @@ OpenAI clasifica la intención y selecciona IDs mediante un esquema JSON estrict
 - Al cruzar el 80 % o alcanzar el 100 % se emite `assistant_budget_threshold`. Si defines `ASSISTANT_BUDGET_ALERT_URL` (secreta, HTTPS), se envía allí un POST JSON con `event`, `reserved` y `dailyLimit`; un error de entrega queda registrado sin revelar la URL. Configura también los avisos de facturación y límites disponibles en tu proyecto de OpenAI. CORS no autentica clientes; la cuota global también se aplica a llamadas fuera del navegador.
 - No se registran mensajes, claves ni respuestas del proveedor en logs de la aplicación. `Cache-Control: no-store` evita almacenar las respuestas en caché HTTP. `store: false` desactiva el almacenamiento de la respuesta para su recuperación mediante la API; **no promete ausencia total de retención por parte del proveedor**. Revisa la política y controles de datos del proyecto OpenAI antes de producción.
 
+## Consultas urgentes
+
+`src/lib/urgent.js` reconoce por patrones tres situaciones: agresión sexual, posible exposición al VIH (condón roto, relación sin protección, PEP, aguja) y crisis emocional. Responde con textos fijos, teléfonos y fuentes, sin depender del catálogo ni del modelo. Con la IA activada, el navegador no envía esas consultas ni las incluye en el historial posterior; el servidor repite la comprobación antes de llamar al proveedor.
+
+La detección por patrones no reconoce todas las formas de pedir ayuda. Por eso el aviso médico general también menciona las 72 horas. Al cambiar un texto, conserva su fuente y revisa los teléfonos periódicamente. Consultadas el 29 de diciembre de 2026:
+
+- Agresión sexual, urgencia médica y anticoncepción hasta 120 horas: [NOM-046](https://sidof.segob.gob.mx/notas/docFuente/5087256) (6.4.1 y 6.4.2.3) y [Secretaría de Salud](https://www.gob.mx/cms/uploads/attachment/file/267971/DipticoVIOLACION.pdf).
+- PEP en las primeras 72 horas: [IMSS, 2021](https://www.imss.gob.mx/sites/all/statics/i2f_news/IMSS.%20Boleti%CC%81n%20545.pdf) y [CDC, 2025](https://www.cdc.gov/hiv/es/prevention/como-prevenir-el-vih-con-el-uso-de-pep.html).
+- [Línea de las Mujeres 079, opción 1](https://www.gob.mx/mujeres/prensa/si-vives-violencia-de-genero-no-estas-sola-llama-a-la-linea-de-las-mujeres-079-opcion-1-y-recibe-acompanamiento-integral) (julio de 2026) y [Línea de la Vida](https://www.gob.mx/conasama/articulos/linea-de-la-vida-800-911-2000) (octubre de 2025).
+
+Falta confirmar qué centros de Oaxaca entregan PEP y en qué horario.
+
 ## Accesibilidad y verificación
 
 El componente usa un diálogo modal nativo: trampa de foco e interacción exterior inerte, cierre con Escape, devolución del foco al botón que lo abrió, controles etiquetados, log accesible, estado de carga y respeto a movimiento reducido. Funciona en móvil, permite reintentar y volver a la guía local, y evita solicitudes al abrir el panel o activar IA: el primer envío ocurre al enviar una consulta.
