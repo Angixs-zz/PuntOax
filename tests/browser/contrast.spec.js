@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-// Contraste mínimo WCAG 1.4.3 de los textos visibles sobre su fondo real. Omite texto
+// Contraste mínimo WCAG 1.4.3 de los textos visibles sobre su fondo real y letra de 12 px o más. Omite texto
 // deshabilitado, decorativo (aria-hidden) y el mapa, cuyo fondo son imágenes.
 function lowContrast() {
   const parse = (color) => {
@@ -42,6 +42,7 @@ function lowContrast() {
     const size = parseFloat(style.fontSize)
     const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700)
     checked++
+    if (size < 12) failures.add(`${size}px ${node.tagName.toLowerCase()}.${node.className}`)
     if (ratio < (large ? 3 : 4.5)) {
       const sample = (placeholder ? node.placeholder : node.textContent).trim().slice(0, 40)
       failures.add(`${ratio.toFixed(2)} ${node.tagName.toLowerCase()}.${node.className} «${sample}»`)

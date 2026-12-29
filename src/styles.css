@@ -120,7 +120,7 @@ select {
   display: block;
   margin: 0 0 4px;
   color: #f0cdd6;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -154,7 +154,7 @@ select {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 8px;
-  font-size: 0.71rem;
+  font-size: 0.75rem;
   font-weight: 750;
   text-decoration: none;
 }
@@ -244,7 +244,7 @@ select {
   display: block;
   margin: 0 0 5px 2px;
   color: var(--muted);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -290,7 +290,7 @@ select {
 .location-copy span {
   margin-top: 3px;
   color: #786267;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 
@@ -305,7 +305,7 @@ select {
   background: var(--wine);
   border: 0;
   border-radius: 9px;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-weight: 750;
   transition: background 160ms ease, transform 160ms ease;
 }
@@ -332,7 +332,7 @@ select {
   margin: 0;
   padding-top: 8px;
   border-top: 1px solid #e3c8cf;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -361,7 +361,7 @@ select {
 
 .results-heading span {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
@@ -435,7 +435,7 @@ select {
   align-items: center;
   padding: 3px 7px;
   border-radius: 999px;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -477,7 +477,7 @@ select {
   color: var(--wine);
   background: var(--wine-light);
   border-radius: 7px;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
 }
 
 .point-details {
@@ -494,7 +494,7 @@ select {
 
 .point-details dt {
   color: #8b8184;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 750;
   text-transform: uppercase;
 }
@@ -521,7 +521,7 @@ select {
 
 .point-access-details summary {
   color: var(--wine);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   cursor: pointer;
 }
@@ -540,7 +540,7 @@ select {
 
 .point-access-details dt {
   color: #8b8184;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -548,7 +548,7 @@ select {
 .point-access-details dd {
   margin: 0;
   color: #5e5658;
-  font-size: 0.71rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -562,7 +562,7 @@ select {
 .point-contact-links a,
 .point-source-link {
   color: var(--wine);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 750;
   text-decoration: none;
 }
@@ -583,7 +583,7 @@ select {
   display: block;
   margin-top: 7px;
   color: #8b7f82;
-  font-size: 0.61rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -593,7 +593,7 @@ select {
   color: #786345;
   background: #fbf6e9;
   border-radius: 7px;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -613,7 +613,7 @@ select {
   justify-content: center;
   padding: 7px 12px;
   border-radius: 8px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 750;
   text-decoration: none;
 }
@@ -758,7 +758,7 @@ select {
   border: 1px solid rgba(104, 84, 89, 0.18);
   border-radius: 9px;
   box-shadow: 0 3px 13px rgba(45, 36, 38, 0.14);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .map-legend span {
@@ -805,13 +805,13 @@ select {
 .map-popup strong {
   display: block;
   color: var(--wine);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .map-popup p {
   margin: 7px 0;
   color: #60575a;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -820,7 +820,7 @@ select {
   display: block;
   margin: 5px 0;
   color: #806439;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .map-popup b {
@@ -835,7 +835,7 @@ select {
   color: white;
   background: var(--wine);
   border-radius: 7px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -846,7 +846,7 @@ select {
   color: #72500e;
   background: #fff2cd;
   border-radius: 999px;
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -895,7 +895,7 @@ select {
   }
 
   .header-subtitle {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
   }
 
   .header-branding {
@@ -1088,7 +1088,7 @@ select {
 .admin-header p {
   margin: 0 0 3px;
   color: #eacbd3;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1114,7 +1114,7 @@ select {
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 8px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -1189,7 +1189,7 @@ select {
 
 .admin-section-heading span {
   color: var(--theme-muted);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1240,7 +1240,7 @@ select {
 
 .admin-point-list article span {
   color: var(--theme-muted);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -1254,7 +1254,7 @@ select {
 .admin-point-list article p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .admin-row-actions {
@@ -1270,8 +1270,26 @@ select {
   background: var(--theme-surface);
   border: 1px solid var(--theme-border);
   border-radius: 6px;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
+}
+
+.admin-row-actions button,
+.admin-text-button {
+  min-height: 44px;
+}
+
+.admin-text-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.admin-reload {
+  margin-bottom: 12px;
+}
+
+.admin-history {
+  margin-top: 18px;
 }
 
 .admin-row-actions button.is-danger {
@@ -1296,7 +1314,7 @@ select {
 
 .admin-field > span {
   color: var(--theme-muted);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 750;
 }
 
@@ -1333,7 +1351,7 @@ select {
 
 .admin-field small {
   color: var(--theme-muted);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -1365,7 +1383,7 @@ select {
   background: var(--wine-light);
   border: 1px solid #dbc1c8;
   border-radius: 7px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 750;
 }
 
@@ -1382,7 +1400,7 @@ select {
   margin: -3px 0 0;
   padding: 9px 11px;
   border-radius: 7px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -1414,12 +1432,12 @@ select {
 
 .coordinate-picker-heading strong {
   color: #4a3d41;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .coordinate-picker-heading span {
   color: var(--theme-muted);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   text-align: right;
 }
 
@@ -1482,7 +1500,7 @@ select {
   display: block;
   margin-top: 10px;
   color: #8b7f82;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -1591,7 +1609,7 @@ select {
 .welcome-brand small {
   margin-top: 2px;
   color: #84777a;
-  font-size: 0.63rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1615,7 +1633,7 @@ select {
 
 .welcome-public-links > a:not(.welcome-nav-link) {
   color: #6e5f63;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 750;
   text-decoration: none;
 }
@@ -1637,7 +1655,7 @@ select {
   gap: 9px;
   margin: 0 0 24px;
   color: var(--wine);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -1729,7 +1747,7 @@ select {
 .welcome-summary dd {
   margin: 2px 0 0;
   color: #84777a;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 
@@ -1755,7 +1773,7 @@ select {
   padding: 0 20px;
   color: #5c5053;
   border-bottom: 1px solid #ebe5e2;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 750;
 }
 
@@ -1875,18 +1893,18 @@ select {
 
 .welcome-location-card small {
   color: #8b7d80;
-  font-size: 0.59rem;
+  font-size: 0.75rem;
 }
 
 .welcome-location-card strong {
   margin-top: 2px;
   color: #47383c;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .welcome-location-card b {
   color: var(--wine);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .welcome-privacy-note {
@@ -1896,7 +1914,7 @@ select {
   gap: 8px;
   margin: 18px 0 0;
   color: #7d7073;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
 }
 
 .welcome-privacy-note span {
@@ -1907,7 +1925,7 @@ select {
   color: #5f745b;
   background: #e2e9df;
   border-radius: 50%;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -1927,7 +1945,7 @@ select {
 .welcome-section-heading > p {
   margin: 8px 0 0;
   color: #d5aeba;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -1986,7 +2004,7 @@ select {
   padding: 0 max(24px, calc((100vw - 1180px) / 2));
   color: #8c7f82;
   background: #f5f1ed;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .welcome-footer a {
@@ -2120,7 +2138,7 @@ select {
   padding: 10px 13px;
   color: #625559;
   border-radius: 8px;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-decoration: none;
 }
@@ -2199,13 +2217,13 @@ select {
 
 .research-scope-note strong {
   color: #574448;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .research-scope-note p {
   margin: 0;
   color: #74686b;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.55;
 }
 
@@ -2275,7 +2293,7 @@ select {
 .research-metrics dd {
   margin: 10px 0 0;
   color: #76696c;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -2290,7 +2308,7 @@ select {
   align-items: center;
   gap: 12px;
   color: #695d60;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .research-bar-row i {
@@ -2343,7 +2361,7 @@ select {
 .research-findings-grid article > span {
   color: #c98d9d;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .research-findings-grid h3 {
@@ -2389,7 +2407,7 @@ select {
 
 .research-sector-grid span {
   color: var(--theme-muted);
-  font-size: 0.59rem;
+  font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2434,7 +2452,7 @@ select {
 .research-guidance li > span {
   color: var(--theme-muted);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .research-guidance li p {
@@ -2469,7 +2487,7 @@ select {
 
 .research-source-list a > span {
   color: var(--wine);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2486,7 +2504,7 @@ select {
   margin-top: auto;
   padding-top: 16px;
   color: var(--theme-muted);
-  font-size: 0.61rem;
+  font-size: 0.75rem;
 }
 
 .research-more-sources {

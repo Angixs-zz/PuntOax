@@ -91,6 +91,15 @@
 @media (700px < width <= 760px) {
   .px-header-inner { width: calc(100% - 28px); gap: 8px; }
   .px-navigation { gap: 8px; }
+  .px-header .px-brand-mark { display: none; }
+}
+/* El lema solo aparece en la cabecera cuando cabe a 12 px. */
+@media (max-width: 440px) or (700px < width <= 1000px) {
+  .px-header .px-brand small { display: none; }
+}
+@media (760px < width <= 1000px) {
+  .px-header .px-header-inner { width: calc(100% - 32px); gap: 12px; }
+  .px-header .px-navigation { gap: 14px; }
 }
 @media (700px < width <= 900px) {
   .px-navigation > a::before { inset-inline: -3px; }
@@ -99,7 +108,7 @@
   .px-header-inner { width: calc(100% - 24px); gap: 4px; }
   .px-header-actions, .px-header .px-brand { gap: 4px; }
 }
-@media (max-width: 350px) {
+@media (max-width: 370px) {
   .px-header .px-brand-mark { display: none; }
   .px-header .px-brand { flex-shrink: 1; }
   .px-header .px-brand strong { font-size: 20px; }

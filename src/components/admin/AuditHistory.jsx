@@ -29,8 +29,9 @@ export default function AuditHistory({ revision }) {
   }, [open, page, revision])
 
   return (
-    <section className="admin-list-panel" aria-label="Historial de modificaciones">
+    <section className="admin-list-panel admin-history" aria-label="Historial de modificaciones">
       <button
+        className="admin-text-button"
         type="button"
         onClick={() => {
           setOpen(!open)
@@ -66,10 +67,10 @@ export default function AuditHistory({ revision }) {
                   ))}
               </details>
             ))}
-            <button disabled={!page} onClick={() => setPage(page - 1)}>
+            <button className="admin-text-button" type="button" disabled={!page} onClick={() => setPage(page - 1)}>
               Anterior
             </button>
-            <button disabled={rows.length <= pageSize} onClick={() => setPage(page + 1)}>
+            <button className="admin-text-button" type="button" disabled={rows.length <= pageSize} onClick={() => setPage(page + 1)}>
               Siguiente
             </button>
           </>

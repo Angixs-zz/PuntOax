@@ -99,7 +99,7 @@ Importa el repositorio con Vite, `npm run build` y salida `dist`. Vercel sirve `
 
 ### GitHub Pages / alojamiento estático
 
-El workflow `.github/workflows/deploy-pages.yml` prueba y compila en cada push a `main`, configura la subruta y genera `404.html` como fallback. Configura Pages con GitHub Actions. Los secretos de Supabase son opcionales: sin ellos se publica el modo de referencia.
+El workflow `.github/workflows/deploy-pages.yml` prueba y compila en cada push a `main`, configura la subruta y ejecuta `scripts/paginas-estaticas.mjs`, que genera una página por ruta (para que `/mapa` y las demás respondan 200), los metadatos para compartir, `404.html` y `sitemap.xml`. Si cambias de dominio, define `SITE_URL` con la dirección completa, terminada en `/`. Configura Pages con GitHub Actions. Los secretos de Supabase son opcionales: sin ellos se publica el modo de referencia.
 
 Pages no ejecuta `/api/chat`. Para usar IA, despliega el backend aparte y configura la variable de compilación `VITE_ASSISTANT_URL` con su URL completa. En ese backend define `ASSISTANT_ALLOWED_ORIGINS` con el origen exacto del frontend. El workflow toma `VITE_ASSISTANT_URL` de las variables de Actions. Sin backend externo, la guía local continúa disponible.
 
