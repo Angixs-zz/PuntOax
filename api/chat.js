@@ -1,6 +1,7 @@
 import { loadServerCatalog } from './_lib/catalog.js'
 import { reserveProviderCall } from './_lib/quota.js'
 import { buildCatalogReply, isMedicalRequest } from '../src/lib/assistant.js'
+import { buildUrgentReply } from '../src/lib/urgent.js'
 import { buildResponseRequest, createRateLimiter, MAX_BODY_BYTES, readResponseSelection, validateChatBody } from './_lib/chat-core.js'
 
 const allowRequest = createRateLimiter()
@@ -55,6 +56,8 @@ export default async function handler(req, res) {
   if (!allowRequest(address)) { res.setHeader('Retry-After', '60'); return reply(res, 429, { error: 'Has enviado varias consultas. Espera un minuto o usa la guía local.' }) }
   let input
   try { input = validateChatBody(await readBody(req)) } catch (error) { return reply(res, 400, { error: error instanceof SyntaxError ? 'Solicitud JSON no válida.' : error.message }) }
+  const urgent = buildUrgentReply(input.message)
+  if (urgent) return reply(res, 200, urgent)
   if (isMedicalRequest(input.message)) return reply(res, 200, buildCatalogReply('medical', [], { mode: 'local' }))
   if (!process.env.OPENAI_API_KEY) return reply(res, 503, { error: 'La IA todavía no está configurada. Puedes seguir consultando la guía local.', code: 'AI_NOT_CONFIGURED' })
   try {

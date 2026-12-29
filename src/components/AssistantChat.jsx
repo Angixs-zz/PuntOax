@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePoints } from '../context/PointsContext.jsx'
 import { ASSISTANT_SUGGESTIONS, getLocalReply, MAX_MESSAGE_LENGTH, requestAssistant, safeSourceUrl } from '../lib/assistant.js'
+import { isUrgentRequest, URGENT_CONTACTS } from '../lib/urgent.js'
 import '../styles/assistant.css'
 
 function ChatIcon({ type = 'chat' }) {
@@ -64,7 +65,13 @@ export default function AssistantChat() {
   }, [open])
 
   useEffect(() => {
-    if (open && scrollRef.current) {
+    if (open && messages.at(-1)?.urgent) {
+      // Una respuesta urgente se lee desde el principio, no desde el final.
+      // Solo se desplaza la conversación: scrollIntoView también movería la cabecera.
+      const area = scrollRef.current
+      const reply = area?.querySelector('.assistant-message:last-child')
+      if (reply) area.scrollTop += reply.getBoundingClientRect().top - area.getBoundingClientRect().top - 12
+    } else if (open && scrollRef.current) {
       scrollRef.current.scrollTop = messages.length || busy || error ? scrollRef.current.scrollHeight : 0
     }
   }, [messages, busy, error, open])
@@ -149,12 +156,14 @@ export default function AssistantChat() {
 
   function sendMessage(value = draft) {
     const text = value.trim()
-    if (!text || busy || pointsLoading || text.length > MAX_MESSAGE_LENGTH) return
-    const history = messages.map(({ role, text: content }) => ({ role, text: content }))
-    setMessages(current => [...current, { role: 'user', text }])
+    const urgent = isUrgentRequest(text)
+    if (!text || busy || (pointsLoading && !urgent) || text.length > MAX_MESSAGE_LENGTH) return
+    const history = messages.filter(message => !message.urgent).map(({ role, text: content }) => ({ role, text: content }))
+    setMessages(current => [...current, { role: 'user', text, urgent }])
     setDraft('')
     setError(null)
-    if (mode === 'ai') askAI({ message: text, history })
+    // Las consultas urgentes se responden aquí y nunca se envían a la IA.
+    if (mode === 'ai' && !urgent) askAI({ message: text, history })
     else addLocalAnswer(text)
   }
 
@@ -204,6 +213,12 @@ export default function AssistantChat() {
             {messages.map((message, index) => <article key={index} className={`assistant-message is-${message.role}`}>
               <span className="assistant-message-author">{message.role === 'user' ? 'Tú' : message.mode === 'ai' ? 'Asistente IA' : 'Guía local'}</span>
               <p>{message.text}</p>
+              {Boolean(message.contacts?.length) && <ul className="assistant-contacts" aria-label="Teléfonos de ayuda">{message.contacts.map(id => URGENT_CONTACTS[id]).filter(Boolean).map(contact => <li key={contact.href}>
+                <a href={contact.href}><strong>Llamar al {contact.label}</strong><span>{contact.detail}</span></a>
+              </li>)}</ul>}
+              {Boolean(message.references?.length) && <ul className="assistant-sources" aria-label="Fuentes">{message.references.map(item => <li key={item.url}>
+                <a href={safeSourceUrl(item.url)} target="_blank" rel="noreferrer">{item.name}<span className="sr-only"> (abre otra pestaña)</span><span aria-hidden="true">↗</span></a>
+              </li>)}</ul>}
               {Boolean(message.sources?.length) && <ul className="assistant-sources">{message.sources.map(item => <li key={item.id}>
                 <a href={`${basePath}/mapa?punto=${encodeURIComponent(item.id)}`}>{item.name}<span aria-hidden="true">↗</span></a>
                 <small>{item.verification ? `Revisión registrada: ${item.verification}.` : 'Sin fecha de revisión registrada.'}{item.verificationStatus === 'stale' && ' Requiere actualización.'}</small>
@@ -226,7 +241,7 @@ export default function AssistantChat() {
             <textarea ref={inputRef} id="assistant-question" rows="2" maxLength={MAX_MESSAGE_LENGTH} value={draft} disabled={busy}
               onChange={event => setDraft(event.target.value)} placeholder={pointsLoading ? 'Cargando directorio…' : 'Ej. ¿Hay puntos gratuitos en el Istmo?'}
               onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); sendMessage() } }} />
-            <button type="submit" className="assistant-send" disabled={busy || pointsLoading || !draft.trim()} aria-label="Enviar consulta"><ChatIcon type="send" /></button>
+            <button type="submit" className="assistant-send" disabled={busy || !draft.trim() || (pointsLoading && !isUrgentRequest(draft))} aria-label="Enviar consulta"><ChatIcon type="send" /></button>
           </form>
           <div className="assistant-compose-meta"><span>{mode === 'local' ? 'Guía local' : 'IA con catálogo del servidor'}{mode === 'local' && source === 'reference' ? ' · copia de referencia' : ''}</span><button type="button" onClick={() => resetConversation()} disabled={!messages.length && !draft}>Borrar conversación</button></div>
           <p className="assistant-session-note">No guardamos este chat en tu dispositivo. Al salir de la página, se borra.</p>

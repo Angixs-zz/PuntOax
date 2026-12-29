@@ -6,6 +6,7 @@ import { getReferencePoints } from '../src/lib/pointModel.js'
 import { ASSISTANT_SUGGESTIONS, buildCatalogReply, getLocalReply, isMedicalRequest, requestAssistant, safeSourceUrl, searchCatalog, verificationStatus } from '../src/lib/assistant.js'
 import { buildResponseRequest, createRateLimiter, readResponseSelection, validateChatBody } from '../api/_lib/chat-core.js'
 import handler from '../api/chat.js'
+import { buildUrgentReply, isUrgentRequest, URGENT_CONTACTS } from '../src/lib/urgent.js'
 
 const catalog = getReferencePoints()
 test('todas las sugerencias orientan; las repreguntas respetan el centro y las ambigüedades', () => {
@@ -85,13 +86,40 @@ test('la respuesta de contacto conserva los avisos de servicio móvil y ubicaci�
 })
 
 test('la guía local delimita consultas médicas y cercanía', () => {
-  for (const query of ['Tengo síntomas de VIH', '¿Qué dosis tomo?', 'Mi resultado positivo', '¿Necesito PEP?']) {
+  for (const query of ['Tengo síntomas de VIH', '¿Qué dosis tomo?', 'Mi resultado positivo', '¿Qué es la PrEP?']) {
     assert.equal(isMedicalRequest(query), true)
     assert.match(getLocalReply(query, catalog).text, /No interpreto/)
   }
   const reply = getLocalReply('¿Qué punto está cerca de mí?', catalog)
   assert.match(reply.text, /no recibe tu ubicación/)
   assert.equal(reply.sources.length, 0)
+})
+
+test('las consultas urgentes orientan a atención inmediata, con teléfonos y fuentes', () => {
+  const cases = {
+    violence: ['Me violaron', 'me violó mi ex', 'A mi hija la violaron', 'fui violada anoche', 'abusaron de mí', 'Sufrí una violación', 'agresión sexual', 'me obligó a tener relaciones', 'lo hizo sin mi consentimiento'],
+    exposure: ['Se rompió el condón anoche', 'el condon se me rompio', 'se me salió el condón', 'se quitó el preservativo', 'tuve sexo sin condón', 'tuve una relación sin protección ayer', 'no usamos condón', '¿Necesito PEP?', 'me pinché con una aguja', 'tuve sexo con alguien que tiene VIH', '¿dónde consigo la pastilla del día siguiente?'],
+    crisis: ['me quiero morir', 'ya no quiero vivir', 'pienso en el suicidio', 'quiero matarme'],
+  }
+  const expected = { violence: /urgencia médica.*72 horas[\s\S]*120 horas/, exposure: /72 horas[\s\S]*PEP/, crisis: /911[\s\S]*800 911 2000/ }
+  for (const [topic, messages] of Object.entries(cases)) for (const message of messages) {
+    const reply = getLocalReply(message, catalog)
+    assert.equal(reply.urgent, true, message)
+    assert.match(reply.text, expected[topic], message)
+    assert.deepEqual(reply.sources, [], message)
+    assert.ok(reply.contacts.includes('911') && reply.contacts.every(id => URGENT_CONTACTS[id]), message)
+    assert.ok(reply.references.length && reply.references.every(item => safeSourceUrl(item.url)), message)
+  }
+  const both = buildUrgentReply('me violaron y me quiero morir')
+  assert.deepEqual(both.contacts, ['911', 'vida', '079'])
+  assert.equal(getLocalReply('me violaron', []).urgent, true)
+})
+
+test('las búsquedas habituales no se confunden con urgencias', () => {
+  for (const message of [...ASSISTANT_SUGGESTIONS, 'pruebas de VIH en Juchitán', '¿Dónde dan condones gratis?', 'condones y lubricantes sin costo', '¿Atienden sin cita?', 'violación de datos personales', '¿Es confidencial?', 'horario de emergencias', 'Tengo síntomas', '¿Qué es la PrEP?', 'profilaxis preexposición', 'servicios para víctimas en la Costa']) {
+    assert.equal(isUrgentRequest(message), false, message)
+  }
+  assert.match(getLocalReply('Tengo síntomas', catalog).text, /72 horas.*PEP/)
 })
 
 test('los enlaces del modelo nunca se usan y se rechazan protocolos ejecutables', () => {
@@ -181,6 +209,9 @@ test('endpoint sin clave responde 503; consentimiento y CORS se validan antes de
     const medical = await request({ aiConsent: true, message: 'Tengo síntomas' })
     assert.equal(medical.status, 200)
     assert.match(medical.body.text, /No interpreto/)
+    const urgent = await request({ aiConsent: true, message: 'Me violaron' })
+    assert.equal(urgent.status, 200)
+    assert.equal(urgent.body.urgent, true)
   } finally {
     if (savedKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = savedKey
     if (savedOrigins === undefined) delete process.env.ASSISTANT_ALLOWED_ORIGINS; else process.env.ASSISTANT_ALLOWED_ORIGINS = savedOrigins

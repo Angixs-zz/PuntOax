@@ -40,6 +40,10 @@
 .assistant-sources a:hover { text-decoration: underline; }
 .assistant-sources small { display: block; margin-top: 5px; color: #65755b; font-size: .63rem; line-height: 1.45; }
 .assistant-sources a.assistant-official-source { justify-content: flex-start; margin-top: 8px; font-size: .64rem; font-weight: 400; text-decoration: underline; }
+.assistant-contacts { display: grid; gap: 8px; padding: 0; margin: 14px 0 0; list-style: none; }
+.assistant-contacts a { display: grid; gap: 2px; min-height: 44px; padding: 10px 13px; color: #fff; background: #234c3c; border-radius: 9px; font-size: 14px; line-height: 1.4; text-decoration: none; }
+.assistant-contacts a:hover strong { text-decoration: underline; }
+.assistant-contacts span { font-size: 12px; }
 .assistant-map-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 13px; color: #274d3b; font-size: .75rem; font-weight: 700; }
 .assistant-data-note { display: block; margin-top: 12px; color: #6a7563; font-size: .63rem; line-height: 1.5; }
 .assistant-notice { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; color: #445c30; background: #e9f0d6; font-size: .7rem; line-height: 1.5; }

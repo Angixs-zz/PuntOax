@@ -1,10 +1,11 @@
 import { horarioLabel, safeSourceUrl } from './directory.js'
+import { buildUrgentReply } from './urgent.js'
 export { safeSourceUrl } from './directory.js'
 
 export const MAX_MESSAGE_LENGTH = 600
 export const MAX_HISTORY = 8
 export const CATALOG_NOTICE = 'Datos del directorio. Confirma horarios, requisitos y disponibilidad con la institución antes de acudir.'
-export const MEDICAL_NOTICE = 'Puedo ayudarte a encontrar servicios del directorio. No interpreto síntomas o resultados ni indico tratamientos. Para una consulta de salud, habla con personal de salud.'
+export const MEDICAL_NOTICE = 'Puedo ayudarte a encontrar servicios del directorio. No interpreto síntomas o resultados ni indico tratamientos. Para una consulta de salud, habla con personal de salud. Si pudo haber una exposición al VIH en las últimas 72 horas, acude cuanto antes a urgencias y pregunta por la PEP.'
 
 export const ASSISTANT_SUGGESTIONS = [
   'Busco pruebas gratuitas',
@@ -84,6 +85,8 @@ export function buildCatalogReply(kind, selectedPoints = [], { mode = 'local', t
 }
 
 export function getLocalReply(message, points = [], options = {}) {
+  const urgent = buildUrgentReply(message)
+  if (urgent) return urgent
   const query = normalizeAssistantText(message)
   if (isMedicalRequest(message)) return buildCatalogReply('medical', [], options)
   if (/\b(cerca|cercano|distancia|llegar|ubicacion)\b/.test(query)) return buildCatalogReply('distance', [], options)
