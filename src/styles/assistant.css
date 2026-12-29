@@ -32,7 +32,7 @@
 .assistant-message-list { display: grid; gap: 16px; }
 .assistant-message { padding: 13px 14px; min-width: 0; color: #29483a; background: #fff; border: 1px solid #dfe4d9; border-radius: 3px 14px 14px; overflow-wrap: anywhere; }
 .assistant-message.is-user { max-width: 88%; margin-left: auto; border-color: #d6e7ac; background: #e3edcb; border-radius: 14px 3px 14px 14px; }
-.assistant-message-author { display: block; margin-bottom: 7px; color: #637956; font-size: .62rem; font-weight: 750; }
+.assistant-message-author { display: block; margin-bottom: 7px; color: var(--theme-muted); font-size: .62rem; font-weight: 750; }
 .assistant-message > p { margin: 0; font-size: .77rem; line-height: 1.6; white-space: pre-wrap; }
 .assistant-sources { display: grid; gap: 8px; padding: 0; margin: 13px 0 0; list-style: none; }
 .assistant-sources li { padding: 10px 11px; border: 1px solid #dee4d8; background: #f5f7ef; border-radius: 8px; }
@@ -56,13 +56,13 @@
 .assistant-compose { padding: 13px 18px 16px; background: #faf8f3; border-top: 1px solid #dce2d5; flex-shrink: 0; }
 .assistant-compose form { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border: 1px solid #c7d2bd; border-radius: 13px; background: #fff; }
 .assistant-compose textarea { width: 100%; min-width: 0; min-height: 44px; max-height: 110px; padding: 5px 0; resize: vertical; color: #234734; border: 0; background: transparent; font-size: .76rem; line-height: 1.5; }
-.assistant-compose textarea::placeholder { color: #75806d; }
+.assistant-compose textarea::placeholder { color: var(--theme-muted); }
 .assistant-compose .assistant-send { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; color: #163e37; background: #d9ed92; border: 0; border-radius: 10px; cursor: pointer; }
 .assistant-compose .assistant-send:hover:not(:disabled) { background: #c5dd72; }
 .assistant-panel button:disabled { opacity: .5; cursor: default; }
 .assistant-compose-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; color: #657260; font-size: .6rem; }
 .assistant-compose-meta button { padding: 2px; color: #476148; background: none; border: 0; font-size: .61rem; text-decoration: underline; cursor: pointer; }
-.assistant-session-note { margin: 8px 0 0; color: #6a7863; font-size: .59rem; line-height: 1.4; }
+.assistant-session-note { margin: 8px 0 0; color: var(--theme-muted); font-size: .59rem; line-height: 1.4; }
 @media (max-width: 899px) {
   .assistant-launcher { bottom: var(--assistant-mobile-bottom, calc(17px + env(safe-area-inset-bottom))); }
   .assistant-suggestions button, .assistant-sources a, .assistant-map-link,

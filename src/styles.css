@@ -226,7 +226,7 @@ select {
 }
 
 .search-field input::placeholder {
-  color: #938b8d;
+  color: var(--theme-muted);
 }
 
 .filters {
@@ -1188,7 +1188,7 @@ select {
 }
 
 .admin-section-heading span {
-  color: #917e83;
+  color: var(--theme-muted);
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -1239,7 +1239,7 @@ select {
 }
 
 .admin-point-list article span {
-  color: #94878a;
+  color: var(--theme-muted);
   font-size: 0.6rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1247,7 +1247,7 @@ select {
 
 .admin-point-list article h3 {
   margin: 3px 0;
-  color: #3c3235;
+  color: var(--theme-text);
   font-size: 0.82rem;
 }
 
@@ -1267,8 +1267,8 @@ select {
 .admin-text-button {
   padding: 6px 8px;
   color: var(--wine);
-  background: white;
-  border: 1px solid #ddcfd3;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
   border-radius: 6px;
   font-size: 0.65rem;
   font-weight: 700;
@@ -1295,7 +1295,7 @@ select {
 }
 
 .admin-field > span {
-  color: #63595c;
+  color: var(--theme-muted);
   font-size: 0.7rem;
   font-weight: 750;
 }
@@ -1332,7 +1332,7 @@ select {
 }
 
 .admin-field small {
-  color: #8a7f82;
+  color: var(--theme-muted);
   font-size: 0.65rem;
   line-height: 1.4;
 }
@@ -1341,7 +1341,7 @@ select {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #62575a;
+  color: var(--theme-muted);
   font-size: 0.76rem;
 }
 
@@ -1418,7 +1418,7 @@ select {
 }
 
 .coordinate-picker-heading span {
-  color: #84797c;
+  color: var(--theme-muted);
   font-size: 0.64rem;
   text-align: right;
 }
@@ -2388,7 +2388,7 @@ select {
 }
 
 .research-sector-grid span {
-  color: #928488;
+  color: var(--theme-muted);
   font-size: 0.59rem;
   font-weight: 850;
   letter-spacing: 0.08em;
@@ -2428,24 +2428,24 @@ select {
   grid-template-columns: 38px 1fr;
   gap: 14px;
   padding: 20px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid var(--theme-border);
 }
 
 .research-guidance li > span {
-  color: #d9a9b5;
+  color: var(--theme-muted);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0.7rem;
 }
 
 .research-guidance li p {
   margin: 0;
-  color: #eadde0;
+  color: var(--theme-muted);
   font-size: 0.8rem;
   line-height: 1.6;
 }
 
 .research-guidance li strong {
-  color: white;
+  color: var(--theme-text);
 }
 
 .research-source-list {
@@ -2485,7 +2485,7 @@ select {
 .research-source-list a > small {
   margin-top: auto;
   padding-top: 16px;
-  color: #8a7d80;
+  color: var(--theme-muted);
   font-size: 0.61rem;
 }
 
