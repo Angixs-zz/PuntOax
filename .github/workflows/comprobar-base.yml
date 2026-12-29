@@ -1,0 +1,21 @@
+name: Comprobar base pública
+# Consulta el directorio cada dos días. Si la base está pausada o vacía, el
+# trabajo falla y GitHub avisa. La lectura también genera actividad en el proyecto.
+on:
+  schedule:
+    - cron: '17 15 */2 * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar un centro
+        env:
+          BASE: ${{ secrets.VITE_SUPABASE_URL }}
+          CLAVE: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 --retry 3 --retry-all-errors \
+            -H "apikey: $CLAVE" "${BASE%/}/rest/v1/puntos?select=id&limit=1" |
+            jq -e 'length == 1' > /dev/null

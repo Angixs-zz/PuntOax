@@ -1,7 +1,7 @@
 set role anon;
 do $$
 begin
-  if (select count(*) from public.puntos) <> 34 then raise exception 'public directory'; end if;
+  if (select count(*) from public.puntos) <> 35 then raise exception 'public directory'; end if;
   begin
     update public.puntos set nombre='Cambio' where id=1;
     raise exception 'anonymous write allowed';
